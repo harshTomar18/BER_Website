@@ -10,3 +10,4 @@ export { faqApi } from './faq.api';
 export { seoApi } from './seo.api';
 export { portfolioApi } from './portfolio.api';
 export { sitemapApi } from './sitemap.api';
+export { scriptApi } from './script.api';

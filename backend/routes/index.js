@@ -11,6 +11,7 @@ import faqRoutes from './faq.routes.js';
 import seoRoutes from './seo.routes.js';
 import portfolioRoutes from './portfolio.routes.js';
 import sitemapRoutes from './sitemap.routes.js';
+import scriptRoutes from './script.routes.js';
 
 const apiRouter = Router();
 
@@ -27,5 +28,6 @@ apiRouter.use('/faqs', faqRoutes);
 apiRouter.use('/seo', seoRoutes);
 apiRouter.use('/portfolio', portfolioRoutes);
 apiRouter.use('/sitemap', sitemapRoutes);
+apiRouter.use('/scripts', scriptRoutes);
 
 export default apiRouter;

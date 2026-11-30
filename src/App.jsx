@@ -6,6 +6,7 @@ import ConsultModal from './components/ConsultModal';
 import FloatingButtons from './components/FloatingButtons';
 import ScrollToTop from './components/ScrollToTop';
 import SeoHeadManager from './components/SeoHeadManager';
+import TrackingScriptManager from './components/TrackingScriptManager';
 import SmoothScroll from './components/SmoothScroll';
 import GsapScrollManager from './components/GsapScrollManager';
 import Home from './pages/Home';
@@ -39,6 +40,7 @@ const AdminShowcaseManager = lazy(() => import('./admin/pages/AdminShowcaseManag
 const AdminPortfolioManager = lazy(() => import('./admin/pages/AdminPortfolioManager'));
 const AdminFaqManager = lazy(() => import('./admin/pages/AdminFaqManager'));
 const AdminSeoManager = lazy(() => import('./admin/pages/AdminSeoManager'));
+const AdminScriptManager = lazy(() => import('./admin/pages/AdminScriptManager'));
 
 const PageLoader = () => (
   <div style={{ minHeight: '60vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
@@ -61,6 +63,7 @@ export default function App() {
     <AdminAuthProvider>
       <ScrollToTop />
       <SeoHeadManager />
+      <TrackingScriptManager />
       <SmoothScroll />
       <GsapScrollManager />
       {!isAdminRoute && <Header />}
@@ -200,6 +203,22 @@ export default function App() {
               element={
                 <ProtectedRoute>
                   <AdminSeoManager />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/admin/seo/scripts"
+              element={
+                <ProtectedRoute>
+                  <AdminScriptManager />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/admin/scripts"
+              element={
+                <ProtectedRoute>
+                  <AdminScriptManager />
                 </ProtectedRoute>
               }
             />

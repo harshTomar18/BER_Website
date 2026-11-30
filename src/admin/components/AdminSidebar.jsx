@@ -18,7 +18,8 @@ import {
   Globe,
   HelpCircle,
   Briefcase,
-  FileCode
+  FileCode,
+  Code
 } from 'lucide-react';
 
 import { useAdminAuth } from '../context/AdminAuthContext';
@@ -42,7 +43,8 @@ export default function AdminSidebar({
     location.pathname.startsWith('/admin/showcase') ||
     location.pathname.startsWith('/admin/portfolio') ||
     location.pathname.startsWith('/admin/faqs') ||
-    location.pathname.startsWith('/admin/seo')
+    location.pathname.startsWith('/admin/seo') ||
+    location.pathname.startsWith('/admin/scripts')
   );
 
   const handleLogout = () => {
@@ -110,6 +112,12 @@ export default function AdminSidebar({
       label: 'XML Sitemap & Index',
       icon: FileCode,
       path: '/admin/seo?tab=sitemap',
+    },
+    {
+      id: 'scripts',
+      label: 'Tracking & GTM Scripts',
+      icon: Code,
+      path: '/admin/seo/scripts',
     },
   ];
 

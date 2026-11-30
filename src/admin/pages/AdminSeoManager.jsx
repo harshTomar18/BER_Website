@@ -456,6 +456,16 @@ export default function AdminSeoManager() {
               {sitemapStats.includedCount > 0 ? `${sitemapStats.includedCount} Indexed` : 'Live XML'}
             </span>
           </button>
+
+          <a
+            href="/admin/seo/scripts"
+            className="asm-nav-tab"
+            style={{ textDecoration: 'none' }}
+          >
+            <Code size={16} />
+            <span>Tracking Scripts & GTM</span>
+            <span className="asm-nav-tab-badge">GTM / GA4</span>
+          </a>
         </div>
 
         {/* Alerts */}
@@ -1013,11 +1023,10 @@ export default function AdminSeoManager() {
                         <td style={{ textAlign: 'center' }}>
                           <button
                             type="button"
-                            className={`asm-sitemap-toggle-btn ${
-                              entry.isIncluded
+                            className={`asm-sitemap-toggle-btn ${entry.isIncluded
                                 ? 'asm-sitemap-toggle-btn--included'
                                 : 'asm-sitemap-toggle-btn--excluded'
-                            }`}
+                              }`}
                             onClick={() => handleToggleSitemapIncluded(entry)}
                             title="Click to toggle inclusion in sitemap.xml"
                           >
