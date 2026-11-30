@@ -52,12 +52,14 @@ export default function ServicesSection({
     };
   }, []);
 
-  // Guarantee autoplay never stops when window/tab regains focus or visibility
+  // Guarantee autoplay never stops when window/tab regains focus or visibility, or after interaction
   useEffect(() => {
     const handleResume = () => {
-      if (swiperInstanceRef.current && !swiperInstanceRef.current.destroyed && swiperInstanceRef.current.autoplay) {
-        if (!swiperInstanceRef.current.autoplay.running) {
-          swiperInstanceRef.current.autoplay.start();
+      const swiper = swiperInstanceRef.current;
+      if (swiper && !swiper.destroyed && swiper.autoplay) {
+        if (!swiper.autoplay.running) {
+          swiper.autoplay.start();
+          swiper.autoplay.run();
         }
       }
     };
@@ -65,9 +67,21 @@ export default function ServicesSection({
     window.addEventListener('focus', handleResume);
     document.addEventListener('visibilitychange', handleResume);
 
+    // Watchdog to ensure continuous infinite auto-scrolling never stalls or stops
+    const watchdog = setInterval(() => {
+      const swiper = swiperInstanceRef.current;
+      if (swiper && !swiper.destroyed && swiper.autoplay) {
+        if (!swiper.autoplay.running) {
+          swiper.autoplay.start();
+          swiper.autoplay.run();
+        }
+      }
+    }, 1200);
+
     return () => {
       window.removeEventListener('focus', handleResume);
       document.removeEventListener('visibilitychange', handleResume);
+      clearInterval(watchdog);
     };
   }, []);
 
@@ -82,11 +96,11 @@ export default function ServicesSection({
     })).filter((item) => item.image || item.title);
   }, [servicesList]);
 
-  // Ensure plenty of slides for seamless continuous loop motion (min 14 slides)
+  // Ensure plenty of slides for seamless continuous loop motion (min 16 slides)
   const displaySlides = useMemo(() => {
     if (galleryItems.length === 0) return [];
     let repeated = [...galleryItems];
-    while (repeated.length < 14) {
+    while (repeated.length < 16) {
       repeated = [...repeated, ...galleryItems];
     }
     return repeated;
@@ -133,7 +147,9 @@ export default function ServicesSection({
                 slidesPerView="auto"
                 centeredSlides={true}
                 loop={true}
-                loopAdditionalSlides={6}
+                loopedSlides={8}
+                loopAdditionalSlides={8}
+                loopPreventsSliding={false}
                 spaceBetween={20}
                 speed={2600}
                 autoplay={{
@@ -141,24 +157,36 @@ export default function ServicesSection({
                   disableOnInteraction: false,
                   pauseOnMouseEnter: false,
                   stopOnLastSlide: false,
-                  waitForTransition: false,
+                  waitForTransition: true,
+                }}
+                onTransitionEnd={(swiper) => {
+                  if (swiper && !swiper.destroyed && swiper.autoplay) {
+                    swiper.autoplay.run();
+                  }
+                }}
+                onSlideChangeTransitionEnd={(swiper) => {
+                  if (swiper && !swiper.destroyed && swiper.autoplay) {
+                    swiper.autoplay.run();
+                  }
+                }}
+                onLoopFix={(swiper) => {
+                  if (swiper && !swiper.destroyed && swiper.autoplay) {
+                    swiper.autoplay.run();
+                  }
                 }}
                 onAutoplayStop={(swiper) => {
                   if (swiper && !swiper.destroyed && swiper.autoplay) {
                     swiper.autoplay.start();
-                  }
-                }}
-                onSlideChangeTransitionEnd={(swiper) => {
-                  if (swiper && !swiper.destroyed && swiper.autoplay && !swiper.autoplay.running) {
-                    swiper.autoplay.start();
+                    swiper.autoplay.run();
                   }
                 }}
                 onTouchEnd={(swiper) => {
                   setTimeout(() => {
                     if (swiper && !swiper.destroyed && swiper.autoplay) {
                       swiper.autoplay.start();
+                      swiper.autoplay.run();
                     }
-                  }, 120);
+                  }, 80);
                 }}
                 coverflowEffect={{
                   rotate: 40,

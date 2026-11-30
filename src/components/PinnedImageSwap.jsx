@@ -38,8 +38,8 @@ export default function PinnedImageSwap({ deliverablesData, items, onInquire }) 
     deliverablesData?.items && deliverablesData.items.length > 0
       ? deliverablesData.items
       : items && items.length > 0
-      ? items
-      : [];
+        ? items
+        : [];
 
   const renderIcon = (iconName, size = 20) => {
     switch (iconName) {
@@ -245,29 +245,7 @@ export default function PinnedImageSwap({ deliverablesData, items, onInquire }) 
                       />
                       <div className="pis-layer-overlay"></div>
 
-                      {/* HUD Overlay Badges */}
-                      <div className="pis-hud-top">
-                        {item.hudTag && (
-                          <div className="pis-hud-pill">
-                            <span className="pis-pulse-dot"></span>
-                            <span>{item.hudTag}</span>
-                          </div>
-                        )}
-                        <div className="pis-hud-status">
-                          <span className="pis-status-dot"></span>
-                          <span>Production Architecture</span>
-                        </div>
-                      </div>
 
-                      <div className="pis-hud-bottom">
-                        {item.metric && (
-                          <div className="pis-hud-metric">
-                            <Sparkles size={13} className="pis-hud-metric-icon" />
-                            <span>{item.metric}</span>
-                          </div>
-                        )}
-                        <div className="pis-hud-brand">BER Services Core Engine</div>
-                      </div>
                     </div>
                   );
                 })}
