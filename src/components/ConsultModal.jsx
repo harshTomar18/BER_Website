@@ -74,11 +74,13 @@ export default function ConsultModal() {
   };
 
   const handlePhoneChange = (e) => {
-    let val = e.target.value;
-    // Only allow numbers, +, -, spaces, ()
-    val = val.replace(/[^0-9+\s\-()]/g, '');
-    if (val.indexOf('+') > 0) {
-      val = val[0] + val.slice(1).replace(/\+/g, '');
+    let val = e.target.value.replace(/[^0-9]/g, '');
+    // If user pasted with 91 country code (12 digits), strip country code 91
+    if (val.startsWith('91') && val.length === 12) {
+      val = val.slice(2);
+    }
+    if (val.length > 10) {
+      val = val.slice(0, 10);
     }
     setFormData((prev) => ({ ...prev, phone: val }));
     if (fieldErrors.phone) {
@@ -98,19 +100,12 @@ export default function ConsultModal() {
       errors.name = 'Please enter your full name (at least 2 characters).';
     }
 
-    // Phone validation
-    const rawPhone = (formData.phone || '').trim();
-    const cleanedPhone = rawPhone.replace(/[\s\-\(\)]/g, '');
-    const phoneDigits = cleanedPhone.replace(/\D/g, '');
-
+    // Phone validation - Exactly 10 digits
+    const rawPhone = (formData.phone || '').trim().replace(/\D/g, '');
     if (!rawPhone) {
       errors.phone = 'Phone number is required.';
-    } else if (phoneDigits.length < 10) {
-      errors.phone = 'Phone number must have at least 10 digits.';
-    } else if (phoneDigits.length > 15) {
-      errors.phone = 'Phone number cannot exceed 15 digits.';
-    } else if (!/^(\+?[0-9]{10,15})$/.test(cleanedPhone)) {
-      errors.phone = 'Please enter a valid phone number (e.g. +91 85273 35977).';
+    } else if (rawPhone.length !== 10) {
+      errors.phone = 'Phone number must be exactly 10 digits.';
     }
 
     // Email validation
@@ -254,10 +249,10 @@ export default function ConsultModal() {
                       type="tel"
                       name="phone"
                       className="cm-input"
-                      placeholder="e.g. +91 85273 35977"
+                      placeholder="e.g. 9876543210"
                       value={formData.phone}
                       onChange={handlePhoneChange}
-                      maxLength={18}
+                      maxLength={10}
                       required
                     />
                   </div>

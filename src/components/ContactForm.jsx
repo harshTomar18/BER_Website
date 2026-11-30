@@ -23,16 +23,14 @@ export default function ContactForm({ onSent }) {
       return;
     }
 
-    // Validate Phone
-    const rawPhone = (data.phone || '').trim();
-    const cleanedPhone = rawPhone.replace(/[\s\-\(\)]/g, '');
-    const phoneDigits = cleanedPhone.replace(/\D/g, '');
+    // Validate Phone - Exactly 10 digits
+    const rawPhone = (data.phone || '').trim().replace(/\D/g, '');
     if (!rawPhone) {
       setError('Phone number is required.');
       return;
     }
-    if (phoneDigits.length < 10 || phoneDigits.length > 15 || !/^(\+?[0-9]{10,15})$/.test(cleanedPhone)) {
-      setError('Please enter a valid phone number (10 to 15 digits).');
+    if (rawPhone.length !== 10) {
+      setError('Phone number must be exactly 10 digits.');
       return;
     }
 
@@ -72,7 +70,18 @@ export default function ContactForm({ onSent }) {
     <form className="cf" onSubmit={submit}>
       <div className="cf__row">
         <input name="name" placeholder="Your Name" value={data.name} onChange={change} required />
-        <input name="phone" type="tel" placeholder="Phone No." value={data.phone} onChange={change} required />
+        <input
+          name="phone"
+          type="tel"
+          placeholder="Phone (10 digits)"
+          value={data.phone}
+          onChange={(e) => {
+            const val = e.target.value.replace(/\D/g, '').slice(0, 10);
+            setData({ ...data, phone: val });
+          }}
+          maxLength={10}
+          required
+        />
       </div>
       <div className="cf__row">
         <input name="email" type="email" placeholder="Email" value={data.email} onChange={change} required />

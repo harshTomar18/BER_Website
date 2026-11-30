@@ -12,14 +12,17 @@ const ContactInquirySchema = new mongoose.Schema(
       type: String,
       required: [true, 'Phone number is required.'],
       trim: true,
-      maxlength: [25, 'Phone number cannot exceed 25 characters.'],
+      maxlength: [20, 'Phone number cannot exceed 20 characters.'],
       validate: {
         validator: function (v) {
           if (!v) return false;
-          const cleaned = v.replace(/[\s\-\(\)]/g, '');
-          return /^(\+?[0-9]{10,15})$/.test(cleaned);
+          let cleaned = v.replace(/[\s\-\(\)]/g, '');
+          if (cleaned.startsWith('+91')) cleaned = cleaned.slice(3);
+          else if (cleaned.startsWith('91') && cleaned.length === 12) cleaned = cleaned.slice(2);
+          else if (cleaned.startsWith('+')) cleaned = cleaned.slice(1);
+          return cleaned.length === 10 && /^\d{10}$/.test(cleaned);
         },
-        message: 'Please enter a valid phone number (10 to 15 digits).',
+        message: 'Phone number must be exactly 10 digits.',
       },
     },
     email: {

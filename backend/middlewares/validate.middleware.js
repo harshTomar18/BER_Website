@@ -15,19 +15,20 @@ export const validateContactInput = (req, res, next) => {
     errors.push({ field: 'name', message: 'Please provide your full name (at least 2 characters).' });
   }
 
-  // Phone Validation
-  const rawPhone = (phone || '').trim();
-  const cleanedPhone = rawPhone.replace(/[\s\-\(\)]/g, '');
-  const phoneDigits = cleanedPhone.replace(/\D/g, '');
+  // Phone Validation - Strictly 10 digits
+  let cleanedPhone = (phone || '').toString().trim().replace(/[\s\-\(\)]/g, '');
+  if (cleanedPhone.startsWith('+91')) {
+    cleanedPhone = cleanedPhone.slice(3);
+  } else if (cleanedPhone.startsWith('91') && cleanedPhone.length === 12) {
+    cleanedPhone = cleanedPhone.slice(2);
+  } else if (cleanedPhone.startsWith('+')) {
+    cleanedPhone = cleanedPhone.slice(1);
+  }
 
-  if (!rawPhone) {
+  if (!phone || !phone.toString().trim()) {
     errors.push({ field: 'phone', message: 'Phone number is required.' });
-  } else if (phoneDigits.length < 10) {
-    errors.push({ field: 'phone', message: 'Phone number must have at least 10 digits.' });
-  } else if (phoneDigits.length > 15) {
-    errors.push({ field: 'phone', message: 'Phone number cannot exceed 15 digits.' });
-  } else if (!/^(\+?[0-9]{10,15})$/.test(cleanedPhone)) {
-    errors.push({ field: 'phone', message: 'Please provide a valid phone number (10 to 15 digits).' });
+  } else if (cleanedPhone.length !== 10 || !/^\d{10}$/.test(cleanedPhone)) {
+    errors.push({ field: 'phone', message: 'Phone number must be exactly 10 digits.' });
   }
 
   // Email Validation

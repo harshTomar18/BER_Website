@@ -20,16 +20,23 @@ export const submitInquiry = async (req, res, next) => {
       return ApiResponse.error(res, 'Please provide a valid email address (e.g. name@company.com).', 400);
     }
 
-    // Validate Phone Number (10 to 15 digits)
-    const cleanedPhone = (phone || '').replace(/[\s\-\(\)]/g, '');
-    const phoneDigits = cleanedPhone.replace(/\D/g, '');
-    if (!cleanedPhone || phoneDigits.length < 10 || phoneDigits.length > 15 || !/^(\+?[0-9]{10,15})$/.test(cleanedPhone)) {
-      return ApiResponse.error(res, 'Please provide a valid phone number (10 to 15 digits).', 400);
+    // Validate Phone Number (Strictly 10 digits)
+    let cleanedPhone = (phone || '').toString().trim().replace(/[\s\-\(\)]/g, '');
+    if (cleanedPhone.startsWith('+91')) {
+      cleanedPhone = cleanedPhone.slice(3);
+    } else if (cleanedPhone.startsWith('91') && cleanedPhone.length === 12) {
+      cleanedPhone = cleanedPhone.slice(2);
+    } else if (cleanedPhone.startsWith('+')) {
+      cleanedPhone = cleanedPhone.slice(1);
+    }
+
+    if (!cleanedPhone || cleanedPhone.length !== 10 || !/^\d{10}$/.test(cleanedPhone)) {
+      return ApiResponse.error(res, 'Phone number must be exactly 10 digits.', 400);
     }
 
     const newInquiry = await ContactInquiry.create({
       name: name.trim(),
-      phone: phone.trim(),
+      phone: cleanedPhone,
       email: email.trim().toLowerCase(),
       company: company ? company.trim() : '',
       service: service || 'General Inquiry',

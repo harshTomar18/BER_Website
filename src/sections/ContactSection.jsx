@@ -150,11 +150,13 @@ export default function ContactSection({
   };
 
   const handlePhoneChange = (e) => {
-    let val = e.target.value;
-    // Allow numbers, +, -, spaces, ()
-    val = val.replace(/[^0-9+\s\-()]/g, '');
-    if (val.indexOf('+') > 0) {
-      val = val[0] + val.slice(1).replace(/\+/g, '');
+    let val = e.target.value.replace(/[^0-9]/g, '');
+    // If user pasted with 91 country code (12 digits), strip country code 91
+    if (val.startsWith('91') && val.length === 12) {
+      val = val.slice(2);
+    }
+    if (val.length > 10) {
+      val = val.slice(0, 10);
     }
     setForm((prev) => ({ ...prev, phone: val }));
     if (fieldErrors.phone) {
@@ -178,18 +180,12 @@ export default function ContactSection({
       errors.email = 'Please enter a valid email address (e.g. name@company.com).';
     }
 
-    const rawPhone = (form.phone || '').trim();
-    const cleanedPhone = rawPhone.replace(/[\s\-\(\)]/g, '');
-    const phoneDigits = cleanedPhone.replace(/\D/g, '');
-
+    // Phone validation - Exactly 10 digits
+    const rawPhone = (form.phone || '').trim().replace(/\D/g, '');
     if (!rawPhone) {
       errors.phone = 'Phone number is required.';
-    } else if (phoneDigits.length < 10) {
-      errors.phone = 'Phone number must have at least 10 digits.';
-    } else if (phoneDigits.length > 15) {
-      errors.phone = 'Phone number cannot exceed 15 digits.';
-    } else if (!/^(\+?[0-9]{10,15})$/.test(cleanedPhone)) {
-      errors.phone = 'Please enter a valid phone number (e.g. +91 85273 35977).';
+    } else if (rawPhone.length !== 10) {
+      errors.phone = 'Phone number must be exactly 10 digits.';
     }
 
     if (!form.message?.trim() || form.message.trim().length < 5) {
@@ -566,10 +562,10 @@ export default function ContactSection({
                         id="contact-phone"
                         name="phone"
                         type="tel"
-                        placeholder="e.g. +91 85273 35977"
+                        placeholder="e.g. 9876543210"
                         value={form.phone}
                         onChange={handlePhoneChange}
-                        maxLength={18}
+                        maxLength={10}
                         autoComplete="tel"
                         required
                       />
