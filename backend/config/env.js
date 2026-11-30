@@ -11,7 +11,7 @@ dotenv.config();
 
 export const config = {
   env: process.env.NODE_ENV || 'development',
-  port: parseInt(process.env.PORT || '5000', 10),
+  port: parseInt(process.env.PORT || '5050', 10),
   mongoUri: process.env.MONGODB_URI,
   clientUrl: process.env.CLIENT_URL || 'http://localhost:5173',
   jwtSecret: process.env.JWT_SECRET || 'ber_media_enterprise_jwt_secret_key_2026_x89a!secure',
