@@ -75,53 +75,6 @@ export default function Portfolio() {
             </h1>
           </div>
 
-          {/* Search & Category Filter Navigation */}
-          <div className="portfolio-nav-section">
-            {/* Search Input Bar */}
-            <div className="portfolio-search-box">
-              <Search size={18} className="portfolio-search-icon" />
-              <input
-                type="text"
-                className="portfolio-search-input"
-                placeholder="Search projects by client, industry, or tech..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-              />
-              {searchQuery && (
-                <button
-                  type="button"
-                  className="portfolio-search-clear"
-                  onClick={() => setSearchQuery('')}
-                  title="Clear search"
-                >
-                  <X size={15} />
-                </button>
-              )}
-            </div>
-
-            {/* Category Filter Pills */}
-            <div className="portfolio-filter-bar">
-              {portfolioCategories.map((cat) => {
-                const isActive = activeCategory === cat.id;
-                const count =
-                  cat.id === 'all'
-                    ? projectsList.length
-                    : projectsList.filter((p) => p.category === cat.id).length;
-
-                return (
-                  <button
-                    key={cat.id}
-                    type="button"
-                    className={`portfolio-filter-btn ${isActive ? 'is-active' : ''}`}
-                    onClick={() => setActiveCategory(cat.id)}
-                  >
-                    <span>{cat.label}</span>
-                    <span className="portfolio-filter-count">{count}</span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
 
 
 
@@ -198,13 +151,15 @@ export default function Portfolio() {
                     {/* Clean Card Information: Client Brand, Category, & Title */}
                     <div className="portfolio-card-info">
                       <div className="portfolio-card-meta-line">
-                        <span className="portfolio-card-client-brand">{project.client}</span>
+                        <span className="portfolio-card-client-brand" title={project.client || ''}>
+                          {project.client || project.categoryLabel || 'BER Showcase'}
+                        </span>
                         <span className="portfolio-card-cat-tag">
                           {project.categoryLabel || project.category}
                         </span>
                       </div>
 
-                      <h3 className="portfolio-card-title">{project.title}</h3>
+                      <h3 className="portfolio-card-title" title={project.title}>{project.title}</h3>
                     </div>
                   </>
                 );

@@ -201,27 +201,7 @@ export default function PinnedImageSwap({ deliverablesData, items, onInquire }) 
           {heading && <h2 className="pis-sec-heading">{heading}</h2>}
           {subtitle && <p className="pis-sec-sub">{subtitle}</p>}
 
-          {/* Interactive Quick-Select Module Tabs Bar */}
-          <div className="pis-tabs-wrapper">
-            <div className="pis-tabs-bar">
-              {displayItems.map((item, idx) => {
-                const isActive = activeIdx === idx;
-                const shortTitle = item.title ? item.title.split('&')[0].trim() : `Module ${idx + 1}`;
-                return (
-                  <button
-                    key={idx}
-                    type="button"
-                    className={`pis-tab-pill ${isActive ? 'is-active' : ''}`}
-                    onClick={() => handleSelectTab(idx)}
-                  >
-                    <span className="pis-tab-dot"></span>
-                    <span className="pis-tab-num">MODULE {String(idx + 1).padStart(2, '0')}</span>
-                    <span className="pis-tab-title">{shortTitle}</span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
+
         </div>
 
         {/* 1. The Layout: Flex container */}

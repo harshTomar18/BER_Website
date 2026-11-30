@@ -150,17 +150,15 @@
   width: 52%;
   position: -webkit-sticky;
   position: sticky;
-  top: 110px;
+  top: 100px;
   align-self: flex-start;
-  height: auto;
+  height: fit-content;
   min-width: 0;
   z-index: 10;
 }
 
 .pis-sticky-box {
-  position: -webkit-sticky;
-  position: sticky;
-  top: 110px;
+  position: relative;
   height: clamp(440px, 58vh, 540px);
   width: 100%;
   border-radius: 24px;

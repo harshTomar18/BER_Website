@@ -385,21 +385,7 @@ export default function FaqSection({
           </div>
         )}
 
-        {/* Optional Category Pills (Non-landing & when > 1 category exists) */}
-        {!isLanding && showCategories && categories.length > 2 && (
-          <div className="faq-sec__categories">
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                type="button"
-                className={`faq-sec__cat-btn ${selectedCategory === cat ? 'is-active' : ''}`}
-                onClick={() => setSelectedCategory(cat)}
-              >
-                {cat === 'ALL' ? 'All Questions' : cat}
-              </button>
-            ))}
-          </div>
-        )}
+
 
         {/* Accordion Container */}
         <div className={`faq-sec__accordion ${isLanding ? 'faq-sec__accordion--landing' : ''}`}>
