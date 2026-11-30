@@ -366,8 +366,28 @@ class AppCore {
     this.onResize();
     this.createGeometry();
     this.createMedias(items, bend, textColor, borderRadius, font);
+    this.setupObserver();
     this.update();
     this.addEventListeners();
+  }
+
+  setupObserver() {
+    this.isVisible = true;
+    if (typeof IntersectionObserver !== 'undefined' && this.container) {
+      this.observer = new IntersectionObserver(
+        ([entry]) => {
+          this.isVisible = entry.isIntersecting;
+          if (this.isVisible && !this.raf) {
+            this.raf = window.requestAnimationFrame(this.update.bind(this));
+          } else if (!this.isVisible && this.raf) {
+            window.cancelAnimationFrame(this.raf);
+            this.raf = null;
+          }
+        },
+        { threshold: 0.05 }
+      );
+      this.observer.observe(this.container);
+    }
   }
 
   createRenderer() {
@@ -534,6 +554,10 @@ class AppCore {
   }
 
   update() {
+    if (!this.isVisible) {
+      this.raf = null;
+      return;
+    }
     this.scroll.current = lerp(this.scroll.current, this.scroll.target, this.scroll.ease);
     const direction = this.scroll.current > this.scroll.last ? 'right' : 'left';
     if (this.medias) {
@@ -563,7 +587,12 @@ class AppCore {
   }
 
   destroy() {
-    window.cancelAnimationFrame(this.raf);
+    if (this.observer) {
+      this.observer.disconnect();
+    }
+    if (this.raf) {
+      window.cancelAnimationFrame(this.raf);
+    }
     window.removeEventListener('resize', this.boundOnResize);
     window.removeEventListener('mousemove', this.boundOnTouchMove);
     window.removeEventListener('mouseup', this.boundOnTouchUp);

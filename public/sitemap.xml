@@ -1,99 +1,105 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://thebermedia.com/</loc>
+    <loc>http://localhost:5173/</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://thebermedia.com/services-we-provide</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://thebermedia.com/portfolio</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://thebermedia.com/news-and-article</loc>
+    <loc>http://localhost:5173/news-and-article</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://thebermedia.com/about-us</loc>
+    <loc>http://localhost:5173/portfolio</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>http://localhost:5173/services-we-provide</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>http://localhost:5173/about-us</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://thebermedia.com/contact-us</loc>
+    <loc>http://localhost:5173/contact-us</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://thebermedia.com/services-we-provide/website-designing-development</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>http://localhost:5173/news-and-article/ecommerce-website-development-key-trends-for-better-customer-experience</loc>
+    <lastmod>2026-11-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://thebermedia.com/services-we-provide/ecommerce-website-development</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>http://localhost:5173/news-and-article/how-ai-is-changing-website-designing-development-in-2026</loc>
+    <lastmod>2026-11-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://thebermedia.com/services-we-provide/mobile-app-development</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>http://localhost:5173/news-and-article/the-future-of-mobile-app-development-ai-ar-smarter-user-experiences</loc>
+    <lastmod>2026-11-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://thebermedia.com/services-we-provide/custom-software-development</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>http://localhost:5173/services-we-provide/ai-automation-services</loc>
+    <lastmod>2026-11-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://thebermedia.com/services-we-provide/digital-marketing</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>http://localhost:5173/services-we-provide/branding-graphic-design-services</loc>
+    <lastmod>2026-11-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://thebermedia.com/services-we-provide/branding-graphic-design-services</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>http://localhost:5173/services-we-provide/custom-software-development</loc>
+    <lastmod>2026-11-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://thebermedia.com/services-we-provide/ai-automation-services</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>http://localhost:5173/services-we-provide/digital-marketing</loc>
+    <lastmod>2026-11-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://thebermedia.com/faq</loc>
+    <loc>http://localhost:5173/services-we-provide/ecommerce-website-development</loc>
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>http://localhost:5173/services-we-provide/mobile-app-development</loc>
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>http://localhost:5173/services-we-provide/website-designing-development</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>http://localhost:5173/faq</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://thebermedia.com/terms-and-conditions</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.4</priority>
-  </url>
-  <url>
-    <loc>https://thebermedia.com/privacy-policy</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.4</priority>
   </url>
 </urlset>

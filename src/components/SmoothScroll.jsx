@@ -47,7 +47,7 @@ export default function SmoothScroll() {
       };
 
       gsap.ticker.add(tickerCallback);
-      gsap.ticker.lagSmoothing(0);
+      gsap.ticker.lagSmoothing(500, 33);
 
       lenis.scrollTo(0, { immediate: true });
       setTimeout(() => {

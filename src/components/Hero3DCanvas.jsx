@@ -53,12 +53,19 @@ export default function Hero3DCanvas({ className = '' }) {
 
       const scene = new Transform();
 
-      // Mouse movement tracker with smooth lerp
+      // Mouse movement tracker with smooth lerp and cached container bounds
       const mouse = { x: 0, y: 0, targetX: 0, targetY: 0 };
+      let containerRect = null;
+      let isVisible = true;
+
       const handleMouseMove = (e) => {
-        const rect = container.getBoundingClientRect();
-        const x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-        const y = -(((e.clientY - rect.top) / rect.height) * 2 - 1);
+        if (!isVisible) return;
+        if (!containerRect) {
+          containerRect = container.getBoundingClientRect();
+        }
+        if (!containerRect.width || !containerRect.height) return;
+        const x = ((e.clientX - containerRect.left) / containerRect.width) * 2 - 1;
+        const y = -(((e.clientY - containerRect.top) / containerRect.height) * 2 - 1);
         mouse.targetX = x;
         mouse.targetY = y;
       };
@@ -236,10 +243,10 @@ export default function Hero3DCanvas({ className = '' }) {
       // ----------------------------------------------------
       let raf = 0;
       let time = 0;
-      let isVisible = true;
 
       const onResize = () => {
         if (!container) return;
+        containerRect = container.getBoundingClientRect();
         const width = container.clientWidth;
         const height = container.clientHeight;
         renderer.setSize(width, height);
@@ -276,8 +283,14 @@ export default function Hero3DCanvas({ className = '' }) {
       const observer = new IntersectionObserver(
         ([entry]) => {
           isVisible = entry.isIntersecting;
-          if (isVisible && !raf) {
-            raf = requestAnimationFrame(update);
+          if (isVisible) {
+            if (container) containerRect = container.getBoundingClientRect();
+            if (!raf) {
+              raf = requestAnimationFrame(update);
+            }
+          } else if (raf) {
+            cancelAnimationFrame(raf);
+            raf = 0;
           }
         },
         { threshold: 0.05 }

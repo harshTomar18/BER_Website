@@ -34,6 +34,7 @@ export default function PinnedScrollScrub({
 }) {
   const containerRef = useRef(null);
   const [activeTab, setActiveTab] = useState(0);
+  const activeTabRef = useRef(0);
 
   // Helper to render matching icon
   const getCardIcon = (iconName) => {
@@ -122,7 +123,10 @@ export default function PinnedScrollScrub({
             const p = self.progress;
             const step = 1 / featureCards.length;
             const active = Math.min(Math.floor(p / step), featureCards.length - 1);
-            setActiveTab(active);
+            if (activeTabRef.current !== active) {
+              activeTabRef.current = active;
+              setActiveTab(active);
+            }
           },
         },
       });

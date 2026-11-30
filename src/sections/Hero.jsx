@@ -109,20 +109,47 @@ export default function Hero() {
     return () => clearInterval(timer);
   }, [hero?.dynamicWords]);
 
-  // 3. Subtle 3D Card Tilt on Mouse Move
+  // 3. Subtle 3D Card Tilt on Mouse Move (RAF Throttled with Cached Rect)
+  const cardRectRef = useRef(null);
+  const cardRafRef = useRef(null);
+
+  const handleCardMouseEnter = () => {
+    if (cardRef.current) {
+      cardRectRef.current = cardRef.current.getBoundingClientRect();
+    }
+  };
+
   const handleCardMouseMove = (e) => {
     const card = cardRef.current;
     if (!card) return;
-    const rect = card.getBoundingClientRect();
+    if (!cardRectRef.current) {
+      cardRectRef.current = card.getBoundingClientRect();
+    }
+    const rect = cardRectRef.current;
+    if (!rect.width || !rect.height) return;
+
     const x = e.clientX - rect.left - rect.width / 2;
     const y = e.clientY - rect.top - rect.height / 2;
     const rotateX = -(y / rect.height) * 12;
     const rotateY = (x / rect.width) * 12;
-    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+
+    if (!cardRafRef.current) {
+      cardRafRef.current = requestAnimationFrame(() => {
+        if (card) {
+          card.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-4px)`;
+        }
+        cardRafRef.current = null;
+      });
+    }
   };
 
   const handleCardMouseLeave = () => {
     const card = cardRef.current;
+    if (cardRafRef.current) {
+      cancelAnimationFrame(cardRafRef.current);
+      cardRafRef.current = null;
+    }
+    cardRectRef.current = null;
     if (!card) return;
     card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)`;
   };
@@ -264,6 +291,7 @@ export default function Hero() {
           <div
             ref={cardRef}
             className="hero__platform-window"
+            onMouseEnter={handleCardMouseEnter}
             onMouseMove={handleCardMouseMove}
             onMouseLeave={handleCardMouseLeave}
           >

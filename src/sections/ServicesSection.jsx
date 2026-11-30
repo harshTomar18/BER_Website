@@ -29,6 +29,8 @@ export default function ServicesSection({
   const [servicesList, setServicesList] = useState([]);
   const [loading, setLoading] = useState(true);
   const swiperInstanceRef = useRef(null);
+  const sectionRef = useRef(null);
+  const isSectionVisibleRef = useRef(true);
 
   // Fetch dynamic services from database
   useEffect(() => {
@@ -52,11 +54,11 @@ export default function ServicesSection({
     };
   }, []);
 
-  // Guarantee autoplay never stops when window/tab regains focus or visibility, or after interaction
+  // Guarantee autoplay runs smoothly when in view, and pauses when offscreen to preserve CPU/GPU
   useEffect(() => {
     const handleResume = () => {
       const swiper = swiperInstanceRef.current;
-      if (swiper && !swiper.destroyed && swiper.autoplay) {
+      if (isSectionVisibleRef.current && swiper && !swiper.destroyed && swiper.autoplay) {
         if (!swiper.autoplay.running) {
           swiper.autoplay.start();
         }
@@ -66,8 +68,29 @@ export default function ServicesSection({
     window.addEventListener('focus', handleResume);
     document.addEventListener('visibilitychange', handleResume);
 
-    // Watchdog to ensure continuous infinite auto-scrolling never stalls or stops
+    // IntersectionObserver: automatically pauses autoplay when scrolled outside viewport
+    let observer = null;
+    if (typeof IntersectionObserver !== 'undefined' && sectionRef.current) {
+      observer = new IntersectionObserver(
+        ([entry]) => {
+          isSectionVisibleRef.current = entry.isIntersecting;
+          const swiper = swiperInstanceRef.current;
+          if (swiper && !swiper.destroyed && swiper.autoplay) {
+            if (entry.isIntersecting) {
+              if (!swiper.autoplay.running) swiper.autoplay.start();
+            } else {
+              if (swiper.autoplay.running) swiper.autoplay.stop();
+            }
+          }
+        },
+        { threshold: 0.05 }
+      );
+      observer.observe(sectionRef.current);
+    }
+
+    // Watchdog to ensure continuous infinite auto-scrolling never stalls while visible
     const watchdog = setInterval(() => {
+      if (!isSectionVisibleRef.current) return;
       const swiper = swiperInstanceRef.current;
       if (swiper && !swiper.destroyed && swiper.autoplay) {
         if (!swiper.autoplay.running) {
@@ -77,6 +100,7 @@ export default function ServicesSection({
     }, 1200);
 
     return () => {
+      if (observer) observer.disconnect();
       window.removeEventListener('focus', handleResume);
       document.removeEventListener('visibilitychange', handleResume);
       clearInterval(watchdog);
@@ -111,7 +135,7 @@ export default function ServicesSection({
   };
 
   return (
-    <section className={`section svc-section ${isLanding ? 'svc-section--landing' : ''}`}>
+    <section ref={sectionRef} className={`section svc-section ${isLanding ? 'svc-section--landing' : ''}`}>
       <div className="container">
         {showHeading && (
           <div className="svc-header-wrap">
