@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
@@ -18,7 +18,7 @@ import './ServicesSection.css';
  * ServicesSection - 3D Coverflow Smooth Auto Carousel
  * Matching Skiper49 / Carousel_003 3D Layout
  * 100% Dynamic from MongoDB Atlas via serviceApi
- * Smooth continuous auto-motion, no dots, no arrows, pause on hover
+ * Non-Stop Continuous Auto-Motion with zero freezing or random stops
  */
 export default function ServicesSection({
   showHeading = true,
@@ -28,6 +28,7 @@ export default function ServicesSection({
   const navigate = useNavigate();
   const [servicesList, setServicesList] = useState([]);
   const [loading, setLoading] = useState(true);
+  const swiperInstanceRef = useRef(null);
 
   // Fetch dynamic services from database
   useEffect(() => {
@@ -51,6 +52,25 @@ export default function ServicesSection({
     };
   }, []);
 
+  // Guarantee autoplay never stops when window/tab regains focus or visibility
+  useEffect(() => {
+    const handleResume = () => {
+      if (swiperInstanceRef.current && !swiperInstanceRef.current.destroyed && swiperInstanceRef.current.autoplay) {
+        if (!swiperInstanceRef.current.autoplay.running) {
+          swiperInstanceRef.current.autoplay.start();
+        }
+      }
+    };
+
+    window.addEventListener('focus', handleResume);
+    document.addEventListener('visibilitychange', handleResume);
+
+    return () => {
+      window.removeEventListener('focus', handleResume);
+      document.removeEventListener('visibilitychange', handleResume);
+    };
+  }, []);
+
   const galleryItems = useMemo(() => {
     return servicesList.map((s) => ({
       _id: s._id || s.slug,
@@ -62,11 +82,11 @@ export default function ServicesSection({
     })).filter((item) => item.image || item.title);
   }, [servicesList]);
 
-  // Ensure plenty of slides for seamless continuous loop motion
+  // Ensure plenty of slides for seamless continuous loop motion (min 14 slides)
   const displaySlides = useMemo(() => {
     if (galleryItems.length === 0) return [];
     let repeated = [...galleryItems];
-    while (repeated.length < 12) {
+    while (repeated.length < 14) {
       repeated = [...repeated, ...galleryItems];
     }
     return repeated;
@@ -105,17 +125,40 @@ export default function ServicesSection({
               className="w-full"
             >
               <Swiper
+                onSwiper={(swiper) => {
+                  swiperInstanceRef.current = swiper;
+                }}
                 effect="coverflow"
                 grabCursor={true}
                 slidesPerView="auto"
                 centeredSlides={true}
                 loop={true}
+                loopAdditionalSlides={6}
                 spaceBetween={20}
-                speed={2400}
+                speed={2600}
                 autoplay={{
                   delay: 0,
                   disableOnInteraction: false,
-                  pauseOnMouseEnter: true,
+                  pauseOnMouseEnter: false,
+                  stopOnLastSlide: false,
+                  waitForTransition: false,
+                }}
+                onAutoplayStop={(swiper) => {
+                  if (swiper && !swiper.destroyed && swiper.autoplay) {
+                    swiper.autoplay.start();
+                  }
+                }}
+                onSlideChangeTransitionEnd={(swiper) => {
+                  if (swiper && !swiper.destroyed && swiper.autoplay && !swiper.autoplay.running) {
+                    swiper.autoplay.start();
+                  }
+                }}
+                onTouchEnd={(swiper) => {
+                  setTimeout(() => {
+                    if (swiper && !swiper.destroyed && swiper.autoplay) {
+                      swiper.autoplay.start();
+                    }
+                  }, 120);
                 }}
                 coverflowEffect={{
                   rotate: 40,
