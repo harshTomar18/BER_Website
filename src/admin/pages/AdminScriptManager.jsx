@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import {
+  Globe,
   Code,
   ShieldCheck,
   CheckCircle2,
