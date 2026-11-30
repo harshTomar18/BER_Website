@@ -22,66 +22,6 @@ import AdminLayout from '../components/AdminLayout';
 import { scriptApi } from '../../api';
 import '../styles/AdminScriptManager.css';
 
-const PRESETS = {
-  gtmHead: {
-    name: 'Google Tag Manager (Head)',
-    category: 'Analytics',
-    placement: 'HEAD',
-    code: `<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-XXXXXXX');</script>
-<!-- End Google Tag Manager -->`,
-  },
-  gtmBody: {
-    name: 'Google Tag Manager (Body Noscript)',
-    category: 'Analytics',
-    placement: 'BODY_START',
-    code: `<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-XXXXXXX"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->`,
-  },
-  ga4: {
-    name: 'Google Analytics 4 (gtag.js)',
-    category: 'Analytics',
-    placement: 'HEAD',
-    code: `<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-XXXXXXXXXX');
-</script>`,
-  },
-  metaPixel: {
-    name: 'Meta Pixel Code',
-    category: 'Marketing',
-    placement: 'HEAD',
-    code: `<!-- Meta Pixel Code -->
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '123456789012345');
-fbq('track', 'PageView');
-</script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=123456789012345&ev=PageView&noscript=1"
-/></noscript>
-<!-- End Meta Pixel Code -->`,
-  },
-};
-
 const INITIAL_FORM_STATE = {
   name: '',
   category: 'Analytics',
@@ -166,19 +106,6 @@ export default function AdminScriptManager() {
     setModalMode('edit');
     setFormData({ ...script });
     setIsModalOpen(true);
-  };
-
-  // Load Preset Template
-  const handleApplyPreset = (presetKey) => {
-    const preset = PRESETS[presetKey];
-    if (!preset) return;
-    setFormData((prev) => ({
-      ...prev,
-      name: prev.name || preset.name,
-      category: preset.category,
-      placement: preset.placement,
-      codeSnippet: preset.code,
-    }));
   };
 
   // Save Script (Create or Update)
@@ -721,48 +648,6 @@ export default function AdminScriptManager() {
                           Before closing &lt;/body&gt;. Ideal for non-blocking conversion trackers or chat widgets.
                         </p>
                       </div>
-                    </div>
-                  </div>
-
-                  {/* Preset Templates */}
-                  <div className="ascm-field-group">
-                    <div className="ascm-label-row">
-                      <span className="ascm-label">Preset Templates</span>
-                      <span className="ascm-sublabel">Click to load standard approved snippets</span>
-                    </div>
-
-                    <div className="ascm-preset-row">
-                      <button
-                        type="button"
-                        className="ascm-preset-btn"
-                        onClick={() => handleApplyPreset('gtmHead')}
-                      >
-                        + Google Tag Manager (Head)
-                      </button>
-
-                      <button
-                        type="button"
-                        className="ascm-preset-btn"
-                        onClick={() => handleApplyPreset('gtmBody')}
-                      >
-                        + Google Tag Manager (Body Noscript)
-                      </button>
-
-                      <button
-                        type="button"
-                        className="ascm-preset-btn"
-                        onClick={() => handleApplyPreset('ga4')}
-                      >
-                        + Google Analytics 4 (gtag.js)
-                      </button>
-
-                      <button
-                        type="button"
-                        className="ascm-preset-btn"
-                        onClick={() => handleApplyPreset('metaPixel')}
-                      >
-                        + Meta Pixel Code
-                      </button>
                     </div>
                   </div>
 

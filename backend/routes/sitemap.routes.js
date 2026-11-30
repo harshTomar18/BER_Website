@@ -13,6 +13,7 @@ const router = express.Router();
 
 // Public: Directly get sitemap XML via API router as well
 router.get('/xml', generateSitemapXml);
+router.get('/sitemap.xml', generateSitemapXml);
 
 // Protected: Admin Sitemap Management
 router.get('/admin', requireAuth, getAdminSitemapList);

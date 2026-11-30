@@ -1,8 +1,34 @@
+import fs from 'fs';
+import path from 'path';
 import Sitemap from '../models/Sitemap.model.js';
 import Service from '../models/Service.model.js';
 import Blog from '../models/Blog.model.js';
 import Seo from '../models/Seo.model.js';
 import ApiResponse from '../utils/apiResponse.js';
+
+export const writeSitemapToDisk = (xml) => {
+  try {
+    const candidates = [
+      path.resolve(process.cwd(), 'public', 'sitemap.xml'),
+      path.resolve(process.cwd(), 'dist', 'sitemap.xml'),
+      path.resolve(process.cwd(), '..', 'public', 'sitemap.xml'),
+      path.resolve(process.cwd(), '..', 'dist', 'sitemap.xml'),
+      '/var/www/thebermedia/dist/sitemap.xml',
+      '/var/www/thebermedia/public/sitemap.xml',
+    ];
+
+    for (const target of candidates) {
+      try {
+        const dir = path.dirname(target);
+        if (fs.existsSync(dir)) {
+          fs.writeFileSync(target, xml, 'utf8');
+        }
+      } catch (_) {}
+    }
+  } catch (err) {
+    console.warn('[Sitemap] Notice writing to disk:', err?.message || err);
+  }
+};
 
 export const DEFAULT_CORE_ROUTES = [
   { loc: '/', title: 'Homepage', category: 'core', priority: 1.0, changefreq: 'weekly', isIncluded: true },
@@ -83,6 +109,29 @@ export const syncDynamicSitemap = async () => {
  */
 export const seedDefaultSitemap = async () => {
   await syncDynamicSitemap();
+  try {
+    const baseUrl = (process.env.CLIENT_URL || 'https://thebermedia.com').replace(/\/+$/, '');
+    const entries = await Sitemap.find({ isIncluded: true }).sort({ priority: -1, loc: 1 });
+    const noindexPages = await Seo.find({ robots: /noindex/i }).select('pagePath');
+    const noindexPaths = new Set(noindexPages.map((p) => p.pagePath));
+    const validUrls = entries.filter((e) => !noindexPaths.has(e.loc));
+    const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${validUrls
+  .map(
+    (item) => `  <url>
+    <loc>${baseUrl}${item.loc}</loc>
+    <lastmod>${(item.lastmod || new Date()).toISOString().slice(0, 10)}</lastmod>
+    <changefreq>${item.changefreq || 'weekly'}</changefreq>
+    <priority>${Number(item.priority || 0.8).toFixed(1)}</priority>
+  </url>`
+  )
+  .join('\n')}
+</urlset>`;
+    writeSitemapToDisk(xml);
+  } catch (e) {
+    console.warn('[Sitemap Seeder] Notice generating initial xml file:', e?.message || e);
+  }
   console.log('🌱 [Sitemap Seeder] Dynamic XML Sitemap synchronization complete.');
 };
 
@@ -122,6 +171,7 @@ ${validUrls
 
     res.header('Content-Type', 'application/xml; charset=utf-8');
     res.header('Cache-Control', 'public, max-age=1800, s-maxage=1800');
+    writeSitemapToDisk(xml);
     return res.status(200).send(xml);
   } catch (error) {
     next(error);
