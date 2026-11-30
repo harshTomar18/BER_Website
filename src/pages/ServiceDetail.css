@@ -1454,9 +1454,11 @@
   }
 
   .sd-side-tabs-card,
-  .sd-quick-card {
+  .sd-quick-card,
+  .sd-intro-content {
     padding: 20px 16px;
     border-radius: 16px;
+    box-sizing: border-box;
   }
 
   .sd-quick-contacts {

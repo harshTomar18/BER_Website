@@ -288,6 +288,7 @@
 .hero__platform-window {
   width: 100%;
   max-width: 530px;
+  box-sizing: border-box;
   background: rgba(6, 18, 48, 0.82);
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
@@ -675,6 +676,8 @@
   .hero__title {
     font-size: clamp(1.85rem, 7.5vw, 2.25rem);
     line-height: 1.22;
+    word-break: break-word;
+    overflow-wrap: break-word;
   }
 
   .hero__dynamic-wrap {
@@ -704,15 +707,60 @@
     justify-content: center;
     padding: 13px 24px;
     font-size: 0.95rem;
+    box-sizing: border-box;
   }
 
-  .hero__window {
-    border-radius: 14px;
+  .hero__visual {
+    width: 100%;
+    max-width: 100%;
   }
 
-  .hero__window-body {
+  .hero__platform-window {
+    border-radius: 16px;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .hero__window-bar {
+    padding: 10px 12px;
+    gap: 8px;
+    box-sizing: border-box;
+  }
+
+  .hero__window-dots {
+    gap: 5px;
+    flex-shrink: 0;
+  }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+  }
+
+  .hero__window-badge {
+    font-size: 0.68rem;
+    padding: 3px 8px;
+    max-width: 140px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .hero__window-live {
+    font-size: 0.66rem;
+    gap: 4px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .hero__window-content {
     padding: 14px 12px;
     gap: 12px;
+  }
+
+  .hero__video-box {
+    min-height: 175px;
+    max-height: 200px;
   }
 
   .hero__stat-grid {
@@ -735,7 +783,27 @@
   }
 
   .hero__title {
-    font-size: 1.7rem;
+    font-size: 1.68rem;
+  }
+
+  .hero__window-bar {
+    padding: 8px 10px;
+    gap: 6px;
+  }
+
+  .hero__window-badge {
+    max-width: 110px;
+    font-size: 0.62rem;
+    padding: 2px 6px;
+  }
+
+  .hero__window-live {
+    font-size: 0.62rem;
+  }
+
+  .hero__window-content {
+    padding: 10px 8px;
+    gap: 10px;
   }
 
   .hero__stat-card {

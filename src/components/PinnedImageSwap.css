@@ -631,6 +631,14 @@
 
   .pis-tabs-wrapper {
     justify-content: flex-start;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 4px 0;
+    max-width: 100%;
+  }
+
+  .pis-tabs-wrapper::-webkit-scrollbar {
+    display: none;
   }
 
   .pis-sticky-box {

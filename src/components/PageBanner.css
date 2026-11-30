@@ -18,6 +18,8 @@
 .pb__crumbs {
     color: #a4bde6;
     font-size: 0.9rem;
+    line-height: 1.5;
+    word-break: break-word;
 }
 
 .pb__crumbs a {
@@ -27,4 +29,22 @@
 
 .pb__crumbs a:hover {
     color: var(--color-accent);
+}
+
+@media (max-width: 640px) {
+    .pb {
+        padding: 32px 0 28px;
+    }
+
+    .pb__title {
+        font-size: clamp(1.65rem, 5.8vw, 2.15rem);
+        margin-bottom: 8px;
+        line-height: 1.25;
+        word-break: break-word;
+    }
+
+    .pb__crumbs {
+        font-size: 0.82rem;
+        padding: 0 10px;
+    }
 }

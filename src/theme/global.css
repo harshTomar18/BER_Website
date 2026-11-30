@@ -12,7 +12,7 @@ html {
   scroll-behavior: smooth;
   max-width: 100%;
   width: 100%;
-  overflow-x: clip;
+  overflow-x: hidden;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -32,7 +32,7 @@ body {
   max-width: 100%;
   width: 100%;
   position: relative;
-  overflow-x: clip;
+  overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -48,7 +48,7 @@ body {
 main {
   max-width: 100%;
   width: 100%;
-  overflow-x: clip;
+  overflow-x: hidden;
   position: relative;
 }
 
@@ -136,7 +136,7 @@ h3 {
 .section {
   padding: var(--section-pad) 0;
   max-width: 100%;
-  overflow-x: clip;
+  overflow-x: hidden;
 }
 
 .section--alt {

@@ -425,7 +425,61 @@
 
 @media (max-width: 768px) {
   .portfolio-page-wrap {
-    padding: 30px 0 50px;
+    padding: 24px 0 45px;
+  }
+
+  .portfolio-header {
+    margin-bottom: 2px;
+  }
+
+  .portfolio-heading {
+    font-size: clamp(1.85rem, 6.2vw, 2.3rem);
+  }
+
+  .portfolio-nav-section {
+    gap: 14px;
+  }
+
+  .portfolio-search-box {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .portfolio-search-input {
+    font-size: 0.85rem;
+    padding: 10px 36px 10px 42px;
+    box-sizing: border-box;
+  }
+
+  .portfolio-search-icon {
+    left: 14px;
+  }
+
+  /* Sleek, touch-scrollable horizontal filter bar on mobile */
+  .portfolio-filter-bar {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    justify-content: flex-start;
+    padding: 6px 8px;
+    border-radius: 9999px;
+    gap: 6px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .portfolio-filter-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .portfolio-filter-btn {
+    flex-shrink: 0;
+    white-space: nowrap;
+    padding: 7px 14px;
+    font-size: 0.8rem;
   }
 
   .portfolio-showcase-grid {
@@ -433,13 +487,43 @@
     gap: 20px;
   }
 
+  .portfolio-card-media {
+    aspect-ratio: 16 / 10;
+  }
+
+  .portfolio-card-info {
+    padding: 15px 16px 18px;
+  }
+
+  .portfolio-card-title {
+    font-size: 1.05rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .portfolio-page-wrap {
+    padding: 18px 0 35px;
+  }
+
+  .portfolio-heading {
+    font-size: 1.75rem;
+  }
+
   .portfolio-filter-bar {
-    border-radius: 16px;
-    padding: 6px;
+    padding: 4px 6px;
+    border-radius: 20px;
   }
 
   .portfolio-filter-btn {
-    padding: 6px 12px;
-    font-size: 0.8rem;
+    padding: 6px 11px;
+    font-size: 0.76rem;
+    gap: 6px;
+  }
+
+  .portfolio-filter-count {
+    font-size: 0.65rem;
+    padding: 0 4px;
+    min-width: 16px;
+    height: 16px;
   }
 }
