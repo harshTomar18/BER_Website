@@ -135,30 +135,83 @@ export default function ContactSection({
 
   const [status, setStatus] = useState('idle');
   const [error, setError] = useState('');
+  const [fieldErrors, setFieldErrors] = useState({});
 
   const handleChange = (e) => {
-    setForm({
-      ...form,
-      [e.target.name]: e.target.value,
-    });
+    const { name, value } = e.target;
+    setForm((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+    if (fieldErrors[name]) {
+      setFieldErrors((prev) => ({ ...prev, [name]: null }));
+    }
     setError('');
+  };
+
+  const handlePhoneChange = (e) => {
+    let val = e.target.value;
+    // Allow numbers, +, -, spaces, ()
+    val = val.replace(/[^0-9+\s\-()]/g, '');
+    if (val.indexOf('+') > 0) {
+      val = val[0] + val.slice(1).replace(/\+/g, '');
+    }
+    setForm((prev) => ({ ...prev, phone: val }));
+    if (fieldErrors.phone) {
+      setFieldErrors((prev) => ({ ...prev, phone: null }));
+    }
+    setError('');
+  };
+
+  const validateForm = () => {
+    const errors = {};
+
+    if (!form.name?.trim() || form.name.trim().length < 2) {
+      errors.name = 'Please enter your full name (at least 2 characters).';
+    }
+
+    const rawEmail = (form.email || '').trim();
+    const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+    if (!rawEmail) {
+      errors.email = 'Email address is required.';
+    } else if (!emailRegex.test(rawEmail)) {
+      errors.email = 'Please enter a valid email address (e.g. name@company.com).';
+    }
+
+    const rawPhone = (form.phone || '').trim();
+    const cleanedPhone = rawPhone.replace(/[\s\-\(\)]/g, '');
+    const phoneDigits = cleanedPhone.replace(/\D/g, '');
+
+    if (!rawPhone) {
+      errors.phone = 'Phone number is required.';
+    } else if (phoneDigits.length < 10) {
+      errors.phone = 'Phone number must have at least 10 digits.';
+    } else if (phoneDigits.length > 15) {
+      errors.phone = 'Phone number cannot exceed 15 digits.';
+    } else if (!/^(\+?[0-9]{10,15})$/.test(cleanedPhone)) {
+      errors.phone = 'Please enter a valid phone number (e.g. +91 85273 35977).';
+    }
+
+    if (!form.message?.trim() || form.message.trim().length < 5) {
+      errors.message = 'Please describe your project (at least 5 characters).';
+    }
+
+    return errors;
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
 
-    if (!form.name.trim() || !form.email.trim() || !form.phone.trim() || !form.message.trim()) {
-      setError('Please complete all required fields (Name, Email, Phone, Message).');
-      return;
-    }
-
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
-      setError('Please enter a valid email address.');
+    const errors = validateForm();
+    if (Object.keys(errors).length > 0) {
+      setFieldErrors(errors);
+      setError(Object.values(errors)[0]);
       return;
     }
 
     setStatus('loading');
+    setFieldErrors({});
 
     try {
       if (typeof onSubmit === 'function') {
@@ -460,7 +513,7 @@ export default function ContactSection({
                     <label htmlFor="contact-name">
                       Your Name <span className="field-req">*</span>
                     </label>
-                    <div className="input-icon-wrap">
+                    <div className={`input-icon-wrap ${fieldErrors.name ? 'has-error' : ''}`}>
                       <User size={18} className="input-icon" />
                       <input
                         id="contact-name"
@@ -473,13 +526,16 @@ export default function ContactSection({
                         required
                       />
                     </div>
+                    {fieldErrors.name && (
+                      <span className="field-error-msg">{fieldErrors.name}</span>
+                    )}
                   </div>
 
                   <div className="form-field">
                     <label htmlFor="contact-email">
                       Email Address <span className="field-req">*</span>
                     </label>
-                    <div className="input-icon-wrap">
+                    <div className={`input-icon-wrap ${fieldErrors.email ? 'has-error' : ''}`}>
                       <Mail size={18} className="input-icon" />
                       <input
                         id="contact-email"
@@ -492,6 +548,9 @@ export default function ContactSection({
                         required
                       />
                     </div>
+                    {fieldErrors.email && (
+                      <span className="field-error-msg">{fieldErrors.email}</span>
+                    )}
                   </div>
                 </div>
 
@@ -501,7 +560,7 @@ export default function ContactSection({
                     <label htmlFor="contact-phone">
                       Phone Number <span className="field-req">*</span>
                     </label>
-                    <div className="input-icon-wrap">
+                    <div className={`input-icon-wrap ${fieldErrors.phone ? 'has-error' : ''}`}>
                       <Phone size={18} className="input-icon" />
                       <input
                         id="contact-phone"
@@ -509,11 +568,15 @@ export default function ContactSection({
                         type="tel"
                         placeholder="e.g. +91 85273 35977"
                         value={form.phone}
-                        onChange={handleChange}
+                        onChange={handlePhoneChange}
+                        maxLength={18}
                         autoComplete="tel"
                         required
                       />
                     </div>
+                    {fieldErrors.phone && (
+                      <span className="field-error-msg">{fieldErrors.phone}</span>
+                    )}
                   </div>
 
                   <div className="form-field">

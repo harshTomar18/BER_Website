@@ -11,25 +11,36 @@ export const validateContactInput = (req, res, next) => {
   const errors = [];
 
   // Required Field Checks
-  if (!name || !name.trim()) {
-    errors.push({ field: 'name', message: 'Name is required.' });
+  if (!name || !name.trim() || name.trim().length < 2) {
+    errors.push({ field: 'name', message: 'Please provide your full name (at least 2 characters).' });
   }
 
-  if (!phone || !phone.trim()) {
+  // Phone Validation
+  const rawPhone = (phone || '').trim();
+  const cleanedPhone = rawPhone.replace(/[\s\-\(\)]/g, '');
+  const phoneDigits = cleanedPhone.replace(/\D/g, '');
+
+  if (!rawPhone) {
     errors.push({ field: 'phone', message: 'Phone number is required.' });
+  } else if (phoneDigits.length < 10) {
+    errors.push({ field: 'phone', message: 'Phone number must have at least 10 digits.' });
+  } else if (phoneDigits.length > 15) {
+    errors.push({ field: 'phone', message: 'Phone number cannot exceed 15 digits.' });
+  } else if (!/^(\+?[0-9]{10,15})$/.test(cleanedPhone)) {
+    errors.push({ field: 'phone', message: 'Please provide a valid phone number (10 to 15 digits).' });
   }
 
-  if (!email || !email.trim()) {
+  // Email Validation
+  const rawEmail = (email || '').trim();
+  const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+  if (!rawEmail) {
     errors.push({ field: 'email', message: 'Email address is required.' });
-  } else {
-    const emailRegex = /^\S+@\S+\.\S+$/;
-    if (!emailRegex.test(email.trim())) {
-      errors.push({ field: 'email', message: 'Please provide a valid email format.' });
-    }
+  } else if (!emailRegex.test(rawEmail)) {
+    errors.push({ field: 'email', message: 'Please provide a valid email address (e.g. name@company.com).' });
   }
 
   if (errors.length > 0) {
-    return ApiResponse.error(res, 'Validation failed for one or more fields.', 400, errors);
+    return ApiResponse.error(res, errors[0].message, 400, errors);
   }
 
   // Sanitize inputs before passing to controller

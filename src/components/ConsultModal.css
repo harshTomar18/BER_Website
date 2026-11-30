@@ -335,6 +335,20 @@
 }
 
 /* Error message */
+.cm-input-wrapper.has-error .cm-input {
+  border-color: #ef4444 !important;
+  background-color: #fef2f2 !important;
+}
+
+.cm-field-err {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #dc2626;
+  margin-top: 3px;
+  line-height: 1.25;
+}
+
 .cm-error-alert {
   background: #fef2f2;
   border: 1px solid #fecaca;

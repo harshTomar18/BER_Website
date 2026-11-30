@@ -13,13 +13,21 @@ const ContactInquirySchema = new mongoose.Schema(
       required: [true, 'Phone number is required.'],
       trim: true,
       maxlength: [25, 'Phone number cannot exceed 25 characters.'],
+      validate: {
+        validator: function (v) {
+          if (!v) return false;
+          const cleaned = v.replace(/[\s\-\(\)]/g, '');
+          return /^(\+?[0-9]{10,15})$/.test(cleaned);
+        },
+        message: 'Please enter a valid phone number (10 to 15 digits).',
+      },
     },
     email: {
       type: String,
       required: [true, 'Email address is required.'],
       trim: true,
       lowercase: true,
-      match: [/^\S+@\S+\.\S+$/, 'Please enter a valid email address.'],
+      match: [/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/, 'Please enter a valid email address.'],
     },
     company: {
       type: String,

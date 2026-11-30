@@ -9,13 +9,31 @@ export const submitInquiry = async (req, res, next) => {
     const { name, phone, email, company, service, message, type } = req.body;
     const clientIp = req.ip || req.headers['x-forwarded-for'] || req.socket.remoteAddress || '';
 
+    // Validate Name
+    if (!name || !name.trim() || name.trim().length < 2) {
+      return ApiResponse.error(res, 'Please provide your full name (at least 2 characters).', 400);
+    }
+
+    // Validate Email
+    const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+    if (!email || !emailRegex.test(email.trim())) {
+      return ApiResponse.error(res, 'Please provide a valid email address (e.g. name@company.com).', 400);
+    }
+
+    // Validate Phone Number (10 to 15 digits)
+    const cleanedPhone = (phone || '').replace(/[\s\-\(\)]/g, '');
+    const phoneDigits = cleanedPhone.replace(/\D/g, '');
+    if (!cleanedPhone || phoneDigits.length < 10 || phoneDigits.length > 15 || !/^(\+?[0-9]{10,15})$/.test(cleanedPhone)) {
+      return ApiResponse.error(res, 'Please provide a valid phone number (10 to 15 digits).', 400);
+    }
+
     const newInquiry = await ContactInquiry.create({
-      name,
-      phone,
-      email,
-      company: company || '',
+      name: name.trim(),
+      phone: phone.trim(),
+      email: email.trim().toLowerCase(),
+      company: company ? company.trim() : '',
       service: service || 'General Inquiry',
-      message: message || '',
+      message: message ? message.trim() : '',
       type: type === 'consultation' ? 'consultation' : 'contact',
       ipAddress: clientIp,
     });

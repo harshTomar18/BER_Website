@@ -31,6 +31,7 @@ const initialFormData = {
 export default function ConsultModal() {
   const { open, closeModal } = useConsult();
   const [formData, setFormData] = useState(initialFormData);
+  const [fieldErrors, setFieldErrors] = useState({});
   const [loading, setLoading] = useState(false);
   const [sent, setSent] = useState(false);
   const [error, setError] = useState(null);
@@ -54,6 +55,7 @@ export default function ConsultModal() {
       document.body.style.overflow = '';
       setSent(false);
       setError(null);
+      setFieldErrors({});
     }
     return () => {
       document.body.style.overflow = '';
@@ -65,6 +67,23 @@ export default function ConsultModal() {
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
+    if (fieldErrors[name]) {
+      setFieldErrors((prev) => ({ ...prev, [name]: null }));
+    }
+    setError(null);
+  };
+
+  const handlePhoneChange = (e) => {
+    let val = e.target.value;
+    // Only allow numbers, +, -, spaces, ()
+    val = val.replace(/[^0-9+\s\-()]/g, '');
+    if (val.indexOf('+') > 0) {
+      val = val[0] + val.slice(1).replace(/\+/g, '');
+    }
+    setFormData((prev) => ({ ...prev, phone: val }));
+    if (fieldErrors.phone) {
+      setFieldErrors((prev) => ({ ...prev, phone: null }));
+    }
     setError(null);
   };
 
@@ -72,10 +91,53 @@ export default function ConsultModal() {
     setFormData((prev) => ({ ...prev, hasProject: val }));
   };
 
+  const validateForm = () => {
+    const errors = {};
+
+    if (!formData.name?.trim() || formData.name.trim().length < 2) {
+      errors.name = 'Please enter your full name (at least 2 characters).';
+    }
+
+    // Phone validation
+    const rawPhone = (formData.phone || '').trim();
+    const cleanedPhone = rawPhone.replace(/[\s\-\(\)]/g, '');
+    const phoneDigits = cleanedPhone.replace(/\D/g, '');
+
+    if (!rawPhone) {
+      errors.phone = 'Phone number is required.';
+    } else if (phoneDigits.length < 10) {
+      errors.phone = 'Phone number must have at least 10 digits.';
+    } else if (phoneDigits.length > 15) {
+      errors.phone = 'Phone number cannot exceed 15 digits.';
+    } else if (!/^(\+?[0-9]{10,15})$/.test(cleanedPhone)) {
+      errors.phone = 'Please enter a valid phone number (e.g. +91 85273 35977).';
+    }
+
+    // Email validation
+    const rawEmail = (formData.email || '').trim();
+    const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+    if (!rawEmail) {
+      errors.email = 'Email address is required.';
+    } else if (!emailRegex.test(rawEmail)) {
+      errors.email = 'Please enter a valid email address (e.g. name@example.com).';
+    }
+
+    return errors;
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
+
+    const errors = validateForm();
+    if (Object.keys(errors).length > 0) {
+      setFieldErrors(errors);
+      setError(Object.values(errors)[0]);
+      return;
+    }
+
     setLoading(true);
     setError(null);
+    setFieldErrors({});
 
     // Format message to include the project status cleanly
     const finalMessage = formData.message.trim()
@@ -86,7 +148,7 @@ export default function ConsultModal() {
       const payload = {
         name: formData.name.trim(),
         phone: formData.phone.trim(),
-        email: formData.email.trim(),
+        email: formData.email.trim().toLowerCase(),
         company: formData.company.trim(),
         service: formData.service,
         message: finalMessage,
@@ -97,6 +159,7 @@ export default function ConsultModal() {
       if (res?.success) {
         setSent(true);
         setFormData(initialFormData);
+        setFieldErrors({});
       } else {
         throw new Error(res?.message || 'Failed to submit consultation request.');
       }
@@ -164,7 +227,7 @@ export default function ConsultModal() {
                   <label className="cm-label">
                     Full Name <span className="cm-req">*</span>
                   </label>
-                  <div className="cm-input-wrapper">
+                  <div className={`cm-input-wrapper ${fieldErrors.name ? 'has-error' : ''}`}>
                     <User size={13} className="cm-field-icon" />
                     <input
                       type="text"
@@ -176,13 +239,16 @@ export default function ConsultModal() {
                       required
                     />
                   </div>
+                  {fieldErrors.name && (
+                    <span className="cm-field-err">{fieldErrors.name}</span>
+                  )}
                 </div>
 
                 <div className="cm-field-group">
                   <label className="cm-label">
                     Phone No <span className="cm-req">*</span>
                   </label>
-                  <div className="cm-input-wrapper">
+                  <div className={`cm-input-wrapper ${fieldErrors.phone ? 'has-error' : ''}`}>
                     <Phone size={13} className="cm-field-icon" />
                     <input
                       type="tel"
@@ -190,10 +256,14 @@ export default function ConsultModal() {
                       className="cm-input"
                       placeholder="e.g. +91 85273 35977"
                       value={formData.phone}
-                      onChange={handleChange}
+                      onChange={handlePhoneChange}
+                      maxLength={18}
                       required
                     />
                   </div>
+                  {fieldErrors.phone && (
+                    <span className="cm-field-err">{fieldErrors.phone}</span>
+                  )}
                 </div>
               </div>
 
@@ -203,7 +273,7 @@ export default function ConsultModal() {
                   <label className="cm-label">
                     Email Id <span className="cm-req">*</span>
                   </label>
-                  <div className="cm-input-wrapper">
+                  <div className={`cm-input-wrapper ${fieldErrors.email ? 'has-error' : ''}`}>
                     <Mail size={13} className="cm-field-icon" />
                     <input
                       type="email"
@@ -215,6 +285,9 @@ export default function ConsultModal() {
                       required
                     />
                   </div>
+                  {fieldErrors.email && (
+                    <span className="cm-field-err">{fieldErrors.email}</span>
+                  )}
                 </div>
 
                 <div className="cm-field-group">
