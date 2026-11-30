@@ -59,7 +59,6 @@ export default function ServicesSection({
       if (swiper && !swiper.destroyed && swiper.autoplay) {
         if (!swiper.autoplay.running) {
           swiper.autoplay.start();
-          swiper.autoplay.run();
         }
       }
     };
@@ -73,7 +72,6 @@ export default function ServicesSection({
       if (swiper && !swiper.destroyed && swiper.autoplay) {
         if (!swiper.autoplay.running) {
           swiper.autoplay.start();
-          swiper.autoplay.run();
         }
       }
     }, 1200);
@@ -159,32 +157,25 @@ export default function ServicesSection({
                   stopOnLastSlide: false,
                   waitForTransition: true,
                 }}
-                onTransitionEnd={(swiper) => {
-                  if (swiper && !swiper.destroyed && swiper.autoplay) {
-                    swiper.autoplay.run();
-                  }
-                }}
                 onSlideChangeTransitionEnd={(swiper) => {
-                  if (swiper && !swiper.destroyed && swiper.autoplay) {
-                    swiper.autoplay.run();
+                  if (swiper && !swiper.destroyed && swiper.autoplay && !swiper.autoplay.running) {
+                    swiper.autoplay.start();
                   }
                 }}
                 onLoopFix={(swiper) => {
-                  if (swiper && !swiper.destroyed && swiper.autoplay) {
-                    swiper.autoplay.run();
+                  if (swiper && !swiper.destroyed && swiper.autoplay && !swiper.autoplay.running) {
+                    swiper.autoplay.start();
                   }
                 }}
                 onAutoplayStop={(swiper) => {
                   if (swiper && !swiper.destroyed && swiper.autoplay) {
                     swiper.autoplay.start();
-                    swiper.autoplay.run();
                   }
                 }}
                 onTouchEnd={(swiper) => {
                   setTimeout(() => {
                     if (swiper && !swiper.destroyed && swiper.autoplay) {
                       swiper.autoplay.start();
-                      swiper.autoplay.run();
                     }
                   }, 80);
                 }}
