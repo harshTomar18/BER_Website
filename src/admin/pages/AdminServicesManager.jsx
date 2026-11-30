@@ -758,7 +758,7 @@ export default function AdminServicesManager() {
                   onClick={() => setActiveSubTab('deliverables')}
                 >
                   <Code2 size={15} />
-                  <span>4. Deliverables Modules</span>
+                  <span>4. Key Deliverables & Systems (Pinned Image)</span>
                 </button>
                 <button
                   type="button"
@@ -1309,21 +1309,59 @@ export default function AdminServicesManager() {
                       <Code2 size={20} />
                     </div>
                     <div>
-                      <h2 className="asm-card-title">Core Architecture Key Deliverables (Image Swap)</h2>
+                      <h2 className="asm-card-title">Key Architecture Deliverables & Systems (Pinned Image Swap)</h2>
                       <p className="asm-card-desc">
-                        Sticky crossfade image modules with "What We Architect & Ship" bullet points.
+                        Controls the inner service page section: Sticky Left Visuals + Interactive Right Modules with "What We Architect & Ship" checklist.
                       </p>
                     </div>
                   </div>
                 </div>
 
                 <div className="asm-card-body">
+                  {/* Live Frontend Location Banner */}
+                  <div
+                    className="asm-location-banner"
+                    style={{
+                      background: 'linear-gradient(135deg, rgba(22, 161, 206, 0.08) 0%, rgba(32, 40, 91, 0.04) 100%)',
+                      border: '1px solid rgba(22, 161, 206, 0.35)',
+                      borderRadius: 14,
+                      padding: '16px 20px',
+                      marginBottom: 24,
+                    }}
+                  >
+                    <div
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: 10,
+                        fontWeight: 700,
+                        color: '#1385ac',
+                        fontSize: '0.98rem',
+                      }}
+                    >
+                      <Sparkles size={18} />
+                      <span>LIVE FRONTEND SECTION: Inner Service Page &rarr; "Explore Key Deliverables & Systems"</span>
+                    </div>
+                    <p
+                      style={{
+                        margin: '8px 0 0',
+                        fontSize: '0.88rem',
+                        color: '#435472',
+                        lineHeight: 1.6,
+                      }}
+                    >
+                      All content here is <strong>100% dynamic</strong> and updates live on the website:
+                      The Section Heading, Subtitle, Module Titles (e.g. <em>Custom UI/UX & Responsive Design</em>), Left Column Sticky Image (upload file or paste URL), Descriptions, and the <em>"What We Architect & Ship"</em> checklist bullet points.
+                    </p>
+                  </div>
+
                   <div className="asm-row-3">
                     <div className="asm-field">
                       <label className="asm-label">Section Eyebrow</label>
                       <input
                         type="text"
                         className="asm-input"
+                        placeholder="e.g. Core Architecture"
                         value={formData.keyDeliverables?.eyebrow || ''}
                         onChange={(e) =>
                           setFormData({
@@ -1341,6 +1379,7 @@ export default function AdminServicesManager() {
                       <input
                         type="text"
                         className="asm-input"
+                        placeholder="e.g. Explore Key Deliverables & Systems"
                         value={formData.keyDeliverables?.title || ''}
                         onChange={(e) =>
                           setFormData({
@@ -1358,6 +1397,7 @@ export default function AdminServicesManager() {
                       <input
                         type="text"
                         className="asm-input"
+                        placeholder="Scroll down through the deliverables..."
                         value={formData.keyDeliverables?.subtitle || ''}
                         onChange={(e) =>
                           setFormData({
@@ -1470,12 +1510,14 @@ export default function AdminServicesManager() {
 
                           {/* Module Image Upload */}
                           <div className="asm-field">
-                            <label className="asm-label">Module Visual Image</label>
+                            <label className="asm-label">
+                              Module Visual Image (Left Column Sticky Image / Laptop Frame)
+                            </label>
                             <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
                               <input
                                 type="text"
                                 className="asm-input"
-                                placeholder="https://... or upload"
+                                placeholder="/images/... or upload image"
                                 value={mod.image || ''}
                                 onChange={(e) => handleDeliverableModuleChange(idx, 'image', e.target.value)}
                               />
@@ -1501,7 +1543,7 @@ export default function AdminServicesManager() {
                           {/* What We Architect & Ship Bullets */}
                           <div className="asm-field">
                             <div className="asm-subcard-header">
-                              <label className="asm-label">What We Architect & Ship (Bullets)</label>
+                              <label className="asm-label">What We Architect & Ship (Checklist Bullets)</label>
                               <button
                                 type="button"
                                 className="asm-item-badge"
