@@ -38,7 +38,8 @@ export default function AdminSidebar({
     location.pathname.startsWith('/admin/about') ||
     location.pathname.startsWith('/admin/services') ||
     location.pathname.startsWith('/admin/showcase') ||
-    location.pathname.startsWith('/admin/faqs')
+    location.pathname.startsWith('/admin/faqs') ||
+    location.pathname.startsWith('/admin/seo')
   );
 
   const handleLogout = () => {
@@ -88,6 +89,12 @@ export default function AdminSidebar({
       label: 'FAQ Manager',
       icon: HelpCircle,
       path: '/admin/faqs',
+    },
+    {
+      id: 'seo',
+      label: 'Google SEO & Meta',
+      icon: Globe,
+      path: '/admin/seo',
     },
   ];
 

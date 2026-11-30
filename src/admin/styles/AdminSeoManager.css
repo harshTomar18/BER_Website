@@ -1,0 +1,534 @@
+/* =====================================================
+   ADMIN SEO MANAGER CSS
+   Pixel-perfect match to FindInjuryCare Admin SEO design
+   Responsive, Clean, Modern with Google SERP Preview
+   ===================================================== */
+
+.asm-seo-container {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 24px 20px 80px;
+}
+
+/* Page Top Header / Breadcrumb */
+.asm-seo-header {
+  margin-bottom: 22px;
+}
+
+.asm-seo-header-title {
+  font-family: var(--font-heading, inherit);
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #20285b;
+  margin: 0 0 6px 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.asm-seo-header-desc {
+  font-size: 0.92rem;
+  color: #64748b;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* Notification & Error Banners */
+.asm-seo-alert {
+  padding: 12px 18px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.asm-seo-alert--success {
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  color: #166534;
+}
+
+.asm-seo-alert--error {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+}
+
+/* Main Card Container */
+.asm-seo-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  box-shadow: 0 4px 18px rgba(32, 40, 91, 0.04);
+  overflow: hidden;
+}
+
+/* Top Bar: Editing, Status, Live Link, Save Button */
+.asm-seo-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  border-bottom: 1px solid #edf2f7;
+  background: #ffffff;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.asm-seo-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.asm-seo-editing-label {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #1e293b;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.asm-seo-page-select {
+  padding: 7px 14px;
+  border-radius: 8px;
+  border: 1.5px solid #cbd5e1;
+  background: #f8fafc;
+  color: #0f172a;
+  font-size: 0.92rem;
+  font-weight: 700;
+  outline: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.asm-seo-page-select:focus {
+  border-color: #16a1ce;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(22, 161, 206, 0.15);
+}
+
+.asm-seo-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Status Pill */
+.asm-seo-status-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #475569;
+}
+
+.asm-seo-status-select {
+  padding: 6px 12px;
+  border-radius: 20px;
+  border: 1.5px solid #bbf7d0;
+  background: #f0fdf4;
+  color: #166534;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  outline: none;
+}
+
+.asm-seo-status-select.is-inactive {
+  border-color: #e2e8f0;
+  background: #f1f5f9;
+  color: #64748b;
+}
+
+/* View Live Page Button */
+.asm-seo-btn-view {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1.5px solid #cbd5e1;
+  background: #ffffff;
+  color: #334155;
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.asm-seo-btn-view:hover {
+  background: #f8fafc;
+  border-color: #94a3b8;
+  color: #0f172a;
+}
+
+/* Save All Changes Button */
+.asm-seo-btn-save {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 22px;
+  border-radius: 8px;
+  border: none;
+  background: #0284c7;
+  color: #ffffff;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 14px rgba(2, 132, 199, 0.25);
+}
+
+.asm-seo-btn-save:hover:not(:disabled) {
+  background: #0369a1;
+  transform: translateY(-1px);
+}
+
+.asm-seo-btn-save:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Form Body */
+.asm-seo-body {
+  padding: 26px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Field Containers */
+.asm-seo-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  width: 100%;
+}
+
+.asm-seo-field-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.asm-seo-label {
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: #1e293b;
+  margin: 0;
+}
+
+.asm-seo-counter {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.asm-seo-counter.is-ideal {
+  color: #16a34a;
+}
+
+.asm-seo-counter.is-warning {
+  color: #d97706;
+}
+
+.asm-seo-counter.is-danger {
+  color: #dc2626;
+}
+
+/* Standard Input & Textarea */
+.asm-seo-input {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 9px;
+  font-size: 0.95rem;
+  color: #0f172a;
+  background: #ffffff;
+  outline: none;
+  transition: all 0.2s ease;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+.asm-seo-input:focus {
+  border-color: #0284c7;
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.12);
+}
+
+.asm-seo-textarea {
+  width: 100%;
+  min-height: 90px;
+  padding: 12px 14px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 9px;
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: #0f172a;
+  background: #ffffff;
+  outline: none;
+  resize: vertical;
+  transition: all 0.2s ease;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+.asm-seo-textarea:focus {
+  border-color: #0284c7;
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.12);
+}
+
+/* Focus Target Keywords Chip Box */
+.asm-seo-keywords-card {
+  border: 1.5px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 14px;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.asm-seo-chips-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 34px;
+}
+
+.asm-seo-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #f0f9ff;
+  border: 1px solid #bae6fd;
+  color: #0369a1;
+  padding: 5px 10px;
+  border-radius: 7px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: all 0.15s ease;
+}
+
+.asm-seo-chip:hover {
+  background: #e0f2fe;
+}
+
+.asm-seo-chip-reorder {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin-right: 2px;
+}
+
+.asm-seo-chip-btn {
+  background: none;
+  border: none;
+  color: #0284c7;
+  cursor: pointer;
+  padding: 1px 3px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  line-height: 1;
+  border-radius: 3px;
+}
+
+.asm-seo-chip-btn:hover {
+  background: rgba(2, 132, 199, 0.15);
+}
+
+.asm-seo-chip-remove {
+  background: none;
+  border: none;
+  color: #64748b;
+  cursor: pointer;
+  padding: 0 2px;
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.95rem;
+  line-height: 1;
+  border-radius: 3px;
+  margin-left: 2px;
+}
+
+.asm-seo-chip-remove:hover {
+  color: #dc2626;
+  background: rgba(220, 38, 38, 0.1);
+}
+
+.asm-seo-tag-input {
+  width: 100%;
+  border: none;
+  outline: none;
+  font-size: 0.92rem;
+  color: #0f172a;
+  background: transparent;
+  padding: 4px 0 0 0;
+}
+
+.asm-seo-hint {
+  font-size: 0.82rem;
+  color: #64748b;
+  margin-top: 2px;
+}
+
+/* 2-Column Row */
+.asm-seo-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+@media (max-width: 768px) {
+  .asm-seo-row-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Social Sharing Section */
+.asm-seo-section-divider {
+  margin: 10px 0 0 0;
+  padding-top: 20px;
+  border-top: 1px solid #edf2f7;
+}
+
+.asm-seo-section-title {
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #64748b;
+  text-transform: uppercase;
+  margin: 0 0 16px 0;
+}
+
+/* Upload Graphic Button & Preview */
+.asm-seo-upload-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.asm-seo-btn-upload {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px;
+  background: #f1f5f9;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 8px;
+  color: #334155;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.asm-seo-btn-upload:hover {
+  background: #e2e8f0;
+  border-color: #94a3b8;
+}
+
+.asm-seo-img-preview-box {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 14px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 9px;
+  margin-top: 8px;
+}
+
+.asm-seo-preview-thumb {
+  width: 90px;
+  height: 52px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+}
+
+/* Google Search Live Preview Card */
+.asm-seo-preview-card {
+  background: #f8fafc;
+  border: 1.5px dashed #cbd5e1;
+  border-radius: 12px;
+  padding: 18px 22px;
+  margin-top: 10px;
+}
+
+.asm-seo-preview-card-title {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: #475569;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.asm-serp-box {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 16px;
+  max-width: 650px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.asm-serp-cite {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+
+.asm-serp-favicon {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+}
+
+.asm-serp-site-name {
+  font-size: 0.84rem;
+  color: #202124;
+  font-weight: 600;
+}
+
+.asm-serp-url {
+  font-size: 0.76rem;
+  color: #5f6368;
+}
+
+.asm-serp-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #1a0dab;
+  line-height: 1.35;
+  margin: 0 0 6px 0;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.asm-serp-title:hover {
+  text-decoration: underline;
+}
+
+.asm-serp-desc {
+  font-size: 0.88rem;
+  color: #4d5156;
+  line-height: 1.55;
+  margin: 0;
+}

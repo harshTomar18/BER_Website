@@ -7,3 +7,4 @@ export { aboutApi } from './about.api';
 export { serviceApi } from './service.api';
 export { default as showcaseApi } from './showcase.api';
 export { faqApi } from './faq.api';
+export { seoApi } from './seo.api';
