@@ -19,6 +19,7 @@ const aboutUploadDir = path.join(baseUploadDir, 'about');
 const serviceUploadDir = path.join(baseUploadDir, 'services');
 const showcaseUploadDir = path.join(baseUploadDir, 'showcase');
 const seoUploadDir = path.join(baseUploadDir, 'seo');
+const portfolioUploadDir = path.join(baseUploadDir, 'portfolio');
 
 // Ensure destination folders exist safely without crashing on read-only serverless filesystems
 const ensureDirSafe = (dir) => {
@@ -38,6 +39,7 @@ ensureDirSafe(aboutUploadDir);
 ensureDirSafe(serviceUploadDir);
 ensureDirSafe(showcaseUploadDir);
 ensureDirSafe(seoUploadDir);
+ensureDirSafe(portfolioUploadDir);
 
 // Reusable safe storage engine
 const createSafeDiskStorage = (targetDir, prefix) => {
@@ -70,6 +72,7 @@ const aboutStorage = createSafeDiskStorage(aboutUploadDir, 'about');
 const serviceStorage = createSafeDiskStorage(serviceUploadDir, 'service');
 const showcaseStorage = createSafeDiskStorage(showcaseUploadDir, 'showcase');
 const seoStorage = createSafeDiskStorage(seoUploadDir, 'seo');
+const portfolioStorage = createSafeDiskStorage(portfolioUploadDir, 'portfolio');
 
 const fileFilter = (req, file, cb) => {
   const allowedTypes = /jpeg|jpg|png|webp|gif|svg\+xml|svg/;
@@ -150,6 +153,14 @@ export const uploadShowcaseImage = multer({
 
 export const uploadSeoImage = multer({
   storage: seoStorage,
+  fileFilter,
+  limits: {
+    fileSize: 10 * 1024 * 1024,
+  },
+}).single('image');
+
+export const uploadPortfolioImage = multer({
+  storage: portfolioStorage,
   fileFilter,
   limits: {
     fileSize: 10 * 1024 * 1024,

@@ -1,31 +1,57 @@
-import React, { useState, useMemo } from 'react';
-import { Search, X, SlidersHorizontal } from 'lucide-react';
+import React, { useState, useMemo, useEffect } from 'react';
+import { Search, X, SlidersHorizontal, ExternalLink } from 'lucide-react';
 import PageBanner from '../components/PageBanner';
 import FaqSection from '../sections/FaqSection';
 import CtaBand from '../sections/CtaBand';
 import { portfolioCategories, portfolioProjects } from '../data/portfolioData';
+import { portfolioApi } from '../api';
 import './Portfolio.css';
 
 export default function Portfolio() {
   const [activeCategory, setActiveCategory] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
+  const [projectsList, setProjectsList] = useState(portfolioProjects);
+
+  // Fetch dynamic projects from API on mount
+  useEffect(() => {
+    let isMounted = true;
+    portfolioApi
+      .getPublicPortfolio()
+      .then((res) => {
+        if (
+          isMounted &&
+          res?.success &&
+          Array.isArray(res?.data?.projects) &&
+          res.data.projects.length > 0
+        ) {
+          setProjectsList(res.data.projects);
+        }
+      })
+      .catch((err) => {
+        console.warn('[Portfolio] Notice loading dynamic projects, using fallback data:', err?.message || err);
+      });
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
 
   // Filter projects by active category and search query
   const filteredProjects = useMemo(() => {
-    return portfolioProjects.filter((p) => {
+    return projectsList.filter((p) => {
       const matchesCategory = activeCategory === 'all' || p.category === activeCategory;
       const q = searchQuery.toLowerCase().trim();
       const matchesSearch =
         !q ||
-        p.title.toLowerCase().includes(q) ||
-        p.client.toLowerCase().includes(q) ||
-        p.industry.toLowerCase().includes(q) ||
-        p.categoryLabel.toLowerCase().includes(q) ||
+        (p.title && p.title.toLowerCase().includes(q)) ||
+        (p.client && p.client.toLowerCase().includes(q)) ||
+        (p.industry && p.industry.toLowerCase().includes(q)) ||
+        (p.categoryLabel && p.categoryLabel.toLowerCase().includes(q)) ||
         (Array.isArray(p.techStack) && p.techStack.some((t) => t.name.toLowerCase().includes(q)));
 
       return matchesCategory && matchesSearch;
     });
-  }, [activeCategory, searchQuery]);
+  }, [projectsList, activeCategory, searchQuery]);
 
   return (
     <>
@@ -80,8 +106,8 @@ export default function Portfolio() {
                 const isActive = activeCategory === cat.id;
                 const count =
                   cat.id === 'all'
-                    ? portfolioProjects.length
-                    : portfolioProjects.filter((p) => p.category === cat.id).length;
+                    ? projectsList.length
+                    : projectsList.filter((p) => p.category === cat.id).length;
 
                 return (
                   <button
@@ -145,32 +171,60 @@ export default function Portfolio() {
             </div>
           ) : (
             <div className="portfolio-showcase-grid">
-              {filteredProjects.map((project) => (
-                <div key={project.id} className="portfolio-showcase-card">
-                  {/* Clean Artwork Image Box (100% Unobstructed, No overlay, No arrow) */}
-                  <div className="portfolio-card-artwork">
-                    <img
-                      src={project.image}
-                      alt={project.title}
-                      className="portfolio-card-img"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </div>
+              {filteredProjects.map((project) => {
+                const cardKey = project._id || project.id;
+                const hasLink = Boolean(project.liveUrl);
 
-                  {/* Clean Card Information: Client Brand, Category, & Title */}
-                  <div className="portfolio-card-info">
-                    <div className="portfolio-card-meta-line">
-                      <span className="portfolio-card-client-brand">{project.client}</span>
-                      <span className="portfolio-card-cat-tag">{project.categoryLabel}</span>
+                const cardInner = (
+                  <>
+                    {/* Clean Artwork Image Box */}
+                    <div className="portfolio-card-artwork">
+                      <img
+                        src={project.image}
+                        alt={project.title}
+                        className="portfolio-card-img"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      {hasLink && (
+                        <div className="portfolio-card-link-badge">
+                          <ExternalLink size={12} />
+                          <span>Visit Live</span>
+                        </div>
+                      )}
                     </div>
 
-                    <h3 className="portfolio-card-title">
-                      {project.title}
-                    </h3>
+                    {/* Clean Card Information: Client Brand, Category, & Title */}
+                    <div className="portfolio-card-info">
+                      <div className="portfolio-card-meta-line">
+                        <span className="portfolio-card-client-brand">{project.client}</span>
+                        <span className="portfolio-card-cat-tag">
+                          {project.categoryLabel || project.category}
+                        </span>
+                      </div>
+
+                      <h3 className="portfolio-card-title">{project.title}</h3>
+                    </div>
+                  </>
+                );
+
+                return hasLink ? (
+                  <a
+                    key={cardKey}
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="portfolio-showcase-card portfolio-showcase-card--clickable"
+                    title={`Open ${project.title}`}
+                  >
+                    {cardInner}
+                  </a>
+                ) : (
+                  <div key={cardKey} className="portfolio-showcase-card">
+                    {cardInner}
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           )}
         </div>

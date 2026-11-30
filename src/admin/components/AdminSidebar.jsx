@@ -16,7 +16,8 @@ import {
   Award,
   ChevronDown,
   Globe,
-  HelpCircle
+  HelpCircle,
+  Briefcase
 } from 'lucide-react';
 
 import { useAdminAuth } from '../context/AdminAuthContext';
@@ -38,6 +39,7 @@ export default function AdminSidebar({
     location.pathname.startsWith('/admin/about') ||
     location.pathname.startsWith('/admin/services') ||
     location.pathname.startsWith('/admin/showcase') ||
+    location.pathname.startsWith('/admin/portfolio') ||
     location.pathname.startsWith('/admin/faqs') ||
     location.pathname.startsWith('/admin/seo')
   );
@@ -71,6 +73,12 @@ export default function AdminSidebar({
       label: 'Clients & Showcase',
       icon: Award,
       path: '/admin/showcase',
+    },
+    {
+      id: 'portfolio',
+      label: 'Portfolio & Projects',
+      icon: Briefcase,
+      path: '/admin/portfolio',
     },
     {
       id: 'blogs',

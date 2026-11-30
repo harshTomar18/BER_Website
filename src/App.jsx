@@ -36,6 +36,7 @@ const AdminHeroManager = lazy(() => import('./admin/pages/AdminHeroManager'));
 const AdminAboutManager = lazy(() => import('./admin/pages/AdminAboutManager'));
 const AdminServicesManager = lazy(() => import('./admin/pages/AdminServicesManager'));
 const AdminShowcaseManager = lazy(() => import('./admin/pages/AdminShowcaseManager'));
+const AdminPortfolioManager = lazy(() => import('./admin/pages/AdminPortfolioManager'));
 const AdminFaqManager = lazy(() => import('./admin/pages/AdminFaqManager'));
 const AdminSeoManager = lazy(() => import('./admin/pages/AdminSeoManager'));
 
@@ -68,136 +69,144 @@ export default function App() {
           <Routes>
             {/* Public Website Routes */}
             <Route path="/" element={<Home />} />
-          <Route path="/about-us" element={<About />} />
-          <Route path="/services-we-provide" element={<Services />} />
-          <Route path="/services-we-provide/:slug" element={<ServiceDetail />} />
-          <Route path="/portfolio" element={<Portfolio />} />
-          <Route path="/case-studies" element={<Portfolio />} />
-          
-          {/* Universal Dynamic Blog Routes (Both /news-and-article and /blog supported) */}
-          <Route path="/news-and-article" element={<News />} />
-          <Route path="/news-and-article/:slug" element={<NewsDetail />} />
-          <Route path="/blog" element={<News />} />
-          <Route path="/blog/:slug" element={<NewsDetail />} />
+            <Route path="/about-us" element={<About />} />
+            <Route path="/services-we-provide" element={<Services />} />
+            <Route path="/services-we-provide/:slug" element={<ServiceDetail />} />
+            <Route path="/portfolio" element={<Portfolio />} />
+            <Route path="/case-studies" element={<Portfolio />} />
 
-          <Route path="/contact-us" element={<Contact />} />
-          <Route path="/faq" element={<FAQ />} />
-          <Route path="/terms-conditions" element={<Terms />} />
-          <Route path="/terms-and-conditions" element={<Terms />} />
-          <Route path="/terms" element={<Terms />} />
-          <Route path="/privacy-policy" element={<Privacy />} />
-          <Route path="/privacy" element={<Privacy />} />
+            {/* Universal Dynamic Blog Routes (Both /news-and-article and /blog supported) */}
+            <Route path="/news-and-article" element={<News />} />
+            <Route path="/news-and-article/:slug" element={<NewsDetail />} />
+            <Route path="/blog" element={<News />} />
+            <Route path="/blog/:slug" element={<NewsDetail />} />
 
-          {/* Dedicated Admin Portal Routes */}
-          <Route path="/admin/login" element={<AdminLogin />} />
-          <Route
-            path="/admin/dashboard"
-            element={
-              <ProtectedRoute>
-                <AdminDashboard />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/admin"
-            element={
-              <ProtectedRoute>
-                <AdminDashboard />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/admin/inquiries"
-            element={
-              <ProtectedRoute>
-                <AdminInquiries />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/admin/blogs"
-            element={
-              <ProtectedRoute>
-                <AdminBlogList />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/admin/blogs/new"
-            element={
-              <ProtectedRoute>
-                <AdminBlogEditor />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/admin/blogs/edit/:id"
-            element={
-              <ProtectedRoute>
-                <AdminBlogEditor />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/admin/categories"
-            element={
-              <ProtectedRoute>
-                <AdminCategories />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/admin/hero"
-            element={
-              <ProtectedRoute>
-                <AdminHeroManager />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/admin/about"
-            element={
-              <ProtectedRoute>
-                <AdminAboutManager />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/admin/services"
-            element={
-              <ProtectedRoute>
-                <AdminServicesManager />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/admin/showcase"
-            element={
-              <ProtectedRoute>
-                <AdminShowcaseManager />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/admin/faqs"
-            element={
-              <ProtectedRoute>
-                <AdminFaqManager />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/admin/seo"
-            element={
-              <ProtectedRoute>
-                <AdminSeoManager />
-              </ProtectedRoute>
-            }
-          />
+            <Route path="/contact-us" element={<Contact />} />
+            <Route path="/faq" element={<FAQ />} />
+            <Route path="/terms-conditions" element={<Terms />} />
+            <Route path="/terms-and-conditions" element={<Terms />} />
+            <Route path="/terms" element={<Terms />} />
+            <Route path="/privacy-policy" element={<Privacy />} />
+            <Route path="/privacy" element={<Privacy />} />
 
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </Suspense>
+            {/* Dedicated Admin Portal Routes */}
+            <Route path="/admin/login" element={<AdminLogin />} />
+            <Route
+              path="/admin/dashboard"
+              element={
+                <ProtectedRoute>
+                  <AdminDashboard />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/admin"
+              element={
+                <ProtectedRoute>
+                  <AdminDashboard />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/admin/inquiries"
+              element={
+                <ProtectedRoute>
+                  <AdminInquiries />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/admin/blogs"
+              element={
+                <ProtectedRoute>
+                  <AdminBlogList />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/admin/blogs/new"
+              element={
+                <ProtectedRoute>
+                  <AdminBlogEditor />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/admin/blogs/edit/:id"
+              element={
+                <ProtectedRoute>
+                  <AdminBlogEditor />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/admin/categories"
+              element={
+                <ProtectedRoute>
+                  <AdminCategories />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/admin/hero"
+              element={
+                <ProtectedRoute>
+                  <AdminHeroManager />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/admin/about"
+              element={
+                <ProtectedRoute>
+                  <AdminAboutManager />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/admin/services"
+              element={
+                <ProtectedRoute>
+                  <AdminServicesManager />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/admin/showcase"
+              element={
+                <ProtectedRoute>
+                  <AdminShowcaseManager />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/admin/portfolio"
+              element={
+                <ProtectedRoute>
+                  <AdminPortfolioManager />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/admin/faqs"
+              element={
+                <ProtectedRoute>
+                  <AdminFaqManager />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/admin/seo"
+              element={
+                <ProtectedRoute>
+                  <AdminSeoManager />
+                </ProtectedRoute>
+              }
+            />
+
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </Suspense>
       </main>
       {!isAdminRoute && <Footer />}
       {!isAdminRoute && <ConsultModal />}

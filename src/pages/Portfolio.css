@@ -312,6 +312,11 @@
               0 0 20px rgba(22, 161, 206, 0.08);
 }
 
+.portfolio-showcase-card--clickable {
+  text-decoration: none;
+  cursor: pointer;
+}
+
 /* 100% Clean Artwork Image Box */
 .portfolio-card-artwork {
   position: relative;
@@ -319,6 +324,34 @@
   aspect-ratio: 16 / 9.5;
   background: #081128;
   overflow: hidden;
+}
+
+.portfolio-card-link-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 9999px;
+  background: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #ffffff;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.portfolio-showcase-card:hover .portfolio-card-link-badge {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .portfolio-card-img {

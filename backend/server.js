@@ -13,6 +13,7 @@ import { seedDefaultServices } from './controllers/service.controller.js';
 import { seedDefaultShowcase } from './controllers/showcase.controller.js';
 import { seedDefaultFaqs } from './controllers/faq.controller.js';
 import { seedDefaultSeo } from './controllers/seo.controller.js';
+import { seedDefaultPortfolio } from './controllers/portfolio.controller.js';
 import mongoose from 'mongoose';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -38,6 +39,7 @@ export const runInitialSeeds = async () => {
     await seedDefaultShowcase();
     await seedDefaultFaqs();
     await seedDefaultSeo();
+    await seedDefaultPortfolio();
     isSeeded = true;
     console.log('🌱 [Seeder] Default content and admin initialized.');
   } catch (err) {
