@@ -29,9 +29,16 @@ export default function SmoothScroll() {
 
     let lenis = null;
     let tickerCallback = null;
+    let initialized = false;
+    let idleId = null;
+    let fallbackTimer = null;
 
-    // Defer initialization so initial paint is not blocked
-    const initTimer = setTimeout(() => {
+    const initLenis = () => {
+      if (initialized) return;
+      initialized = true;
+      window.removeEventListener('wheel', initLenis);
+      window.removeEventListener('scroll', initLenis);
+
       lenis = new Lenis({
         duration: 1.1,
         easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
@@ -50,13 +57,27 @@ export default function SmoothScroll() {
       gsap.ticker.lagSmoothing(500, 33);
 
       lenis.scrollTo(0, { immediate: true });
-      setTimeout(() => {
-        ScrollTrigger.refresh();
-      }, 150);
-    }, 100);
+    };
+
+    window.addEventListener('wheel', initLenis, { passive: true, once: true });
+    window.addEventListener('scroll', initLenis, { passive: true, once: true });
+
+    // Defer initialization past initial paint & TBT window unless user scrolls sooner
+    fallbackTimer = setTimeout(() => {
+      if (typeof window.requestIdleCallback === 'function') {
+        idleId = window.requestIdleCallback(initLenis, { timeout: 1000 });
+      } else {
+        initLenis();
+      }
+    }, 1200);
 
     return () => {
-      clearTimeout(initTimer);
+      window.removeEventListener('wheel', initLenis);
+      window.removeEventListener('scroll', initLenis);
+      clearTimeout(fallbackTimer);
+      if (idleId && typeof window.cancelIdleCallback === 'function') {
+        window.cancelIdleCallback(idleId);
+      }
       if (lenis) {
         lenis.destroy();
       }

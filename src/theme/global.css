@@ -212,3 +212,19 @@ html.lenis body {
 .lenis.lenis-smooth iframe {
   pointer-events: none;
 }
+
+/* =====================================================
+   OFFSCREEN RENDERING OPTIMIZATION (CONTENT-VISIBILITY)
+   Skips layout & paint work for below-the-fold sections until scrolled near
+   ===================================================== */
+.tech-section,
+.ng,
+.tm,
+.nw,
+.cl,
+.faq-section,
+.ber-contact-section,
+.ft {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 550px;
+}

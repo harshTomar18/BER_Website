@@ -62,42 +62,80 @@ export default function TrackingScriptManager() {
     }
 
     if (hasLoadedRef.current) return;
-    hasLoadedRef.current = true;
 
-    scriptApi
-      .getPublicScripts()
-      .then((res) => {
-        if (!res?.success || !res?.data) return;
+    let cancelled = false;
+    let idleTimer = null;
+    let idleCallbackId = null;
 
-        const { head = [], bodyStart = [], bodyEnd = [] } = res.data;
+    const loadTrackingScripts = () => {
+      if (cancelled || hasLoadedRef.current) return;
+      hasLoadedRef.current = true;
+      cleanupListeners();
 
-        // 1. Inject <HEAD> snippets
-        head.forEach((item) => {
-          if (!injectedScriptIds.has(item._id)) {
-            injectRawSnippet(item.codeSnippet, document.head, false, item._id);
-            injectedScriptIds.add(item._id);
-          }
+      scriptApi
+        .getPublicScripts()
+        .then((res) => {
+          if (cancelled || !res?.success || !res?.data) return;
+
+          const { head = [], bodyStart = [], bodyEnd = [] } = res.data;
+
+          // 1. Inject <HEAD> snippets
+          head.forEach((item) => {
+            if (!injectedScriptIds.has(item._id)) {
+              injectRawSnippet(item.codeSnippet, document.head, false, item._id);
+              injectedScriptIds.add(item._id);
+            }
+          });
+
+          // 2. Inject <BODY_START> snippets
+          bodyStart.forEach((item) => {
+            if (!injectedScriptIds.has(item._id)) {
+              injectRawSnippet(item.codeSnippet, document.body, true, item._id);
+              injectedScriptIds.add(item._id);
+            }
+          });
+
+          // 3. Inject <BODY_END> snippets
+          bodyEnd.forEach((item) => {
+            if (!injectedScriptIds.has(item._id)) {
+              injectRawSnippet(item.codeSnippet, document.body, false, item._id);
+              injectedScriptIds.add(item._id);
+            }
+          });
+        })
+        .catch((err) => {
+          console.warn('[TrackingScriptManager] Notice loading third-party scripts:', err?.message || err);
         });
+    };
 
-        // 2. Inject <BODY_START> snippets
-        bodyStart.forEach((item) => {
-          if (!injectedScriptIds.has(item._id)) {
-            injectRawSnippet(item.codeSnippet, document.body, true, item._id);
-            injectedScriptIds.add(item._id);
-          }
-        });
+    const events = ['pointerdown', 'keydown', 'scroll', 'touchstart'];
+    const onFirstInteraction = () => {
+      loadTrackingScripts();
+    };
 
-        // 3. Inject <BODY_END> snippets
-        bodyEnd.forEach((item) => {
-          if (!injectedScriptIds.has(item._id)) {
-            injectRawSnippet(item.codeSnippet, document.body, false, item._id);
-            injectedScriptIds.add(item._id);
-          }
-        });
-      })
-      .catch((err) => {
-        console.warn('[TrackingScriptManager] Notice loading third-party scripts:', err?.message || err);
-      });
+    const cleanupListeners = () => {
+      events.forEach((evt) => window.removeEventListener(evt, onFirstInteraction));
+      if (idleTimer) clearTimeout(idleTimer);
+      if (idleCallbackId && typeof window.cancelIdleCallback === 'function') {
+        window.cancelIdleCallback(idleCallbackId);
+      }
+    };
+
+    events.forEach((evt) => window.addEventListener(evt, onFirstInteraction, { passive: true, once: true }));
+
+    // Fallback: load after 3.5s idle if no user interaction occurs
+    idleTimer = setTimeout(() => {
+      if (typeof window.requestIdleCallback === 'function') {
+        idleCallbackId = window.requestIdleCallback(loadTrackingScripts, { timeout: 1500 });
+      } else {
+        loadTrackingScripts();
+      }
+    }, 3500);
+
+    return () => {
+      cancelled = true;
+      cleanupListeners();
+    };
   }, [location.pathname]);
 
   return null;

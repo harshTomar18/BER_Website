@@ -146,6 +146,8 @@ export default function Ber3DArtwork() {
             src="/images/BER Services Neo-Glass Tech Orbit.webp"
             alt="BER Services Neo-Glass Tech Orbit 3D Centerpiece"
             className="neo-artwork-img"
+            width="547"
+            height="500"
             loading="lazy"
             decoding="async"
             onError={(e) => {

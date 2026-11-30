@@ -55,9 +55,64 @@ export default function Hero() {
   const isMobile = typeof window !== 'undefined' ? window.innerWidth < 768 : false;
   const [isPlaying, setIsPlaying] = useState(!isMobile);
   const [isMuted, setIsMuted] = useState(true);
+  const [videoSrcReady, setVideoSrcReady] = useState(false);
+
+  // Defer heavy MP4 video stream until after LCP poster paint so initial load stays sub-second
+  useEffect(() => {
+    let cancelled = false;
+    let timerId = null;
+    let idleId = null;
+
+    const enableVideo = () => {
+      if (!cancelled) setVideoSrcReady(true);
+    };
+
+    if (isMobile) {
+      // On mobile, load video stream on first user interaction or after 3.5s idle
+      const onInteract = () => {
+        enableVideo();
+        window.removeEventListener('touchstart', onInteract);
+        window.removeEventListener('scroll', onInteract);
+      };
+      window.addEventListener('touchstart', onInteract, { passive: true, once: true });
+      window.addEventListener('scroll', onInteract, { passive: true, once: true });
+      timerId = setTimeout(enableVideo, 3500);
+      return () => {
+        cancelled = true;
+        clearTimeout(timerId);
+        window.removeEventListener('touchstart', onInteract);
+        window.removeEventListener('scroll', onInteract);
+      };
+    }
+
+    // On desktop, defer slightly past FCP/LCP paint
+    timerId = setTimeout(() => {
+      if (typeof window.requestIdleCallback === 'function') {
+        idleId = window.requestIdleCallback(enableVideo, { timeout: 1000 });
+      } else {
+        enableVideo();
+      }
+    }, 1200);
+
+    return () => {
+      cancelled = true;
+      clearTimeout(timerId);
+      if (idleId && typeof window.cancelIdleCallback === 'function') {
+        window.cancelIdleCallback(idleId);
+      }
+    };
+  }, [isMobile]);
 
   const togglePlayPause = (e) => {
     e.stopPropagation();
+    if (!videoSrcReady) {
+      setVideoSrcReady(true);
+      setIsPlaying(true);
+      setTimeout(() => {
+        if (videoRef.current) videoRef.current.play().catch(() => {});
+      }, 60);
+      return;
+    }
     if (!videoRef.current) return;
     if (videoRef.current.paused) {
       videoRef.current.play().catch(() => {});
@@ -321,13 +376,13 @@ export default function Hero() {
                     <div className="hero__video-box">
                       <video
                         ref={videoRef}
-                        src={encodeURI(hero.heroVideo || '/images/This is what we will be.mp4')}
+                        src={videoSrcReady ? encodeURI(hero.heroVideo || '/images/This is what we will be.mp4') : undefined}
                         poster={hero.heroVideoPoster || '/images/hero-poster.webp'}
                         autoPlay={!isMobile && hero.heroVideoAutoplay !== false}
                         loop={hero.heroVideoLoop !== false}
                         muted={isMuted}
                         playsInline
-                        preload={isMobile ? 'none' : 'metadata'}
+                        preload={videoSrcReady ? 'metadata' : 'none'}
                         className="hero__showcase-video"
                         onPlay={() => setIsPlaying(true)}
                         onPause={() => setIsPlaying(false)}

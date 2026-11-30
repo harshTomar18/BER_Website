@@ -1,16 +1,51 @@
+import React, { lazy, Suspense } from 'react';
 import Hero from '../sections/Hero';
-import ServicesSection from '../sections/ServicesSection';
-import AboutSection from '../sections/AboutSection';
-import TechSlider from '../sections/TechSlider';
-import NextGen from '../sections/NextGen';
-import Testimonials from '../sections/Testimonials';
-import NewsSection from '../sections/NewsSection';
-import Clients from '../sections/Clients';
-import FaqSection from '../sections/FaqSection';
-import ContactSection from '../sections/ContactSection';
+
+const ServicesSection = lazy(() => import('../sections/ServicesSection'));
+const AboutSection = lazy(() => import('../sections/AboutSection'));
+const TechSlider = lazy(() => import('../sections/TechSlider'));
+const NextGen = lazy(() => import('../sections/NextGen'));
+const Testimonials = lazy(() => import('../sections/Testimonials'));
+const NewsSection = lazy(() => import('../sections/NewsSection'));
+const Clients = lazy(() => import('../sections/Clients'));
+const FaqSection = lazy(() => import('../sections/FaqSection'));
+const ContactSection = lazy(() => import('../sections/ContactSection'));
+
+const SectionFallback = ({ height = 380 }) => (
+  <div style={{ minHeight: `${height}px` }} aria-hidden="true" />
+);
+
 export default function Home() {
-  return (<>
-    <Hero /><ServicesSection isLanding={true} /><AboutSection /><TechSlider /><NextGen />
-    <Testimonials /><NewsSection /><Clients /><FaqSection page="home" isLanding={true} limit={1} /><ContactSection />
-  </>);
+  return (
+    <>
+      <Hero />
+      <Suspense fallback={<SectionFallback height={520} />}>
+        <ServicesSection isLanding={true} />
+      </Suspense>
+      <Suspense fallback={<SectionFallback height={620} />}>
+        <AboutSection />
+      </Suspense>
+      <Suspense fallback={<SectionFallback height={280} />}>
+        <TechSlider />
+      </Suspense>
+      <Suspense fallback={<SectionFallback height={420} />}>
+        <NextGen />
+      </Suspense>
+      <Suspense fallback={<SectionFallback height={480} />}>
+        <Testimonials />
+      </Suspense>
+      <Suspense fallback={<SectionFallback height={500} />}>
+        <NewsSection />
+      </Suspense>
+      <Suspense fallback={<SectionFallback height={240} />}>
+        <Clients />
+      </Suspense>
+      <Suspense fallback={<SectionFallback height={420} />}>
+        <FaqSection page="home" isLanding={true} limit={1} />
+      </Suspense>
+      <Suspense fallback={<SectionFallback height={620} />}>
+        <ContactSection />
+      </Suspense>
+    </>
+  );
 }

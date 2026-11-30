@@ -19,9 +19,18 @@ export default function GsapScrollManager() {
       return;
     }
 
-    // Allow time for dynamic content and initial FCP paint to settle cleanly
-    const timer = setTimeout(() => {
-      const ctx = gsap.context(() => {
+    let ctx = null;
+    let initialized = false;
+    let timer = null;
+    let idleId = null;
+
+    const initAnimations = () => {
+      if (initialized) return;
+      initialized = true;
+      window.removeEventListener('scroll', initAnimations);
+      window.removeEventListener('wheel', initAnimations);
+
+      ctx = gsap.context(() => {
         // -----------------------------------------------------------------
         // 1. SECTION HEADINGS (.sh)
         // Staggered reveal for eyebrow, title, and subtitle
@@ -352,14 +361,27 @@ export default function GsapScrollManager() {
         // Refresh triggers after setting them up
         ScrollTrigger.refresh();
       });
+    };
 
-      return () => {
-        ctx.revert();
-      };
-    }, 400);
+    window.addEventListener('scroll', initAnimations, { passive: true, once: true });
+    window.addEventListener('wheel', initAnimations, { passive: true, once: true });
+
+    timer = setTimeout(() => {
+      if (typeof window.requestIdleCallback === 'function') {
+        idleId = window.requestIdleCallback(initAnimations, { timeout: 1000 });
+      } else {
+        initAnimations();
+      }
+    }, 1100);
 
     return () => {
+      window.removeEventListener('scroll', initAnimations);
+      window.removeEventListener('wheel', initAnimations);
       clearTimeout(timer);
+      if (idleId && typeof window.cancelIdleCallback === 'function') {
+        window.cancelIdleCallback(idleId);
+      }
+      if (ctx) ctx.revert();
     };
   }, [pathname]);
 

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   ArrowRight,
   ArrowUpRight,
@@ -94,6 +94,28 @@ export default function ContactSection({
   onSubmit,
 }) {
   const [activeOffice, setActiveOffice] = useState('india');
+  const mapBoxRef = useRef(null);
+  const [shouldLoadMap, setShouldLoadMap] = useState(false);
+
+  useEffect(() => {
+    const el = mapBoxRef.current;
+    if (!el || shouldLoadMap) return;
+    if (typeof IntersectionObserver === 'undefined') {
+      setShouldLoadMap(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setShouldLoadMap(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '400px' }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [shouldLoadMap]);
   const currentOffice =
     (company.offices || []).find((o) => o.id === activeOffice) || company.offices?.[0];
 
@@ -378,18 +400,29 @@ export default function ContactSection({
               </a>
             </div>
 
-            <div className="inline-map-frame-box">
-              <iframe
-                title={`Map - ${currentOffice?.title || 'BER Services'}`}
-                src={currentOffice?.embedUrl}
-                width="100%"
-                height="260"
-                style={{ border: 0 }}
-                allowFullScreen=""
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                className="inline-map-iframe"
-              />
+            <div className="inline-map-frame-box" ref={mapBoxRef}>
+              {shouldLoadMap ? (
+                <iframe
+                  title={`Map - ${currentOffice?.title || 'BER Services'}`}
+                  src={currentOffice?.embedUrl}
+                  width="100%"
+                  height="260"
+                  style={{ border: 0 }}
+                  allowFullScreen=""
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  className="inline-map-iframe"
+                />
+              ) : (
+                <div
+                  style={{
+                    width: '100%',
+                    height: 260,
+                    background: 'linear-gradient(135deg, #f0f4ff 0%, #e6eefc 100%)',
+                  }}
+                  aria-hidden="true"
+                />
+              )}
 
               <div className="inline-map-floating-info">
                 <div className="inline-map-pin-icon">
