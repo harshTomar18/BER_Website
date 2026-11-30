@@ -127,7 +127,7 @@ export default function Header() {
           <div className="container hd__top-in">
             <div className="hd__social">
               <a
-                href={company.socials.facebook}
+                href="https://www.facebook.com/people/Find-Injury-Care/61581088291026/"
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Facebook"
@@ -138,7 +138,7 @@ export default function Header() {
                 <span>Facebook</span>
               </a>
               <a
-                href={company.socials.instagram}
+                href="https://www.instagram.com/findinjurycare/"
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Instagram"
@@ -149,7 +149,7 @@ export default function Header() {
                 <span>Instagram</span>
               </a>
               <a
-                href={company.socials.linkedin}
+                href="https://www.linkedin.com/company/find-injury-care/home/"
                 target="_blank"
                 rel="noreferrer"
                 aria-label="LinkedIn"

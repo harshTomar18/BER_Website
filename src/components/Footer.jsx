@@ -19,7 +19,7 @@ export default function Footer() {
           <div className="ft__social">
             {/* Facebook */}
             <a
-              href={company.socials.facebook}
+              href="https://www.facebook.com/people/Find-Injury-Care/61581088291026/"
               target="_blank"
               rel="noreferrer"
               className="ft__social-icon-btn ft__social-icon-btn--fb"
@@ -30,20 +30,20 @@ export default function Footer() {
             </a>
 
             {/* Instagram */}
-            <a
-              href={company.socials.instagram}
-              target="_blank"
-              rel="noreferrer"
-              className="ft__social-icon-btn ft__social-icon-btn--ig"
-              aria-label="Instagram"
-              title="Follow us on Instagram"
-            >
-              <InstagramIcon size={18} />
-            </a>
+<a
+  href="https://www.instagram.com/findinjurycare/"
+  target="_blank"
+  rel="noopener noreferrer"
+  className="ft__social-icon-btn ft__social-icon-btn--ig"
+  aria-label="Instagram"
+  title="Follow us on Instagram"
+>
+  <InstagramIcon size={18} />
+</a>
 
             {/* LinkedIn */}
             <a
-              href={company.socials.linkedin}
+              href="https://www.linkedin.com/company/find-injury-care/home/"
               target="_blank"
               rel="noreferrer"
               className="ft__social-icon-btn ft__social-icon-btn--li"
