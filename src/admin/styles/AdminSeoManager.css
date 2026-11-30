@@ -532,3 +532,439 @@
   line-height: 1.55;
   margin: 0;
 }
+
+/* =====================================================
+   TOP NAVIGATION TABS (SEO META vs DYNAMIC SITEMAP)
+   ===================================================== */
+.asm-nav-tabs {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 22px;
+  border-bottom: 2px solid #e2e8f0;
+  padding-bottom: 0;
+}
+
+.asm-nav-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 22px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #64748b;
+  background: transparent;
+  border: none;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border-radius: 6px 6px 0 0;
+}
+
+.asm-nav-tab:hover {
+  color: #20285b;
+  background: rgba(22, 161, 206, 0.05);
+}
+
+.asm-nav-tab.is-active {
+  color: #1385ac;
+  border-bottom-color: #1385ac;
+  background: rgba(19, 133, 172, 0.06);
+}
+
+.asm-nav-tab-badge {
+  padding: 2px 8px;
+  border-radius: 9999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: #e2e8f0;
+  color: #475569;
+}
+
+.asm-nav-tab.is-active .asm-nav-tab-badge {
+  background: #1385ac;
+  color: #ffffff;
+}
+
+/* =====================================================
+   DYNAMIC XML SITEMAP DASHBOARD STYLES
+   ===================================================== */
+.asm-sitemap-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Stats Cards */
+.asm-sitemap-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.asm-sitemap-stat-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 18px 20px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.asm-stat-icon-wrap {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.asm-stat-icon-wrap--blue {
+  background: rgba(22, 161, 206, 0.12);
+  color: #1385ac;
+}
+
+.asm-stat-icon-wrap--green {
+  background: rgba(16, 185, 129, 0.12);
+  color: #059669;
+}
+
+.asm-stat-icon-wrap--gray {
+  background: rgba(100, 116, 139, 0.12);
+  color: #64748b;
+}
+
+.asm-stat-icon-wrap--purple {
+  background: rgba(139, 92, 246, 0.12);
+  color: #7c3aed;
+}
+
+.asm-stat-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.asm-stat-val {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.1;
+}
+
+.asm-stat-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #64748b;
+  margin-top: 3px;
+}
+
+/* Sitemap Live Header Card */
+.asm-sitemap-live-box {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  border-radius: 12px;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  color: #ffffff;
+}
+
+.asm-live-box-text {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.asm-live-pulse-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 10px #10b981;
+  animation: apmPulse 2s infinite;
+}
+
+@keyframes apmPulse {
+  0% { transform: scale(0.95); opacity: 0.8; }
+  50% { transform: scale(1.2); opacity: 1; }
+  100% { transform: scale(0.95); opacity: 0.8; }
+}
+
+.asm-live-url-tag {
+  font-family: monospace;
+  font-size: 0.88rem;
+  background: rgba(255, 255, 255, 0.12);
+  padding: 4px 10px;
+  border-radius: 6px;
+  color: #38bdf8;
+}
+
+.asm-live-box-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.asm-btn-sitemap-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 8px;
+  background: #1385ac;
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+
+.asm-btn-sitemap-open:hover {
+  background: #16a1ce;
+}
+
+.asm-btn-sitemap-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.asm-btn-sitemap-copy:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* Toolbar & Filter Row */
+.asm-sitemap-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  background: #ffffff;
+  padding: 12px 18px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+}
+
+.asm-sitemap-search-wrap {
+  position: relative;
+  min-width: 260px;
+  flex: 1;
+  max-width: 380px;
+}
+
+.asm-sitemap-search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #94a3b8;
+  pointer-events: none;
+}
+
+.asm-sitemap-search-input {
+  width: 100%;
+  padding: 8px 32px 8px 36px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  font-size: 0.85rem;
+  outline: none;
+  background: #f8fafc;
+  transition: all 0.2s;
+  box-sizing: border-box;
+}
+
+.asm-sitemap-search-input:focus {
+  background: #ffffff;
+  border-color: #16a1ce;
+}
+
+.asm-sitemap-cat-pills {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.asm-sitemap-cat-pill {
+  padding: 5px 12px;
+  border-radius: 20px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #64748b;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.asm-sitemap-cat-pill:hover {
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+
+.asm-sitemap-cat-pill.is-active {
+  background: #1385ac;
+  border-color: #1385ac;
+  color: #ffffff;
+}
+
+.asm-sitemap-actions-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Table Design */
+.asm-sitemap-table-container {
+  background: #ffffff;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.03);
+  overflow-x: auto;
+}
+
+.asm-sitemap-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+  text-align: left;
+}
+
+.asm-sitemap-table th {
+  background: #f8fafc;
+  padding: 12px 16px;
+  font-weight: 700;
+  color: #475569;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.asm-sitemap-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid #f1f5f9;
+  vertical-align: middle;
+}
+
+.asm-sitemap-table tr:hover td {
+  background: #fcfdfd;
+}
+
+.asm-sitemap-loc-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  max-width: 320px;
+}
+
+.asm-sitemap-title {
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.asm-sitemap-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #1385ac;
+  font-size: 0.8rem;
+  font-family: monospace;
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.asm-sitemap-link:hover {
+  text-decoration: underline;
+  color: #16a1ce;
+}
+
+.asm-sitemap-badge {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.asm-sitemap-badge--core {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.asm-sitemap-badge--service {
+  background: #ccfbf1;
+  color: #0f766e;
+}
+
+.asm-sitemap-badge--blog {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.asm-sitemap-badge--custom {
+  background: #ede9fe;
+  color: #6d28d9;
+}
+
+.asm-sitemap-select {
+  padding: 6px 10px;
+  border-radius: 7px;
+  border: 1px solid #cbd5e1;
+  font-size: 0.82rem;
+  background: #ffffff;
+  color: #1e293b;
+  outline: none;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.asm-sitemap-select:focus {
+  border-color: #16a1ce;
+}
+
+.asm-sitemap-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.asm-sitemap-toggle-btn--included {
+  background: #ecfdf5;
+  color: #065f46;
+  border-color: #a7f3d0;
+}
+
+.asm-sitemap-toggle-btn--excluded {
+  background: #f1f5f9;
+  color: #64748b;
+  border-color: #e2e8f0;
+}

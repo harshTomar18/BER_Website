@@ -9,3 +9,4 @@ export { default as showcaseApi } from './showcase.api';
 export { faqApi } from './faq.api';
 export { seoApi } from './seo.api';
 export { portfolioApi } from './portfolio.api';
+export { sitemapApi } from './sitemap.api';

@@ -17,7 +17,8 @@ import {
   ChevronDown,
   Globe,
   HelpCircle,
-  Briefcase
+  Briefcase,
+  FileCode
 } from 'lucide-react';
 
 import { useAdminAuth } from '../context/AdminAuthContext';
@@ -103,6 +104,12 @@ export default function AdminSidebar({
       label: 'Google SEO & Meta',
       icon: Globe,
       path: '/admin/seo',
+    },
+    {
+      id: 'sitemap',
+      label: 'XML Sitemap & Index',
+      icon: FileCode,
+      path: '/admin/seo?tab=sitemap',
     },
   ];
 

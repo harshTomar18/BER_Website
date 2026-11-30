@@ -5,7 +5,7 @@ import { connectDB } from './config/db.js';
 import { requestLogger } from './middlewares/logger.middleware.js';
 import { notFoundHandler, globalErrorHandler } from './middlewares/error.middleware.js';
 import apiRouter from './routes/index.js';
-import { getSitemapXml } from './controllers/blog.controller.js';
+import { generateSitemapXml, seedDefaultSitemap } from './controllers/sitemap.controller.js';
 import { seedDefaultAdmin } from './controllers/auth.controller.js';
 import { seedDefaultHero } from './controllers/hero.controller.js';
 import { seedDefaultAbout } from './controllers/about.controller.js';
@@ -40,6 +40,7 @@ export const runInitialSeeds = async () => {
     await seedDefaultFaqs();
     await seedDefaultSeo();
     await seedDefaultPortfolio();
+    await seedDefaultSitemap();
     isSeeded = true;
     console.log('🌱 [Seeder] Default content and admin initialized.');
   } catch (err) {
@@ -100,7 +101,7 @@ app.use(
 );
 
 // 3. Dynamic Sitemap Route at root
-app.get('/sitemap.xml', getSitemapXml);
+app.get('/sitemap.xml', generateSitemapXml);
 
 // 4. Mount API Routes
 app.use('/api/v1', apiRouter);

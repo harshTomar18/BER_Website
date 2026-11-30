@@ -10,6 +10,7 @@ import showcaseRoutes from './showcase.routes.js';
 import faqRoutes from './faq.routes.js';
 import seoRoutes from './seo.routes.js';
 import portfolioRoutes from './portfolio.routes.js';
+import sitemapRoutes from './sitemap.routes.js';
 
 const apiRouter = Router();
 
@@ -25,5 +26,6 @@ apiRouter.use('/showcase', showcaseRoutes);
 apiRouter.use('/faqs', faqRoutes);
 apiRouter.use('/seo', seoRoutes);
 apiRouter.use('/portfolio', portfolioRoutes);
+apiRouter.use('/sitemap', sitemapRoutes);
 
 export default apiRouter;
