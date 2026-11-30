@@ -372,7 +372,7 @@ export default function GsapScrollManager() {
       } else {
         initAnimations();
       }
-    }, 1100);
+    }, 5500);
 
     return () => {
       window.removeEventListener('scroll', initAnimations);

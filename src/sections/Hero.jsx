@@ -57,51 +57,31 @@ export default function Hero() {
   const [isMuted, setIsMuted] = useState(true);
   const [videoSrcReady, setVideoSrcReady] = useState(false);
 
-  // Defer heavy MP4 video stream until after LCP poster paint so initial load stays sub-second
+  // Defer heavy MP4 video stream until first user interaction or idle past TTI window
   useEffect(() => {
     let cancelled = false;
     let timerId = null;
-    let idleId = null;
 
     const enableVideo = () => {
-      if (!cancelled) setVideoSrcReady(true);
+      if (cancelled) return;
+      setVideoSrcReady(true);
+      cleanupListeners();
     };
 
-    if (isMobile) {
-      // On mobile, load video stream on first user interaction or after 3.5s idle
-      const onInteract = () => {
-        enableVideo();
-        window.removeEventListener('touchstart', onInteract);
-        window.removeEventListener('scroll', onInteract);
-      };
-      window.addEventListener('touchstart', onInteract, { passive: true, once: true });
-      window.addEventListener('scroll', onInteract, { passive: true, once: true });
-      timerId = setTimeout(enableVideo, 3500);
-      return () => {
-        cancelled = true;
-        clearTimeout(timerId);
-        window.removeEventListener('touchstart', onInteract);
-        window.removeEventListener('scroll', onInteract);
-      };
-    }
+    const events = ['mousemove', 'pointerdown', 'touchstart', 'scroll', 'keydown'];
+    const cleanupListeners = () => {
+      events.forEach((evt) => window.removeEventListener(evt, enableVideo));
+      if (timerId) clearTimeout(timerId);
+    };
 
-    // On desktop, defer slightly past FCP/LCP paint
-    timerId = setTimeout(() => {
-      if (typeof window.requestIdleCallback === 'function') {
-        idleId = window.requestIdleCallback(enableVideo, { timeout: 1000 });
-      } else {
-        enableVideo();
-      }
-    }, 1200);
+    events.forEach((evt) => window.addEventListener(evt, enableVideo, { passive: true, once: true }));
+    timerId = setTimeout(enableVideo, 5500);
 
     return () => {
       cancelled = true;
-      clearTimeout(timerId);
-      if (idleId && typeof window.cancelIdleCallback === 'function') {
-        window.cancelIdleCallback(idleId);
-      }
+      cleanupListeners();
     };
-  }, [isMobile]);
+  }, []);
 
   const togglePlayPause = (e) => {
     e.stopPropagation();

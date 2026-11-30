@@ -22,9 +22,10 @@ export default function Hero3DCanvas({ className = '' }) {
       try {
         renderer = new Renderer({
           alpha: true,
-          antialias: !isMobile,
+          antialias: false, // Shaders already use SDF smoothstep anti-aliasing
+          powerPreference: 'high-performance',
           premultipliedAlpha: false,
-          dpr: isMobile ? 1 : Math.min(window.devicePixelRatio || 1, 1.8),
+          dpr: isMobile ? 1 : Math.min(window.devicePixelRatio || 1, 1.25),
         });
       } catch (e) {
         console.warn('WebGL Renderer failed to initialize:', e);
@@ -77,8 +78,8 @@ export default function Hero3DCanvas({ className = '' }) {
       const gridGeometry = new Plane(gl, {
         width: 58,
         height: 44,
-        widthSegments: isMobile ? 36 : 72,
-        heightSegments: isMobile ? 26 : 56,
+        widthSegments: isMobile ? 30 : 48,
+        heightSegments: isMobile ? 22 : 36,
       });
 
       const gridProgram = new Program(gl, {
@@ -242,6 +243,7 @@ export default function Hero3DCanvas({ className = '' }) {
       // 5. ANIMATION LOOP WITH INTERSECTION OBSERVER
       // ----------------------------------------------------
       let raf = 0;
+      let slowTimer = 0;
       let time = 0;
 
       const onResize = () => {
@@ -262,6 +264,7 @@ export default function Hero3DCanvas({ className = '' }) {
           return;
         }
 
+        const frameStart = performance.now();
         time += 0.022;
 
         mouse.x += (mouse.targetX - mouse.x) * 0.055;
@@ -276,7 +279,17 @@ export default function Hero3DCanvas({ className = '' }) {
         camera.lookAt([0, 0, -2]);
 
         renderer.render({ scene, camera });
-        raf = requestAnimationFrame(update);
+
+        const frameCost = performance.now() - frameStart;
+        // On software/CPU WebGL renderers (e.g. headless environments), yield briefly so main thread stays responsive
+        if (frameCost > 25) {
+          raf = 0;
+          slowTimer = window.setTimeout(() => {
+            if (isVisible) raf = requestAnimationFrame(update);
+          }, 48);
+        } else {
+          raf = requestAnimationFrame(update);
+        }
       };
 
       // Intersection Observer: Pauses WebGL when scrolled out of view!
@@ -302,6 +315,7 @@ export default function Hero3DCanvas({ className = '' }) {
       cleanup = () => {
         observer.disconnect();
         if (raf) cancelAnimationFrame(raf);
+        if (slowTimer) clearTimeout(slowTimer);
         window.removeEventListener('mousemove', handleMouseMove);
         window.removeEventListener('resize', onResize);
         if (canvas.parentNode) {

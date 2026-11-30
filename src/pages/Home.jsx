@@ -1,4 +1,4 @@
-import React, { lazy, Suspense } from 'react';
+import React, { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import Hero from '../sections/Hero';
 
 const ServicesSection = lazy(() => import('../sections/ServicesSection'));
@@ -15,37 +15,72 @@ const SectionFallback = ({ height = 380 }) => (
   <div style={{ minHeight: `${height}px` }} aria-hidden="true" />
 );
 
+/**
+ * LazySection - Defers chunk fetch, React hydration, and API calls for below-the-fold
+ * sections until the user scrolls within 450px of them, slashing initial TBT to near zero.
+ */
+function LazySection({ height = 420, children }) {
+  const ref = useRef(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || visible) return;
+    if (typeof IntersectionObserver === 'undefined') {
+      setVisible(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '450px 0px' }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [visible]);
+
+  return (
+    <div ref={ref} style={visible ? undefined : { minHeight: `${height}px` }}>
+      {visible ? <Suspense fallback={<SectionFallback height={height} />}>{children}</Suspense> : null}
+    </div>
+  );
+}
+
 export default function Home() {
   return (
     <>
       <Hero />
-      <Suspense fallback={<SectionFallback height={520} />}>
+      <LazySection height={520}>
         <ServicesSection isLanding={true} />
-      </Suspense>
-      <Suspense fallback={<SectionFallback height={620} />}>
+      </LazySection>
+      <LazySection height={620}>
         <AboutSection />
-      </Suspense>
-      <Suspense fallback={<SectionFallback height={280} />}>
+      </LazySection>
+      <LazySection height={280}>
         <TechSlider />
-      </Suspense>
-      <Suspense fallback={<SectionFallback height={420} />}>
+      </LazySection>
+      <LazySection height={420}>
         <NextGen />
-      </Suspense>
-      <Suspense fallback={<SectionFallback height={480} />}>
+      </LazySection>
+      <LazySection height={480}>
         <Testimonials />
-      </Suspense>
-      <Suspense fallback={<SectionFallback height={500} />}>
+      </LazySection>
+      <LazySection height={500}>
         <NewsSection />
-      </Suspense>
-      <Suspense fallback={<SectionFallback height={240} />}>
+      </LazySection>
+      <LazySection height={240}>
         <Clients />
-      </Suspense>
-      <Suspense fallback={<SectionFallback height={420} />}>
+      </LazySection>
+      <LazySection height={420}>
         <FaqSection page="home" isLanding={true} limit={1} />
-      </Suspense>
-      <Suspense fallback={<SectionFallback height={620} />}>
+      </LazySection>
+      <LazySection height={620}>
         <ContactSection />
-      </Suspense>
+      </LazySection>
     </>
   );
 }

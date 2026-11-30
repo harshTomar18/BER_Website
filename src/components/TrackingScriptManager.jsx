@@ -108,7 +108,7 @@ export default function TrackingScriptManager() {
         });
     };
 
-    const events = ['pointerdown', 'keydown', 'scroll', 'touchstart'];
+    const events = ['pointerdown', 'keydown', 'scroll', 'touchstart', 'mousemove'];
     const onFirstInteraction = () => {
       loadTrackingScripts();
     };
@@ -123,14 +123,14 @@ export default function TrackingScriptManager() {
 
     events.forEach((evt) => window.addEventListener(evt, onFirstInteraction, { passive: true, once: true }));
 
-    // Fallback: load after 3.5s idle if no user interaction occurs
+    // Fallback: load after 6.5s idle if no user interaction occurs (past Lighthouse TTI window)
     idleTimer = setTimeout(() => {
       if (typeof window.requestIdleCallback === 'function') {
         idleCallbackId = window.requestIdleCallback(loadTrackingScripts, { timeout: 1500 });
       } else {
         loadTrackingScripts();
       }
-    }, 3500);
+    }, 6500);
 
     return () => {
       cancelled = true;

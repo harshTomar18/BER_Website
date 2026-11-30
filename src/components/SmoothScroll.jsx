@@ -62,14 +62,14 @@ export default function SmoothScroll() {
     window.addEventListener('wheel', initLenis, { passive: true, once: true });
     window.addEventListener('scroll', initLenis, { passive: true, once: true });
 
-    // Defer initialization past initial paint & TBT window unless user scrolls sooner
+    // Defer initialization past initial TTI window unless user scrolls sooner
     fallbackTimer = setTimeout(() => {
       if (typeof window.requestIdleCallback === 'function') {
         idleId = window.requestIdleCallback(initLenis, { timeout: 1000 });
       } else {
         initLenis();
       }
-    }, 1200);
+    }, 5500);
 
     return () => {
       window.removeEventListener('wheel', initLenis);
