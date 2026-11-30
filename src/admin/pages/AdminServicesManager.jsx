@@ -2094,11 +2094,21 @@ export default function AdminServicesManager() {
                 </div>
 
                 <div className="asm-card-body">
-                  {/* Hero / Main Image */}
+                  {/* 1. Hero Image */}
                   <div className="asm-subcard">
-                    <div className="asm-subcard-title">
-                      <ImageIcon size={18} color="#16a1ce" />
-                      <span>1. Hero / Main Service Header Image</span>
+                    <div className="asm-subcard-title" style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '4px' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                        <ImageIcon size={18} color="#16a1ce" />
+                        <span style={{ fontWeight: 800, fontSize: '0.98rem' }}>
+                          1. Dedicated Service Page — Top Hero Banner Image
+                        </span>
+                      </div>
+                      <span style={{ fontSize: '0.8rem', color: '#0e7490', background: '#ecfeff', padding: '2px 8px', borderRadius: '4px', fontWeight: 600 }}>
+                        📍 Visible At: /services-we-provide/:service-slug (Sabse Upar Banner me)
+                      </span>
+                      <p style={{ margin: '4px 0 0 0', fontSize: '0.82rem', color: '#64748b', lineHeight: 1.4 }}>
+                        Jab koi user is specific service ke detail page par click karega, toh sabse upar heading aur "Get Free Consultation" button ke right side me ye flagship graphic dikhega.
+                      </p>
                     </div>
 
                     <div
@@ -2115,9 +2125,9 @@ export default function AdminServicesManager() {
                       <div className="asm-upload-prompt">
                         {uploadingTarget === 'heroImage-main'
                           ? 'Uploading Hero Image...'
-                          : 'Click to upload Service Hero Image'}
+                          : 'Click to upload Service Top Hero Banner Graphic'}
                       </div>
-                      <div className="asm-hint">Recommended: 1400x800px WebP, JPG, or PNG.</div>
+                      <div className="asm-hint">Recommended: 1200x800px or 1400x900px WebP / PNG / JPG.</div>
                     </div>
 
                     {formData.heroImage && (
@@ -2130,7 +2140,7 @@ export default function AdminServicesManager() {
                           />
                         </div>
                         <div className="asm-preview-meta">
-                          <span style={{ fontWeight: 700, fontSize: '0.85rem' }}>Active Hero Image</span>
+                          <span style={{ fontWeight: 700, fontSize: '0.85rem' }}>Active Hero Graphic</span>
                           <span className="asm-preview-path">{formData.heroImage}</span>
                           <button
                             type="button"
@@ -2145,7 +2155,7 @@ export default function AdminServicesManager() {
                     )}
 
                     <div className="asm-field">
-                      <label className="asm-label">Direct URL Link (or CDN)</label>
+                      <label className="asm-label">Direct URL Link (or CDN / Uploads Path)</label>
                       <input
                         type="text"
                         className="asm-input"
@@ -2156,11 +2166,21 @@ export default function AdminServicesManager() {
                     </div>
                   </div>
 
-                  {/* Showcase Presentation Image */}
+                  {/* 2. Showcase Presentation Image */}
                   <div className="asm-subcard">
-                    <div className="asm-subcard-title">
-                      <ImageIcon size={18} color="#16a1ce" />
-                      <span>2. Service Tab Showcase Image (Used on Services We Provide Page)</span>
+                    <div className="asm-subcard-title" style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '4px' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                        <ImageIcon size={18} color="#16a1ce" />
+                        <span style={{ fontWeight: 800, fontSize: '0.98rem' }}>
+                          2. Services Listing Page — Interactive Tab Showcase Preview Frame
+                        </span>
+                      </div>
+                      <span style={{ fontSize: '0.8rem', color: '#1d4ed8', background: '#eff6ff', padding: '2px 8px', borderRadius: '4px', fontWeight: 600 }}>
+                        📍 Visible At: /services-we-provide (Right Side Preview Frame me)
+                      </span>
+                      <p style={{ margin: '4px 0 0 0', fontSize: '0.82rem', color: '#64748b', lineHeight: 1.4 }}>
+                        Services page (/services-we-provide) par jab user left side ke tabs me se is service par click karega, toh right side ke interactive preview frame me ye picture show hogi.
+                      </p>
                     </div>
 
                     <div
@@ -2177,9 +2197,9 @@ export default function AdminServicesManager() {
                       <div className="asm-upload-prompt">
                         {uploadingTarget === 'image-main'
                           ? 'Uploading Showcase Image...'
-                          : 'Click to upload Tab Showcase Image'}
+                          : 'Click to upload Tab Showcase Frame Graphic'}
                       </div>
-                      <div className="asm-hint">Recommended: 1000x800px WebP, JPG, or PNG.</div>
+                      <div className="asm-hint">Recommended: 1000x800px Landscape WebP, JPG, or PNG.</div>
                     </div>
 
                     {formData.image && (
@@ -2192,7 +2212,7 @@ export default function AdminServicesManager() {
                           />
                         </div>
                         <div className="asm-preview-meta">
-                          <span style={{ fontWeight: 700, fontSize: '0.85rem' }}>Active Tab Showcase Image</span>
+                          <span style={{ fontWeight: 700, fontSize: '0.85rem' }}>Active Showcase Frame Graphic</span>
                           <span className="asm-preview-path">{formData.image}</span>
                           <button
                             type="button"
@@ -2207,7 +2227,7 @@ export default function AdminServicesManager() {
                     )}
 
                     <div className="asm-field">
-                      <label className="asm-label">Direct URL Link (or CDN)</label>
+                      <label className="asm-label">Direct URL Link (or CDN / Uploads Path)</label>
                       <input
                         type="text"
                         className="asm-input"
@@ -2218,11 +2238,21 @@ export default function AdminServicesManager() {
                     </div>
                   </div>
 
-                  {/* Gallery Image */}
+                  {/* 3. Circular 3D Orbit & Card Image */}
                   <div className="asm-subcard">
-                    <div className="asm-subcard-title">
-                      <ImageIcon size={18} color="#16a1ce" />
-                      <span>3. Circular 3D Gallery Card Image</span>
+                    <div className="asm-subcard-title" style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '4px' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                        <ImageIcon size={18} color="#16a1ce" />
+                        <span style={{ fontWeight: 800, fontSize: '0.98rem' }}>
+                          3. Home Page & Services Page — 3D Orbit Rotating Circle & Cards
+                        </span>
+                      </div>
+                      <span style={{ fontSize: '0.8rem', color: '#15803d', background: '#f0fdf4', padding: '2px 8px', borderRadius: '4px', fontWeight: 600 }}>
+                        📍 Visible At: Home Page (/) & Services Page (3D Carousel & Service Cards)
+                      </span>
+                      <p style={{ margin: '4px 0 0 0', fontSize: '0.82rem', color: '#64748b', lineHeight: 1.4 }}>
+                        Landing page (Home) aur Services page par jo 3D rotating orbit circle ghoomta hai aur niche jo service cards aate hain, unme ye thumbnail image aur text label use hoti hai.
+                      </p>
                     </div>
 
                     <div
@@ -2239,9 +2269,9 @@ export default function AdminServicesManager() {
                       <div className="asm-upload-prompt">
                         {uploadingTarget === 'galleryImage-main'
                           ? 'Uploading Gallery Image...'
-                          : 'Click to upload Circular Gallery Image'}
+                          : 'Click to upload 3D Orbit Carousel Graphic'}
                       </div>
-                      <div className="asm-hint">Recommended: 800x1000px Vertical / Aspect 4:5.</div>
+                      <div className="asm-hint">Recommended: 800x1000px Vertical / Aspect 4:5 or 1:1 Square.</div>
                     </div>
 
                     {formData.galleryImage && (
@@ -2254,7 +2284,7 @@ export default function AdminServicesManager() {
                           />
                         </div>
                         <div className="asm-preview-meta">
-                          <span style={{ fontWeight: 700, fontSize: '0.85rem' }}>Active Gallery Image</span>
+                          <span style={{ fontWeight: 700, fontSize: '0.85rem' }}>Active 3D Orbit Image</span>
                           <span className="asm-preview-path">{formData.galleryImage}</span>
                           <button
                             type="button"
@@ -2269,7 +2299,7 @@ export default function AdminServicesManager() {
                     )}
 
                     <div className="asm-field">
-                      <label className="asm-label">Direct URL Link (or CDN)</label>
+                      <label className="asm-label">Direct URL Link (or CDN / Uploads Path)</label>
                       <input
                         type="text"
                         className="asm-input"
