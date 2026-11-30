@@ -448,7 +448,7 @@ export default function News() {
       </section>
 
       {/* Frequently Asked Questions */}
-      <FaqSection title="Knowledge & Insights FAQ" />
+      <FaqSection page="news" title="Knowledge & Insights FAQ" />
     </div>
   );
 }

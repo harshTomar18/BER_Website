@@ -11,6 +11,7 @@ export default function FAQ() {
         crumbs={[{ label: 'Home', path: '/' }, { label: 'FAQ' }]}
       />
       <FaqSection
+        page="all"
         showSearch={true}
         showCategories={true}
         badgeText="Full Knowledge Base"

@@ -9,21 +9,95 @@ import {
   CheckCircle2,
   XCircle,
   Search,
-  ArrowUpDown,
   ChevronDown,
   ChevronUp,
   Save,
   X,
-  Sparkles,
   RefreshCw,
   AlertCircle,
-  Info,
   ExternalLink,
-  Tag
+  Tag,
+  Home,
+  Users,
+  Layers,
+  Briefcase,
+  Newspaper,
+  Phone,
+  ListFilter,
+  Globe,
+  ArrowRight
 } from 'lucide-react';
 import AdminLayout from '../components/AdminLayout';
 import { faqApi } from '../../api';
 import '../styles/AdminFaqManager.css';
+
+// Page Tabs configuration
+export const PAGE_CONFIGS = [
+  {
+    id: 'home',
+    label: 'Home Page',
+    icon: Home,
+    path: '/',
+    badgeClass: 'afm-page-badge--home',
+    desc: 'Appears in the landing page FAQ section (includes single featured question selector).',
+  },
+  {
+    id: 'about',
+    label: 'About Us',
+    icon: Users,
+    path: '/about-us',
+    badgeClass: 'afm-page-badge--about',
+    desc: 'Appears exclusively on the /about-us page.',
+  },
+  {
+    id: 'services',
+    label: 'Services',
+    icon: Layers,
+    path: '/services-we-provide',
+    badgeClass: 'afm-page-badge--services',
+    desc: 'Appears on /services-we-provide and dynamic service detail pages.',
+  },
+  {
+    id: 'portfolio',
+    label: 'Portfolio',
+    icon: Briefcase,
+    path: '/portfolio',
+    badgeClass: 'afm-page-badge--portfolio',
+    desc: 'Appears on /portfolio and case studies showcase.',
+  },
+  {
+    id: 'news',
+    label: 'News & Blog',
+    icon: Newspaper,
+    path: '/news-and-article',
+    badgeClass: 'afm-page-badge--news',
+    desc: 'Appears on /news-and-article and technical insights section.',
+  },
+  {
+    id: 'contact',
+    label: 'Contact Us',
+    icon: Phone,
+    path: '/contact-us',
+    badgeClass: 'afm-page-badge--contact',
+    desc: 'Appears on /contact-us before discovery inquiries.',
+  },
+  {
+    id: 'general',
+    label: 'General / FAQ',
+    icon: Globe,
+    path: '/faq',
+    badgeClass: 'afm-page-badge--general',
+    desc: 'General company questions & full /faq knowledge base.',
+  },
+  {
+    id: 'ALL',
+    label: 'All Questions',
+    icon: ListFilter,
+    path: '/faq',
+    badgeClass: 'afm-page-badge--all',
+    desc: 'Universal overview across all website pages.',
+  },
+];
 
 export default function AdminFaqManager() {
   const [faqs, setFaqs] = useState([]);
@@ -32,10 +106,12 @@ export default function AdminFaqManager() {
   const [error, setError] = useState(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('ALL');
+  const [activePageTab, setActivePageTab] = useState('home');
 
   // Modal State for Create / Edit
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingFaq, setEditingFaq] = useState(null); // null = creating, object = editing
+  const [formPage, setFormPage] = useState('home');
   const [formQuestion, setFormQuestion] = useState('');
   const [formAnswer, setFormAnswer] = useState('');
   const [formCategory, setFormCategory] = useState('General');
@@ -78,16 +154,42 @@ export default function AdminFaqManager() {
 
   // Distinct categories list
   const existingCategories = useMemo(() => {
-    const set = new Set(['General', 'Process & Timelines', 'Support & SLA', 'Technical & SEO', 'Billing & Pricing']);
+    const set = new Set([
+      'General',
+      'Process & Timelines',
+      'Support & SLA',
+      'Technical & SEO',
+      'Billing & Pricing',
+      'About BER',
+      'Technology',
+      'Mobile Apps',
+      'Case Studies',
+      'Discovery',
+    ]);
     faqs.forEach((f) => {
       if (f.category) set.add(f.category);
     });
     return Array.from(set);
   }, [faqs]);
 
-  // Filtered FAQs
+  // Page item counts
+  const pageCounts = useMemo(() => {
+    const counts = { ALL: faqs.length };
+    PAGE_CONFIGS.forEach((cfg) => {
+      if (cfg.id !== 'ALL') {
+        counts[cfg.id] = faqs.filter(
+          (f) => (f.page || 'home').toLowerCase() === cfg.id
+        ).length;
+      }
+    });
+    return counts;
+  }, [faqs]);
+
+  // Filtered FAQs (respecting active page tab, category, and search query)
   const filteredFaqs = useMemo(() => {
     return faqs.filter((faq) => {
+      const faqPage = (faq.page || 'home').toLowerCase();
+      const matchPage = activePageTab === 'ALL' || faqPage === activePageTab;
       const matchCat =
         selectedCategory === 'ALL' ||
         faq.category?.toLowerCase() === selectedCategory.toLowerCase();
@@ -95,27 +197,41 @@ export default function AdminFaqManager() {
         !searchQuery.trim() ||
         faq.question?.toLowerCase().includes(searchQuery.toLowerCase()) ||
         faq.answer?.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        faq.category?.toLowerCase().includes(searchQuery.toLowerCase());
-      return matchCat && matchSearch;
+        faq.category?.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        faqPage.includes(searchQuery.toLowerCase());
+      return matchPage && matchCat && matchSearch;
     });
-  }, [faqs, selectedCategory, searchQuery]);
+  }, [faqs, activePageTab, selectedCategory, searchQuery]);
+
+  // Current active page config details
+  const activePageConfig = useMemo(() => {
+    return PAGE_CONFIGS.find((cfg) => cfg.id === activePageTab) || PAGE_CONFIGS[0];
+  }, [activePageTab]);
 
   // Open Create Modal
   const handleOpenCreateModal = () => {
     setEditingFaq(null);
+    setFormPage(activePageTab !== 'ALL' ? activePageTab : 'home');
     setFormQuestion('');
     setFormAnswer('');
     setFormCategory('General');
     setFormCustomCategory('');
-    setFormOrder(faqs.length + 1);
+
+    // Local count for that page
+    const currentTabCount = faqs.filter(
+      (f) => (f.page || 'home').toLowerCase() === (activePageTab !== 'ALL' ? activePageTab : 'home')
+    ).length;
+    setFormOrder(currentTabCount + 1);
+
     setFormIsActive(true);
-    setFormIsLandingFeatured(faqs.length === 0); // auto-feature if first item
+    setFormIsLandingFeatured(false);
     setIsModalOpen(true);
   };
 
   // Open Edit Modal
   const handleOpenEditModal = (faq) => {
     setEditingFaq(faq);
+    setFormPage(faq.page || 'home');
     setFormQuestion(faq.question || '');
     setFormAnswer(faq.answer || '');
     if (existingCategories.includes(faq.category)) {
@@ -154,13 +270,16 @@ export default function AdminFaqManager() {
         ? formCustomCategory.trim() || 'General'
         : formCategory;
 
+    const targetPage = formPage ? formPage.trim().toLowerCase() : 'home';
+
     const payload = {
       question: formQuestion.trim(),
       answer: formAnswer.trim(),
       category: resolvedCategory,
+      page: targetPage,
       order: Number(formOrder) || 1,
       isActive: Boolean(formIsActive),
-      isLandingFeatured: Boolean(formIsLandingFeatured),
+      isLandingFeatured: targetPage === 'home' ? Boolean(formIsLandingFeatured) : false,
     };
 
     setSubmitting(true);
@@ -169,7 +288,7 @@ export default function AdminFaqManager() {
         // Update
         const res = await faqApi.updateFaq(editingFaq._id, payload);
         if (res?.success) {
-          showNotification('FAQ item updated successfully.');
+          showNotification(`FAQ updated for ${targetPage.toUpperCase()} page.`);
           handleCloseModal();
           fetchFaqs();
         } else {
@@ -179,7 +298,7 @@ export default function AdminFaqManager() {
         // Create
         const res = await faqApi.createFaq(payload);
         if (res?.success) {
-          showNotification('New FAQ item created successfully.');
+          showNotification(`New FAQ added to ${targetPage.toUpperCase()} page.`);
           handleCloseModal();
           fetchFaqs();
         } else {
@@ -212,7 +331,7 @@ export default function AdminFaqManager() {
     }
   };
 
-  // Fast Toggle Landing Featured status (Ensure only ONE is featured)
+  // Fast Toggle Landing Featured status (Ensure only ONE is featured on Home)
   const handleToggleLandingFeatured = async (faq) => {
     try {
       const newFeaturedState = !faq.isLandingFeatured;
@@ -259,23 +378,30 @@ export default function AdminFaqManager() {
     }
   };
 
-  // Quick Order Up / Down
+  // Reorder Up / Down within current tab
   const handleMoveOrder = async (index, direction) => {
     const targetIndex = direction === 'up' ? index - 1 : index + 1;
-    if (targetIndex < 0 || targetIndex >= faqs.length) return;
+    if (targetIndex < 0 || targetIndex >= filteredFaqs.length) return;
 
-    const copy = [...faqs];
+    const copy = [...filteredFaqs];
     const temp = copy[index];
     copy[index] = copy[targetIndex];
     copy[targetIndex] = temp;
 
-    // Recalculate order values
     const items = copy.map((item, idx) => ({
       id: item._id,
       order: idx + 1,
     }));
 
-    setFaqs(copy.map((item, idx) => ({ ...item, order: idx + 1 })));
+    // Optimistic state update
+    const idToOrder = {};
+    items.forEach((it) => {
+      idToOrder[it.id] = it.order;
+    });
+
+    setFaqs((prev) =>
+      prev.map((f) => (idToOrder[f._id] !== undefined ? { ...f, order: idToOrder[f._id] } : f))
+    );
 
     try {
       await faqApi.reorderFaqs(items);
@@ -286,9 +412,21 @@ export default function AdminFaqManager() {
     }
   };
 
-  // Stats
-  const activeCount = faqs.filter((f) => f.isActive).length;
+  // Stats for the active tab
+  const activeTabFaqs = useMemo(() => {
+    if (activePageTab === 'ALL') return faqs;
+    return faqs.filter((f) => (f.page || 'home').toLowerCase() === activePageTab);
+  }, [faqs, activePageTab]);
+
+  const activeCount = activeTabFaqs.filter((f) => f.isActive).length;
   const currentLandingFaq = faqs.find((f) => f.isLandingFeatured && f.isActive) || faqs.find((f) => f.isLandingFeatured);
+
+  // Helper for page badge
+  const renderPageBadge = (pageKey) => {
+    const key = (pageKey || 'home').toLowerCase();
+    const cfg = PAGE_CONFIGS.find((c) => c.id === key) || { label: pageKey, badgeClass: 'afm-page-badge--general' };
+    return <span className={`afm-page-badge ${cfg.badgeClass}`}>{cfg.label}</span>;
+  };
 
   return (
     <AdminLayout activeTab="faqs">
@@ -298,11 +436,11 @@ export default function AdminFaqManager() {
           <div className="afm-top-left">
             <div className="afm-header-badge">
               <HelpCircle size={18} />
-              <span>Universal Content Hub</span>
+              <span>Multi-Page Dynamic FAQ Hub</span>
             </div>
-            <h1 className="afm-main-title">FAQ Manager</h1>
+            <h1 className="afm-main-title">Page-Specific FAQ Manager</h1>
             <p className="afm-subtitle">
-              Manage Frequently Asked Questions across all pages. Controls the single featured FAQ shown on the Landing Page.
+              Manage custom, targeted FAQs for every individual page. Select a tab below to edit questions for that specific page.
             </p>
           </div>
 
@@ -317,9 +455,15 @@ export default function AdminFaqManager() {
               <span>Refresh</span>
             </button>
 
-            <Link to="/faq" target="_blank" className="afm-btn-preview">
+            <Link
+              to={activePageConfig.path}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="afm-btn-preview"
+              title={`View ${activePageConfig.label} live`}
+            >
               <ExternalLink size={16} />
-              <span>Live FAQ Page</span>
+              <span>Preview Live Page</span>
             </Link>
 
             <button
@@ -328,7 +472,7 @@ export default function AdminFaqManager() {
               onClick={handleOpenCreateModal}
             >
               <Plus size={18} />
-              <span>Add New FAQ</span>
+              <span>Add FAQ to {activePageTab !== 'ALL' ? activePageConfig.label : 'Website'}</span>
             </button>
           </div>
         </div>
@@ -348,15 +492,76 @@ export default function AdminFaqManager() {
           </div>
         )}
 
-        {/* Executive Metrics Strip */}
+        {/* 1. INTERACTIVE PAGE TABS STRIP */}
+        <div className="afm-page-tabs-wrap">
+          <div className="afm-page-tabs-header">
+            <span className="afm-tabs-title">Select Page to Manage FAQs:</span>
+            <span className="afm-tabs-sub">Each tab powers its own dedicated page on the live website</span>
+          </div>
+
+          <div className="afm-page-tabs">
+            {PAGE_CONFIGS.map((cfg) => {
+              const IconComp = cfg.icon;
+              const isActive = activePageTab === cfg.id;
+              const count = pageCounts[cfg.id] || 0;
+
+              return (
+                <button
+                  key={cfg.id}
+                  type="button"
+                  className={`afm-tab-btn ${isActive ? 'is-active' : ''}`}
+                  onClick={() => setActivePageTab(cfg.id)}
+                >
+                  <IconComp size={16} className="afm-tab-icon" />
+                  <span className="afm-tab-label">{cfg.label}</span>
+                  <span className={`afm-tab-count ${count > 0 ? 'has-items' : 'is-zero'}`}>
+                    {count}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Active Page Info Strip */}
+        <div className="afm-tab-info-strip">
+          <div className="afm-tab-info-left">
+            <div className="afm-tab-info-icon">
+              <activePageConfig.icon size={18} />
+            </div>
+            <div>
+              <div className="afm-tab-info-title">
+                Managing: <strong>{activePageConfig.label} FAQs</strong>
+                <span className="afm-tab-info-route">{activePageConfig.path}</span>
+              </div>
+              <p className="afm-tab-info-desc">{activePageConfig.desc}</p>
+            </div>
+          </div>
+
+          <div className="afm-tab-info-right">
+            <Link
+              to={activePageConfig.path}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="afm-tab-preview-link"
+            >
+              <span>Open {activePageConfig.label} Live</span>
+              <ArrowRight size={14} />
+            </Link>
+          </div>
+        </div>
+
+        {/* Executive Metrics Strip for Current Tab */}
         <div className="afm-stats-grid">
           <div className="afm-stat-card">
             <div className="afm-stat-icon-box afm-stat-icon-box--blue">
               <HelpCircle size={22} />
             </div>
             <div>
-              <span className="afm-stat-label">Total Questions</span>
-              <strong className="afm-stat-val">{faqs.length}</strong>
+              <span className="afm-stat-label">
+                {activePageTab === 'ALL' ? 'Total Questions' : `${activePageConfig.label} FAQs`}
+              </span>
+              <strong className="afm-stat-val">{activeTabFaqs.length}</strong>
             </div>
           </div>
 
@@ -375,8 +580,11 @@ export default function AdminFaqManager() {
               <Star size={22} />
             </div>
             <div className="afm-stat-info-landing">
-              <span className="afm-stat-label">⭐ Landing Page (Only 1 FAQ)</span>
-              <strong className="afm-stat-val-truncate" title={currentLandingFaq?.question || 'None Selected'}>
+              <span className="afm-stat-label">⭐ Landing Page (Only 1 Featured FAQ)</span>
+              <strong
+                className="afm-stat-val-truncate"
+                title={currentLandingFaq?.question || 'None Selected'}
+              >
                 {currentLandingFaq ? currentLandingFaq.question : 'No featured FAQ selected'}
               </strong>
             </div>
@@ -387,7 +595,7 @@ export default function AdminFaqManager() {
               <Tag size={22} />
             </div>
             <div>
-              <span className="afm-stat-label">Categories</span>
+              <span className="afm-stat-label">Active Categories</span>
               <strong className="afm-stat-val">{existingCategories.length}</strong>
             </div>
           </div>
@@ -399,7 +607,7 @@ export default function AdminFaqManager() {
             <Search size={17} className="afm-search-icon" />
             <input
               type="text"
-              placeholder="Search by question, answer text, or category..."
+              placeholder={`Search in ${activePageConfig.label} FAQs...`}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="afm-search-input"
@@ -422,7 +630,7 @@ export default function AdminFaqManager() {
               onChange={(e) => setSelectedCategory(e.target.value)}
               className="afm-category-select"
             >
-              <option value="ALL">All Categories ({faqs.length})</option>
+              <option value="ALL">All Categories ({activeTabFaqs.length})</option>
               {existingCategories.map((cat) => (
                 <option key={cat} value={cat}>
                   {cat}
@@ -437,20 +645,24 @@ export default function AdminFaqManager() {
           {loading ? (
             <div className="afm-state-box">
               <div className="afm-spinner" />
-              <p>Loading questions from database...</p>
+              <p>Loading questions for {activePageConfig.label}...</p>
             </div>
           ) : filteredFaqs.length === 0 ? (
             <div className="afm-state-box">
               <HelpCircle size={44} className="afm-state-icon" />
-              <h3>No FAQ Items Found</h3>
-              <p>No questions match your current search or category filter.</p>
+              <h3>No FAQ Items Found for {activePageConfig.label}</h3>
+              <p>
+                {searchQuery || selectedCategory !== 'ALL'
+                  ? 'No questions match your current search or category filter.'
+                  : `Currently there are no questions configured for the ${activePageConfig.label}. Click below to add the first one!`}
+              </p>
               <button
                 type="button"
                 className="afm-btn-add afm-btn-add--inline"
                 onClick={handleOpenCreateModal}
               >
                 <Plus size={16} />
-                <span>Create New Question</span>
+                <span>Add Question to {activePageConfig.label}</span>
               </button>
             </div>
           ) : (
@@ -460,9 +672,12 @@ export default function AdminFaqManager() {
                   <tr>
                     <th style={{ width: '60px' }}>Order</th>
                     <th>Question & Answer Details</th>
-                    <th style={{ width: '160px' }}>Category</th>
-                    <th style={{ width: '130px' }}>Status</th>
-                    <th style={{ width: '170px' }}>Landing (1 FAQ)</th>
+                    <th style={{ width: '130px' }}>Target Page</th>
+                    <th style={{ width: '140px' }}>Category</th>
+                    <th style={{ width: '120px' }}>Status</th>
+                    {activePageTab === 'home' || activePageTab === 'ALL' ? (
+                      <th style={{ width: '150px' }}>Landing (1 FAQ)</th>
+                    ) : null}
                     <th style={{ width: '110px', textAlign: 'right' }}>Actions</th>
                   </tr>
                 </thead>
@@ -491,7 +706,7 @@ export default function AdminFaqManager() {
                             <button
                               type="button"
                               className="afm-order-btn"
-                              disabled={index === faqs.length - 1}
+                              disabled={index === filteredFaqs.length - 1}
                               onClick={() => handleMoveOrder(index, 'down')}
                               title="Move down"
                             >
@@ -507,6 +722,11 @@ export default function AdminFaqManager() {
                           <h4 className="afm-q-title">{faq.question}</h4>
                           <p className="afm-a-preview">{faq.answer}</p>
                         </div>
+                      </td>
+
+                      {/* Target Page Badge */}
+                      <td className="afm-td-page">
+                        {renderPageBadge(faq.page)}
                       </td>
 
                       {/* Category Tag */}
@@ -540,26 +760,32 @@ export default function AdminFaqManager() {
                         </button>
                       </td>
 
-                      {/* Landing Featured (The ONLY ONE featured question) */}
-                      <td className="afm-td-featured">
-                        <button
-                          type="button"
-                          className={`afm-star-btn ${
-                            faq.isLandingFeatured ? 'is-featured' : ''
-                          }`}
-                          onClick={() => handleToggleLandingFeatured(faq)}
-                          title={
-                            faq.isLandingFeatured
-                              ? 'This question is currently shown on the Landing Page (Click to unfeature)'
-                              : 'Click to make this the ONE question on the Landing Page'
-                          }
-                        >
-                          <Star size={14} className="afm-star-icon" />
-                          <span>
-                            {faq.isLandingFeatured ? '⭐ Landing (1)' : 'Set Landing'}
-                          </span>
-                        </button>
-                      </td>
+                      {/* Landing Featured (for Home / Landing page) */}
+                      {(activePageTab === 'home' || activePageTab === 'ALL') && (
+                        <td className="afm-td-featured">
+                          {(faq.page || 'home').toLowerCase() === 'home' ? (
+                            <button
+                              type="button"
+                              className={`afm-star-btn ${
+                                faq.isLandingFeatured ? 'is-featured' : ''
+                              }`}
+                              onClick={() => handleToggleLandingFeatured(faq)}
+                              title={
+                                faq.isLandingFeatured
+                                  ? 'This question is currently shown on the Landing Page'
+                                  : 'Click to make this the ONE question on the Landing Page'
+                              }
+                            >
+                              <Star size={14} className="afm-star-icon" />
+                              <span>
+                                {faq.isLandingFeatured ? '⭐ Landing (1)' : 'Set Landing'}
+                              </span>
+                            </button>
+                          ) : (
+                            <span className="afm-na-text">—</span>
+                          )}
+                        </td>
+                      )}
 
                       {/* Actions */}
                       <td className="afm-td-actions">
@@ -609,7 +835,7 @@ export default function AdminFaqManager() {
                       {editingFaq ? 'Edit Frequently Asked Question' : 'Create New FAQ Item'}
                     </h3>
                     <p className="afm-modal-desc">
-                      Configure question wording, rich answer text, and display options.
+                      Configure question wording, answer text, and assign to a specific page.
                     </p>
                   </div>
                 </div>
@@ -624,6 +850,30 @@ export default function AdminFaqManager() {
               </div>
 
               <form onSubmit={handleSubmit} className="afm-form">
+                {/* Target Page Selector */}
+                <div className="afm-form-group">
+                  <label className="afm-label">
+                    Target Website Page <span className="afm-req">*</span>
+                  </label>
+                  <select
+                    value={formPage}
+                    onChange={(e) => setFormPage(e.target.value)}
+                    className="afm-select afm-select--highlight"
+                  >
+                    <option value="home">🏠 Home Page (/)</option>
+                    <option value="about">🏢 About Us (/about-us)</option>
+                    <option value="services">⚙️ Services (/services-we-provide)</option>
+                    <option value="portfolio">💼 Portfolio (/portfolio)</option>
+                    <option value="news">📰 News & Blog (/news-and-article)</option>
+                    <option value="contact">📞 Contact Us (/contact-us)</option>
+                    <option value="general">🌐 General / Dedicated FAQ (/faq)</option>
+                    <option value="all">🌐 Universal (Appears on All Pages)</option>
+                  </select>
+                  <span className="afm-hint">
+                    This question will appear live on the selected page's FAQ accordion.
+                  </span>
+                </div>
+
                 {/* Question */}
                 <div className="afm-form-group">
                   <label className="afm-label">
@@ -632,7 +882,7 @@ export default function AdminFaqManager() {
                   <input
                     type="text"
                     required
-                    placeholder="e.g. What services does BER Services provide?"
+                    placeholder="e.g. How long does a typical digital project take?"
                     value={formQuestion}
                     onChange={(e) => setFormQuestion(e.target.value)}
                     className="afm-input"
@@ -686,7 +936,7 @@ export default function AdminFaqManager() {
                   )}
 
                   <div className="afm-form-group afm-w-100">
-                    <label className="afm-label">Sort Order</label>
+                    <label className="afm-label">Display Order</label>
                     <input
                       type="number"
                       min={1}
@@ -710,28 +960,30 @@ export default function AdminFaqManager() {
                     <div className="afm-toggle-text">
                       <span className="afm-toggle-title">Active & Published</span>
                       <span className="afm-toggle-desc">
-                        Visible on website FAQ sections across all relevant pages.
+                        Visible on website FAQ section for {formPage.toUpperCase()}.
                       </span>
                     </div>
                   </label>
 
-                  {/* Landing Featured Toggle */}
-                  <label className="afm-toggle-card afm-toggle-card--featured">
-                    <input
-                      type="checkbox"
-                      checked={formIsLandingFeatured}
-                      onChange={(e) => setFormIsLandingFeatured(e.target.checked)}
-                      className="afm-toggle-input"
-                    />
-                    <div className="afm-toggle-text">
-                      <span className="afm-toggle-title">
-                        ⭐ Set as the ONE Landing Page Featured FAQ
-                      </span>
-                      <span className="afm-toggle-desc">
-                        Per requirements, the landing page shows strictly 1 FAQ. Enabling this sets this question as the featured one.
-                      </span>
-                    </div>
-                  </label>
+                  {/* Landing Featured Toggle (Only for Home page) */}
+                  {formPage === 'home' && (
+                    <label className="afm-toggle-card afm-toggle-card--featured">
+                      <input
+                        type="checkbox"
+                        checked={formIsLandingFeatured}
+                        onChange={(e) => setFormIsLandingFeatured(e.target.checked)}
+                        className="afm-toggle-input"
+                      />
+                      <div className="afm-toggle-text">
+                        <span className="afm-toggle-title">
+                          ⭐ Set as ONE Featured FAQ for Landing Page
+                        </span>
+                        <span className="afm-toggle-desc">
+                          Per requirement, the landing page shows 1 featured question. Enabling this selects this item.
+                        </span>
+                      </div>
+                    </label>
+                  )}
                 </div>
 
                 {/* Form Buttons */}
@@ -750,7 +1002,9 @@ export default function AdminFaqManager() {
                     disabled={submitting}
                   >
                     <Save size={16} />
-                    <span>{submitting ? 'Saving...' : editingFaq ? 'Save Changes' : 'Create FAQ'}</span>
+                    <span>
+                      {submitting ? 'Saving...' : editingFaq ? 'Save Changes' : 'Create FAQ'}
+                    </span>
                   </button>
                 </div>
               </form>

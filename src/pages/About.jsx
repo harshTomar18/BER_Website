@@ -314,7 +314,7 @@ export default function About() {
       <Testimonials />
 
       {/* Frequently Asked Questions */}
-      <FaqSection title="Frequently Asked Questions About BER Services" />
+      <FaqSection page="about" title="Frequently Asked Questions About BER Services" />
 
       {/* Final Call to Action */}
       <CtaBand />

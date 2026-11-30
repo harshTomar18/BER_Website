@@ -276,7 +276,7 @@ export default function Services() {
       <ServicesSection showHeading={true} showButton={false} />
 
       {/* Frequently Asked Questions */}
-      <FaqSection title="Frequently Asked Questions About Our Services" />
+      <FaqSection page="services" title="Frequently Asked Questions About Our Services" />
 
       {/* Final Call to Action Band */}
       <CtaBand />

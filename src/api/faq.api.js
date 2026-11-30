@@ -11,9 +11,10 @@ export const faqApi = {
 
   /**
    * Fetch all FAQs for Admin Manager (Protected)
+   * @param {Object} [params] - { page: string }
    */
-  async getAdminFaqs() {
-    return apiClient.get('/api/v1/faqs/admin');
+  async getAdminFaqs(params = {}) {
+    return apiClient.get('/api/v1/faqs/admin', { params });
   },
 
   /**

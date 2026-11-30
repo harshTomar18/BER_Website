@@ -6,6 +6,6 @@ export default function Contact() {
   return (<>
     <PageBanner title="Contact Us" crumbs={[{ label: 'Contact Us' }]} />
     <ContactSection />
-    <FaqSection title="Frequently Asked Questions Before You Inquire" />
+    <FaqSection page="contact" title="Frequently Asked Questions Before You Inquire" />
   </>);
 }

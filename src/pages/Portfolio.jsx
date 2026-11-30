@@ -177,7 +177,7 @@ export default function Portfolio() {
       </div>
 
       {/* Frequently Asked Questions */}
-      <FaqSection title="Frequently Asked Questions About Our Projects & Delivery" />
+      <FaqSection page="portfolio" title="Frequently Asked Questions About Our Projects & Delivery" />
 
       {/* Brand High-Conversion CTA Band */}
       <CtaBand />

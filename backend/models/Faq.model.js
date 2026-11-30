@@ -17,6 +17,13 @@ const faqSchema = new mongoose.Schema(
       default: 'General',
       trim: true,
     },
+    page: {
+      type: String,
+      default: 'home',
+      trim: true,
+      lowercase: true,
+      index: true,
+    },
     order: {
       type: Number,
       default: 0,
@@ -36,7 +43,7 @@ const faqSchema = new mongoose.Schema(
   }
 );
 
-faqSchema.index({ order: 1, createdAt: -1 });
+faqSchema.index({ page: 1, order: 1, createdAt: -1 });
 
 const Faq = mongoose.models.Faq || mongoose.model('Faq', faqSchema);
 export default Faq;

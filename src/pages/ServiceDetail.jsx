@@ -481,7 +481,7 @@ export default function ServiceDetail() {
         </div>
       </div>
 
-      <FaqSection title="Frequently Asked Questions" />
+      <FaqSection page="services" title="Frequently Asked Questions" />
 
       <CtaBand />
     </>

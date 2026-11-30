@@ -11,6 +11,6 @@ import ContactSection from '../sections/ContactSection';
 export default function Home() {
   return (<>
     <Hero /><ServicesSection isLanding={true} /><AboutSection /><TechSlider /><NextGen />
-    <Testimonials /><NewsSection /><Clients /><FaqSection isLanding={true} limit={1} /><ContactSection />
+    <Testimonials /><NewsSection /><Clients /><FaqSection page="home" isLanding={true} limit={1} /><ContactSection />
   </>);
 }
