@@ -1,31 +1,65 @@
 /* =====================================================
-   GLOBAL FLOATING WHATSAPP BUTTON (HIGH PRECISION SVG)
+   GLOBAL FLOATING ACTION WIDGETS
+   - Left: WhatsApp (High-precision SVG + Pulsing Wave)
+   - Right: Scroll-To-Top (Responsive Smooth Elevate)
    ===================================================== */
+
+/* Outer Wrappers */
 .fb-wrap {
   position: fixed;
-  right: 22px;
   bottom: 24px;
   z-index: 999;
   display: flex;
   align-items: center;
+  pointer-events: auto;
 }
 
+.fb-wrap--left {
+  left: 24px;
+}
+
+.fb-wrap--right {
+  right: 24px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(14px) scale(0.9);
+  transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+              visibility 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.fb-wrap--right.fb-wrap--visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+/* Base Floating Action Button */
 .fb {
   position: relative;
-  width: 58px;
-  height: 58px;
+  width: 56px;
+  height: 56px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
-  color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 8px 24px rgba(37, 211, 102, 0.45), 0 2px 6px rgba(0, 0, 0, 0.15);
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  border: none;
+  cursor: pointer;
   text-decoration: none;
+  outline: none;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.fb:hover {
+/* --- 1. WhatsApp Button (Left) --- */
+.fb--whatsapp {
+  background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+  color: #ffffff;
+  box-shadow: 0 8px 24px rgba(37, 211, 102, 0.45), 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.fb--whatsapp:hover {
   transform: scale(1.1) translateY(-2px);
   box-shadow: 0 12px 32px rgba(37, 211, 102, 0.6), 0 4px 12px rgba(0, 0, 0, 0.2);
 }
@@ -35,11 +69,11 @@
   transition: transform 0.3s ease;
 }
 
-.fb:hover .fb__icon {
+.fb--whatsapp:hover .fb__icon {
   transform: rotate(-6deg) scale(1.05);
 }
 
-/* Pulsing ripple wave effect */
+/* Pulsing ripple wave effect on WhatsApp */
 .fb__ripple {
   position: absolute;
   top: 0;
@@ -67,12 +101,37 @@
   }
 }
 
-/* Tooltip on hover */
+/* --- 2. Scroll-To-Top Button (Right) --- */
+.fb--scrolltop {
+  background: linear-gradient(135deg, #20285b 0%, #0d163a 100%);
+  color: #ffffff;
+  border: 1.5px solid rgba(22, 161, 206, 0.38);
+  box-shadow: 0 8px 25px rgba(32, 40, 91, 0.35), 0 0 16px rgba(22, 161, 206, 0.15);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.fb--scrolltop:hover {
+  transform: scale(1.08) translateY(-3px);
+  border-color: #00d2ff;
+  background: linear-gradient(135deg, #1385ac 0%, #20285b 100%);
+  box-shadow: 0 12px 30px rgba(22, 161, 206, 0.45), 0 0 20px rgba(0, 210, 255, 0.3);
+}
+
+.fb__scroll-icon {
+  color: #38bdf8;
+  transition: all 0.25s ease;
+}
+
+.fb--scrolltop:hover .fb__scroll-icon {
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+/* Tooltips */
 .fb__tooltip {
   position: absolute;
-  right: calc(100% + 12px);
   top: 50%;
-  transform: translateY(-50%) translateX(6px);
   background: #0e1738;
   color: #ffffff;
   padding: 6px 14px;
@@ -87,21 +146,51 @@
   transition: all 0.25s ease;
 }
 
-.fb:hover .fb__tooltip {
+/* WhatsApp tooltip points to right */
+.fb__tooltip--right {
+  left: calc(100% + 12px);
+  transform: translateY(-50%) translateX(-6px);
+}
+
+.fb:hover .fb__tooltip--right {
   opacity: 1;
   transform: translateY(-50%) translateX(0);
 }
 
+/* ScrollTop tooltip points to left */
+.fb__tooltip--left {
+  right: calc(100% + 12px);
+  transform: translateY(-50%) translateX(6px);
+}
+
+.fb:hover .fb__tooltip--left {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+/* --- Mobile Responsiveness --- */
 @media (max-width: 640px) {
-  .fb-wrap {
+  .fb-wrap--left {
+    left: 16px;
+    bottom: 18px;
+  }
+
+  .fb-wrap--right {
     right: 16px;
     bottom: 18px;
   }
+
   .fb {
-    width: 52px;
-    height: 52px;
+    width: 48px;
+    height: 48px;
   }
+
+  .fb--whatsapp .fb__icon {
+    width: 24px;
+    height: 24px;
+  }
+
   .fb__tooltip {
-    display: none;
+    display: none !important;
   }
 }
