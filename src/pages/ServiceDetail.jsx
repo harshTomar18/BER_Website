@@ -46,6 +46,13 @@ export default function ServiceDetail() {
   const [loading, setLoading] = useState(true);
   const [notFound, setNotFound] = useState(false);
 
+  const formatSlugTitle = (rawSlug = '') =>
+    rawSlug
+      .split('-')
+      .filter(Boolean)
+      .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+      .join(' ');
+
   // Fetch current service and all services for sidebar
   useEffect(() => {
     let isMounted = true;
@@ -55,21 +62,24 @@ export default function ServiceDetail() {
       setLoading(true);
       setNotFound(false);
       try {
-        const [srvRes, listRes] = await Promise.all([
+        const [srvResult, listResult] = await Promise.allSettled([
           serviceApi.getPublicServiceBySlug(slug),
           serviceApi.getPublicServices(),
         ]);
 
-        if (isMounted) {
-          if (srvRes?.success && srvRes?.data?.service) {
-            setService(srvRes.data.service);
-          } else {
-            setNotFound(true);
-          }
+        if (!isMounted) return;
 
-          if (listRes?.success && Array.isArray(listRes?.data?.services)) {
-            setAllServices(listRes.data.services);
-          }
+        const srvRes = srvResult.status === 'fulfilled' ? srvResult.value : null;
+        const listRes = listResult.status === 'fulfilled' ? listResult.value : null;
+
+        if (srvRes?.success && srvRes?.data?.service) {
+          setService(srvRes.data.service);
+        } else {
+          setNotFound(true);
+        }
+
+        if (listRes?.success && Array.isArray(listRes?.data?.services)) {
+          setAllServices(listRes.data.services);
         }
       } catch (err) {
         console.error('Failed to load service detail:', err);
@@ -85,11 +95,96 @@ export default function ServiceDetail() {
     };
   }, [slug]);
 
+  // Dynamic SEO Metadata & JSON-LD Schema for individual service page
+  useEffect(() => {
+    const titleText = service?.title || formatSlugTitle(slug) || 'Digital Engineering Services';
+    const descText =
+      service?.tagline ||
+      service?.short ||
+      (typeof service?.overview === 'string' ? service.overview : '') ||
+      `Explore ${titleText} at BER Services — custom enterprise engineering, scalable architecture, and SEO-ready digital solutions.`;
+    const canonicalUrl =
+      typeof window !== 'undefined'
+        ? `${window.location.origin}/services-we-provide/${service?.slug || slug}`
+        : `https://thebermedia.com/services-we-provide/${service?.slug || slug}`;
+
+    document.title = `${titleText} | BER Services`;
+
+    const setMeta = (attrName, attrVal, content) => {
+      if (!content) return;
+      let el = document.querySelector(`meta[${attrName}="${attrVal}"]`);
+      if (!el) {
+        el = document.createElement('meta');
+        el.setAttribute(attrName, attrVal);
+        document.head.appendChild(el);
+      }
+      el.setAttribute('content', content);
+    };
+
+    setMeta('name', 'description', descText.slice(0, 160));
+    setMeta('name', 'robots', notFound ? 'noindex, nofollow' : 'index, follow');
+    setMeta('property', 'og:title', `${titleText} | BER Services`);
+    setMeta('property', 'og:description', descText.slice(0, 160));
+    setMeta('property', 'og:url', canonicalUrl);
+
+    let canonicalEl = document.querySelector('link[rel="canonical"]');
+    if (!canonicalEl) {
+      canonicalEl = document.createElement('link');
+      canonicalEl.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonicalEl);
+    }
+    canonicalEl.setAttribute('href', canonicalUrl);
+
+    if (service) {
+      const schemaId = 'ber-service-jsonld';
+      let scriptEl = document.getElementById(schemaId);
+      if (!scriptEl) {
+        scriptEl = document.createElement('script');
+        scriptEl.id = schemaId;
+        scriptEl.type = 'application/ld+json';
+        document.head.appendChild(scriptEl);
+      }
+      scriptEl.textContent = JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'Service',
+        name: service.title,
+        description: descText,
+        url: canonicalUrl,
+        provider: {
+          '@type': 'Organization',
+          name: 'BER Services Pvt. Ltd.',
+          url: 'https://thebermedia.com',
+        },
+      });
+    }
+
+    return () => {
+      const existingSchema = document.getElementById('ber-service-jsonld');
+      if (existingSchema) existingSchema.remove();
+    };
+  }, [service, slug, notFound]);
+
   if (loading) {
+    const fallbackTitle = formatSlugTitle(slug) || 'Enterprise Digital Services';
     return (
-      <div className="sd-page-wrapper" style={{ minHeight: '60vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-        <div className="asm-spinner asm-spinner--lg"></div>
-      </div>
+      <>
+        <PageBanner
+          title={fallbackTitle}
+          crumbs={[
+            { label: 'Services We Provide', to: '/services-we-provide' },
+            { label: fallbackTitle },
+          ]}
+        />
+        <div className="sd-page-wrapper" style={{ minHeight: '60vh', padding: '60px 20px' }}>
+          <div className="container" style={{ textAlign: 'center' }}>
+            <h1 className="sd-title" style={{ marginBottom: 16 }}>{fallbackTitle}</h1>
+            <p className="sd-desc" style={{ maxWidth: 680, margin: '0 auto 28px' }}>
+              Enterprise-grade {fallbackTitle.toLowerCase()} engineered by BER Services for scalable performance, modern security, and measurable ROI.
+            </p>
+            <div className="asm-spinner asm-spinner--lg" style={{ margin: '0 auto' }}></div>
+          </div>
+        </div>
+      </>
     );
   }
 
@@ -187,6 +282,8 @@ export default function ServiceDetail() {
                           {paragraph}
                         </p>
                       ))
+                    ) : typeof s.overview === 'string' && s.overview.trim() ? (
+                      <p className="sd-desc">{s.overview}</p>
                     ) : s.long ? (
                       <p className="sd-desc">{s.long}</p>
                     ) : null}

@@ -74,28 +74,36 @@ export default function SeoHeadManager() {
 
     lastPathRef.current = pathname;
     const pageKey = getPageKeyFromPath(pathname);
+    const isDetailRoute =
+      pathname.startsWith('/services-we-provide/') ||
+      pathname.startsWith('/news-and-article/') ||
+      pathname.startsWith('/blog/');
 
     // Function to apply SEO data to document <head>
     const applySeo = (seo) => {
       if (!seo) return;
 
-      // 1. Meta Page Title
-      if (seo.title) {
-        document.title = seo.title;
+      // On dynamic detail routes, ServiceDetail / NewsDetail manage specific title, description & canonical
+      if (!isDetailRoute) {
+        // 1. Meta Page Title
+        if (seo.title) {
+          document.title = seo.title;
+        }
+
+        // 2. Meta Description
+        if (seo.description) {
+          setMetaTag('name', 'description', seo.description);
+        }
+
+        // 3. Focus Target Keywords
+        if (Array.isArray(seo.keywords) && seo.keywords.length > 0) {
+          setMetaTag('name', 'keywords', seo.keywords.join(', '));
+        }
       }
 
-      // 2. Meta Description
-      if (seo.description) {
-        setMetaTag('name', 'description', seo.description);
-      }
-
-      // 3. Focus Target Keywords
-      if (Array.isArray(seo.keywords) && seo.keywords.length > 0) {
-        setMetaTag('name', 'keywords', seo.keywords.join(', '));
-      }
-
-      // 4. Canonical URL
-      const canonical = seo.canonicalUrl || (typeof window !== 'undefined' ? `${window.location.origin}${pathname}` : '');
+      // 4. Canonical URL (Detail routes MUST always use self-referencing canonical, never parent listing URL)
+      const selfUrl = typeof window !== 'undefined' ? `${window.location.origin}${pathname}` : '';
+      const canonical = isDetailRoute ? selfUrl : (seo.canonicalUrl || selfUrl);
       if (canonical) {
         setCanonicalUrl(canonical);
       }
@@ -106,8 +114,10 @@ export default function SeoHeadManager() {
       }
 
       // 6. Open Graph (Social Sharing Cards: WhatsApp, Facebook, LinkedIn)
-      setMetaTag('property', 'og:title', seo.ogTitle || seo.title || '');
-      setMetaTag('property', 'og:description', seo.ogDescription || seo.description || '');
+      if (!isDetailRoute) {
+        setMetaTag('property', 'og:title', seo.ogTitle || seo.title || '');
+        setMetaTag('property', 'og:description', seo.ogDescription || seo.description || '');
+      }
       setMetaTag('property', 'og:url', canonical);
       setMetaTag('property', 'og:type', 'website');
       setMetaTag('property', 'og:site_name', 'BER Services');
