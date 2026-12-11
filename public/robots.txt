@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
+Allow: /api/
 Disallow: /admin/
-Disallow: /api/
+Disallow: /api/auth/
 
 Sitemap: https://thebermedia.com/sitemap.xml

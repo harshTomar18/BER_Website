@@ -70,11 +70,12 @@ export default function ServiceDetail() {
         if (!isMounted) return;
 
         const srvRes = srvResult.status === 'fulfilled' ? srvResult.value : null;
+        const srvErr = srvResult.status === 'rejected' ? srvResult.reason : null;
         const listRes = listResult.status === 'fulfilled' ? listResult.value : null;
 
         if (srvRes?.success && srvRes?.data?.service) {
           setService(srvRes.data.service);
-        } else {
+        } else if (srvErr?.status === 404 || (srvRes && !srvRes.data?.service)) {
           setNotFound(true);
         }
 
@@ -188,8 +189,31 @@ export default function ServiceDetail() {
     );
   }
 
-  if (notFound || !service) {
+  if (notFound) {
     return <NotFound />;
+  }
+
+  if (!service) {
+    const fallbackTitle = formatSlugTitle(slug) || 'Enterprise Digital Services';
+    return (
+      <>
+        <PageBanner
+          title={fallbackTitle}
+          crumbs={[
+            { label: 'Services We Provide', to: '/services-we-provide' },
+            { label: fallbackTitle },
+          ]}
+        />
+        <div className="sd-page-wrapper" style={{ minHeight: '60vh', padding: '60px 20px' }}>
+          <div className="container" style={{ textAlign: 'center' }}>
+            <h1 className="sd-title" style={{ marginBottom: 16 }}>{fallbackTitle}</h1>
+            <p className="sd-desc" style={{ maxWidth: 680, margin: '0 auto' }}>
+              Enterprise-grade {fallbackTitle.toLowerCase()} engineered by BER Services for scalable performance, modern security, and measurable ROI.
+            </p>
+          </div>
+        </div>
+      </>
+    );
   }
 
   const s = service;
