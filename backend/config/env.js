@@ -18,6 +18,19 @@ export const config = {
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || '24h',
   adminDefaultEmail: process.env.ADMIN_DEFAULT_EMAIL || 'admin@thebermedia.com',
   adminDefaultPassword: process.env.ADMIN_DEFAULT_PASSWORD || 'BerAdmin@2026',
+  smtp: {
+    host: process.env.SMTP_HOST || 'smtp.gmail.com',
+    port: parseInt(process.env.SMTP_PORT || '465', 10),
+    secure: process.env.SMTP_SECURE ? process.env.SMTP_SECURE === 'true' : parseInt(process.env.SMTP_PORT || '465', 10) === 465,
+    user: process.env.SMTP_USER || 'sales@thebermedia.com',
+    pass: process.env.SMTP_PASS || '',
+    fromName: process.env.SMTP_FROM_NAME || 'The BER Media',
+    fromEmail: process.env.SMTP_FROM_EMAIL || process.env.SMTP_USER || 'sales@thebermedia.com',
+    notifyEmails: (process.env.NOTIFY_EMAILS || 'pawanbermedia@gmail.com,jordanmedk@gmail.com')
+      .split(',')
+      .map((e) => e.trim())
+      .filter(Boolean),
+  },
 };
 
 if (!config.mongoUri) {

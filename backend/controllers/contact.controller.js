@@ -3,6 +3,7 @@ import Blog from '../models/Blog.model.js';
 import Service from '../models/Service.model.js';
 import Showcase from '../models/Showcase.model.js';
 import { ApiResponse } from '../utils/apiResponse.js';
+import { sendLeadNotificationEmail } from '../utils/mailer.js';
 
 export const submitInquiry = async (req, res, next) => {
   try {
@@ -46,6 +47,12 @@ export const submitInquiry = async (req, res, next) => {
     });
 
     console.log(`📥 [Lead Ingested] ID: ${newInquiry._id} | Type: ${newInquiry.type} | Client: ${name} (${email})`);
+
+    try {
+      await sendLeadNotificationEmail(newInquiry);
+    } catch (mailError) {
+      console.error('❌ [SMTP Error]: Failed to send lead notification email:', mailError.message);
+    }
 
     return ApiResponse.success(
       res,
