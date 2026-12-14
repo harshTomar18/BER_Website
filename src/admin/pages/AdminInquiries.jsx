@@ -73,9 +73,15 @@ export default function AdminInquiries() {
       });
 
       if (res?.success && res?.data?.leads) {
-        setLeads(res.data.leads);
-        setTotal(res.data.total || res.data.leads.length);
+        const fetchedLeads = res.data.leads;
+        setLeads(fetchedLeads);
+        setTotal(res.data.total || fetchedLeads.length);
         setLastSyncTime(new Date());
+
+        if (typeFilter === 'ALL' && statusFilter === 'ALL' && !search) {
+          const newCount = fetchedLeads.filter((l) => (l.status || 'new') === 'new').length;
+          localStorage.setItem('ber_inquiries_seen_new', String(newCount));
+        }
       } else {
         throw new Error(res?.message || 'Failed to fetch inquiries.');
       }
@@ -220,7 +226,7 @@ export default function AdminInquiries() {
   };
 
   return (
-    <AdminLayout activeTab="leads" leadsCount={total}>
+    <AdminLayout activeTab="leads" leadsCount={0}>
       <div className="adb-container">
         {/* Top Header */}
         <div className="adb-top-header">

@@ -121,6 +121,13 @@ export default function AdminSidebar({
     },
   ];
 
+  const isOnInquiriesPage = location.pathname.startsWith('/admin/inquiries');
+  const seenNewCount = parseInt(localStorage.getItem('ber_inquiries_seen_new') || '0', 10) || 0;
+  if (!isOnInquiriesPage && leadsCount < seenNewCount) {
+    localStorage.setItem('ber_inquiries_seen_new', String(leadsCount));
+  }
+  const unseenLeadsCount = isOnInquiriesPage ? 0 : Math.max(0, leadsCount - seenNewCount);
+
   const navItems = [
     {
       id: 'overview',
@@ -133,7 +140,7 @@ export default function AdminSidebar({
       label: 'Client Inquiries',
       icon: Users,
       path: '/admin/inquiries',
-      badge: leadsCount > 0 ? leadsCount : null,
+      badge: unseenLeadsCount > 0 ? unseenLeadsCount : null,
       badgeColor: 'cyan',
     },
 

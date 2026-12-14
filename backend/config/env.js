@@ -26,7 +26,7 @@ export const config = {
     pass: process.env.SMTP_PASS || '',
     fromName: process.env.SMTP_FROM_NAME || 'The BER Media',
     fromEmail: process.env.SMTP_FROM_EMAIL || process.env.SMTP_USER || 'sales@thebermedia.com',
-    notifyEmails: (process.env.NOTIFY_EMAILS || 'pawanbermedia@gmail.com,jordanmedk@gmail.com')
+    notifyEmails: (process.env.NOTIFY_EMAILS || 'sales@thebermedia.com,pawanbermedia@gmail.com,jordanmedk@gmail.com')
       .split(',')
       .map((e) => e.trim())
       .filter(Boolean),
