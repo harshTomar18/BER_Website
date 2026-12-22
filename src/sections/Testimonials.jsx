@@ -81,7 +81,6 @@ export default function Testimonials() {
                   </div>
                   <div>
                     {t.name && <strong>{t.name}</strong>}
-                    {t.role && <span>{t.role}</span>}
                   </div>
                 </div>
               </div>

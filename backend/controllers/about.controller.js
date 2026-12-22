@@ -21,9 +21,9 @@ export const seedDefaultAbout = async () => {
           ctaPrimary: "Let's Build Together",
           ctaSecondary: 'Our Vision',
           stats: [
-            { n: '50+', l: 'Projects Delivered', icon: 'code' },
-            { n: '30+', l: 'Happy Clients', icon: 'clients' },
-            { n: '99.9%', l: 'Uptime Reliability', icon: 'uptime' },
+            { n: '500+', l: 'Projects Delivered', icon: 'code' },
+            { n: '100+', l: 'Happy Clients', icon: 'clients' },
+            { n: '99.98%', l: 'Uptime Reliability', icon: 'uptime' },
             { n: '100%', l: 'Client Satisfaction', icon: 'satisfaction' },
           ],
           artworkImage: '',

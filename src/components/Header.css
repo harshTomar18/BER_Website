@@ -423,7 +423,7 @@
    6. HEADER SPACER (Guarantees zero content jump)
    ===================================================== */
 .hd-spacer {
-  height: 118px;
+  /* height: 118px; */
   transition: height 0.35s ease;
 }
 

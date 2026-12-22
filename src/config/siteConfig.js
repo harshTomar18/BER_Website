@@ -125,7 +125,7 @@ export const services = [
     benefits: [
       { value: '<1.2s', label: 'Average Page Load', desc: 'Lightning-fast delivery keeping bounce rates near zero.' },
       { value: '100%', label: 'Mobile Optimized', desc: 'Flawless touch interactions on every phone and tablet.' },
-      { value: '99.9%', label: 'Uptime Reliability', desc: 'Enterprise-grade hosting architecture built for high traffic.' },
+      { value: '99.98%', label: 'Uptime Reliability', desc: 'Enterprise-grade hosting architecture built for high traffic.' },
       { value: '3x', label: 'Conversion Uplift', desc: 'Clear call-to-actions strategically placed to generate qualified leads.' }
     ],
     points: ['Custom UI/UX design', 'Responsive across all devices', 'SEO-ready structure', 'Fast loading & secure', 'CMS & admin panel integration']
@@ -572,9 +572,9 @@ export const about = {
   ctaPrimary: "Let's Build Together",
   ctaSecondary: 'Our Vision',
   stats: [
-    { n: '50+', l: 'Projects Delivered', icon: 'code' },
-    { n: '30+', l: 'Happy Clients', icon: 'clients' },
-    { n: '99.9%', l: 'Uptime Reliability', icon: 'uptime' },
+    { n: '500+', l: 'Projects Delivered', icon: 'code' },
+    { n: '100+', l: 'Happy Clients', icon: 'clients' },
+    { n: '99.98%', l: 'Uptime Reliability', icon: 'uptime' },
     { n: '100%', l: 'Client Satisfaction', icon: 'satisfaction' },
   ],
 };
