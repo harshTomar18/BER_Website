@@ -500,6 +500,11 @@ export default function Hero() {
 
     updateLayout();
     window.addEventListener('resize', updateLayout);
+    const resizeObserver =
+      typeof ResizeObserver !== 'undefined' ? new ResizeObserver(() => updateLayout()) : null;
+    if (resizeObserver) {
+      resizeObserver.observe(section);
+    }
 
     const raycaster = new THREE.Raycaster();
     const pointerVec = new THREE.Vector2();
@@ -721,6 +726,7 @@ export default function Hero() {
     return () => {
       cancelAnimationFrame(rafId);
       window.removeEventListener('resize', updateLayout);
+      if (resizeObserver) resizeObserver.disconnect();
       window.removeEventListener('pointermove', onPointerMove);
       document.removeEventListener('mouseleave', onPointerLeave);
       pieces.forEach((p) => {

@@ -9,7 +9,7 @@
   min-height: 100vh;
   background-color: #050507;
   color: #ffffff;
-  padding: 96px 0 24px;
+  padding: 124px 0 36px;
   overflow: hidden;
   display: flex;
   align-items: center;
@@ -43,9 +43,11 @@
   position: relative;
   z-index: 3;
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: 52px;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: clamp(24px, 3.5vw, 52px);
   align-items: center;
+  padding-left: clamp(24px, 3.5vw, 48px);
+  padding-right: clamp(24px, 3.5vw, 48px);
   transition: opacity 0.25s ease, transform 0.35s ease;
 }
 
@@ -88,7 +90,7 @@
 
 .gh-title {
   margin: 0;
-  font-size: clamp(1.95rem, 3.05vw, 3rem);
+  font-size: clamp(1.75rem, 2.75vw, 2.85rem);
   font-weight: 600;
   line-height: 1.12;
   letter-spacing: -0.03em;
@@ -226,6 +228,9 @@
 }
 
 .gh-platform-window {
+  width: 100%;
+  max-width: 540px;
+  margin-left: auto;
   background: rgba(23, 23, 27, 0.78);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
@@ -240,7 +245,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding: 12px 16px;
+  padding: 10px 14px;
   background: rgba(255, 255, 255, 0.03);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
@@ -577,12 +582,82 @@
 }
 
 /* =====================================================
+   COMPACT LAPTOP / 125% ZOOM VIEWPORTS
+   ===================================================== */
+@media (min-width: 961px) and (max-height: 780px), (min-width: 961px) and (max-width: 1280px) {
+  .gh-hero {
+    padding: 112px 0 20px;
+  }
+
+  .gh-hero-in {
+    grid-template-columns: 1.12fr 0.88fr;
+    gap: 28px;
+  }
+
+  .gh-content {
+    gap: 10px;
+  }
+
+  .gh-badge-pill {
+    padding: 5px 14px;
+    font-size: 0.72rem;
+  }
+
+  .gh-title {
+    font-size: clamp(1.65rem, 2.55vw, 2.5rem);
+    line-height: 1.1;
+  }
+
+  .gh-description {
+    font-size: 0.9rem;
+    line-height: 1.48;
+  }
+
+  .gh-btn-primary,
+  .gh-btn-ghost {
+    padding: 10px 18px;
+    font-size: 0.86rem;
+  }
+
+  .gh-feats {
+    font-size: 0.82rem;
+    gap: 14px;
+  }
+
+  .gh-platform-window {
+    max-width: 470px;
+  }
+
+  .gh-window-bar {
+    padding: 8px 12px;
+  }
+
+  .gh-window-content {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+
+  .gh-stat-box {
+    padding: 8px 10px;
+  }
+
+  .gh-stat-number {
+    font-size: 1rem;
+  }
+}
+
+/* =====================================================
    RESPONSIVE BREAKPOINTS
    ===================================================== */
 @media (max-width: 960px) {
   .gh-hero {
     padding: 88px 0 36px;
     min-height: auto;
+  }
+
+  .gh-platform-window {
+    max-width: 100%;
+    margin-left: 0;
   }
 
   .gh-hero-in {
