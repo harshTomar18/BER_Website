@@ -15,7 +15,7 @@
 .spp-dialog {
   position: relative;
   width: 100%;
-  max-width: 720px;
+  max-width: 560px;
   border-radius: 20px;
   overflow: hidden;
   background: #FFFFFF;
@@ -63,7 +63,7 @@
 .spp-img {
   width: 100%;
   height: auto;
-  max-height: 82vh;
+  max-height: 76vh;
   object-fit: contain;
   display: block;
 }

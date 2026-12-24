@@ -49,6 +49,20 @@
   overflow: hidden;
 }
 
+@media (max-width: 1380px) and (min-width: 961px), (max-height: 780px) and (min-width: 961px) {
+  .svc-hero {
+    padding: 108px 0 36px;
+  }
+
+  .svc-hero__grid {
+    gap: 32px;
+  }
+
+  .svc-hero__title {
+    font-size: clamp(1.85rem, 3vw, 2.65rem);
+  }
+}
+
 .svc-hero__grid {
   display: grid;
   grid-template-columns: 1.15fr 0.85fr;

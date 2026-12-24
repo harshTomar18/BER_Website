@@ -230,6 +230,7 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
+  white-space: nowrap;
   text-decoration: none;
   transition: color 0.25s ease;
 }
@@ -273,7 +274,7 @@
   transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), color 0.25s ease;
 }
 
-.has-dd:hover .hd__dd-chevron {
+.has-dd.is-mega-open .hd__dd-chevron {
   transform: rotate(180deg);
   color: #1A7FA4;
 }
@@ -392,7 +393,6 @@
   height: 16px;
 }
 
-.has-dd:hover .hd__mega,
 .has-dd.is-mega-open .hd__mega {
   opacity: 1;
   visibility: visible;
@@ -529,6 +529,69 @@
 .hd__mega-promo-btn:hover {
   background: #F4F7FA;
   transform: translateY(-2px);
+}
+
+/* 125% Display Scaling / Compact Laptop Viewports (1025px–1380px or short height) */
+@media (max-width: 1380px) and (min-width: 1025px) {
+  .hd__main-in {
+    height: 74px;
+  }
+  .hd__logo img {
+    height: 54px;
+    max-width: 150px;
+  }
+  .hd__nav {
+    gap: 18px;
+  }
+  .hd__nav>ul {
+    gap: 18px;
+  }
+  .hd__nav>ul>li>a {
+    font-size: 0.87rem;
+    padding: 20px 0;
+  }
+  .hd__cta {
+    padding: 9px 16px;
+    font-size: 0.83rem;
+    white-space: nowrap;
+  }
+  .hd__mega {
+    padding: 18px 0 20px;
+    max-height: calc(100vh - 96px);
+    overflow-y: auto;
+  }
+  .hd__mega-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) 228px;
+    gap: 16px;
+  }
+  .hd__mega-col {
+    gap: 12px;
+  }
+  .hd__mega-heading {
+    font-size: 0.83rem;
+  }
+  .hd__mega-list a {
+    font-size: 0.78rem;
+    padding: 3px 6px;
+  }
+  .hd__mega-promo {
+    padding: 16px;
+    gap: 8px;
+  }
+  .hd__mega-promo h4 {
+    font-size: 1rem;
+  }
+  .hd__mega-promo p {
+    font-size: 0.78rem;
+  }
+}
+
+@media (max-height: 780px) and (min-width: 1025px) {
+  .hd__mega {
+    padding: 16px 0 18px;
+    max-height: calc(100vh - 92px);
+    overflow-y: auto;
+  }
 }
 
 /* =====================================================

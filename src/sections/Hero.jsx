@@ -49,18 +49,42 @@ const easeIO = (x) => 0.5 - 0.5 * Math.cos(Math.PI * x);
 const clamp = (v, min = 0, max = 1) => Math.min(max, Math.max(min, v));
 
 function SplitChars({ text, className = '', lineIndex = 0, revealed = false }) {
-  const chars = Array.from(text || '');
+  const tokens = (text || '').split(/(\s+)/);
+  let charCounter = 0;
+
   return (
     <span className={`ch-line ${className}`}>
-      {chars.map((ch, idx) => (
-        <span
-          key={`${lineIndex}-${idx}`}
-          className={`ch ${revealed ? 'in' : ''}`}
-          style={{ transitionDelay: revealed ? `${lineIndex * 30 + idx * 8}ms` : '0ms' }}
-        >
-          {ch}
-        </span>
-      ))}
+      {tokens.map((token, tIdx) => {
+        if (/^\s+$/.test(token)) {
+          charCounter += token.length;
+          return (
+            <span key={`sp-${lineIndex}-${tIdx}`} className="ch-space">
+              {token}
+            </span>
+          );
+        }
+
+        const chars = Array.from(token);
+        return (
+          <span
+            key={`w-${lineIndex}-${tIdx}`}
+            style={{ display: 'inline-block', whiteSpace: 'nowrap' }}
+          >
+            {chars.map((ch) => {
+              const idx = charCounter++;
+              return (
+                <span
+                  key={`${lineIndex}-${idx}`}
+                  className={`ch ${revealed ? 'in' : ''}`}
+                  style={{ transitionDelay: revealed ? `${lineIndex * 30 + idx * 8}ms` : '0ms' }}
+                >
+                  {ch}
+                </span>
+              );
+            })}
+          </span>
+        );
+      })}
     </span>
   );
 }
