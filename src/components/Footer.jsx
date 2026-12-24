@@ -4,11 +4,13 @@ import { Phone, Mail, MapPin, Globe, Star } from 'lucide-react';
 import { company, services, footerLinks } from '../config/siteConfig';
 import { images } from '../config/images';
 import { FacebookIcon, InstagramIcon, LinkedInIcon, WhatsAppIcon } from './SocialIcons';
+import { FestiveFooterRunner } from './FestiveTheme';
 import './Footer.css';
 
 export default function Footer() {
   return (
-    <footer className="ft">
+    <footer className="ft" style={{ position: 'relative', overflow: 'hidden' }}>
+      <FestiveFooterRunner />
       <div className="container ft__grid">
         {/* Column 1: Brand & Socials */}
         <div className="ft__col ft__col--brand">

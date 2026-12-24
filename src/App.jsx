@@ -9,12 +9,18 @@ import SeoHeadManager from './components/SeoHeadManager';
 import TrackingScriptManager from './components/TrackingScriptManager';
 import SmoothScroll from './components/SmoothScroll';
 import GsapScrollManager from './components/GsapScrollManager';
+import FestiveTheme from './components/FestiveTheme';
+import PageBarReveal from './components/PageBarReveal';
+import SalePromoPopup from './components/SalePromoPopup';
+import './pages/HomeCliffTheme.css';
 import Home from './pages/Home';
 
 // Lazy-Loaded Public Pages for Maximum Performance & Sub-Second FCP
 const About = lazy(() => import('./pages/About'));
 const Services = lazy(() => import('./pages/Services'));
 const ServiceDetail = lazy(() => import('./pages/ServiceDetail'));
+const Industries = lazy(() => import('./pages/Industries'));
+const IndustryDetail = lazy(() => import('./pages/IndustryDetail'));
 const Portfolio = lazy(() => import('./pages/Portfolio'));
 const News = lazy(() => import('./pages/News'));
 const NewsDetail = lazy(() => import('./pages/NewsDetail'));
@@ -41,14 +47,15 @@ const AdminPortfolioManager = lazy(() => import('./admin/pages/AdminPortfolioMan
 const AdminFaqManager = lazy(() => import('./admin/pages/AdminFaqManager'));
 const AdminSeoManager = lazy(() => import('./admin/pages/AdminSeoManager'));
 const AdminScriptManager = lazy(() => import('./admin/pages/AdminScriptManager'));
+const AdminFestiveManager = lazy(() => import('./admin/pages/AdminFestiveManager'));
 
 const PageLoader = () => (
   <div style={{ minHeight: '60vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
     <div style={{
       width: '36px',
       height: '36px',
-      border: '3px solid rgba(22, 161, 206, 0.2)',
-      borderTopColor: '#1385ac',
+      border: '3px solid rgba(26, 127, 164, 0.2)',
+      borderTopColor: '#1A7FA4',
       borderRadius: '50%',
       animation: 'faqSpin 0.7s linear infinite'
     }}></div>
@@ -66,15 +73,28 @@ export default function App() {
       <TrackingScriptManager />
       <SmoothScroll />
       <GsapScrollManager />
-      {!isAdminRoute && <Header />}
-      <main className={isAdminRoute ? 'admin-main-wrap' : ''}>
+      {!isAdminRoute && <PageBarReveal />}
+      {!isAdminRoute && <FestiveTheme />}
+      {!isAdminRoute && <SalePromoPopup />}
+      {!isAdminRoute && (
+        <div className="public-cliff-header">
+          <Header />
+        </div>
+      )}
+      <main className={isAdminRoute ? 'admin-main-wrap' : 'public-cliff-theme'}>
         <Suspense fallback={<PageLoader />}>
           <Routes>
             {/* Public Website Routes */}
             <Route path="/" element={<Home />} />
             <Route path="/about-us" element={<About />} />
+            <Route path="/services" element={<Services />} />
+            <Route path="/services/:slug" element={<ServiceDetail />} />
+            <Route path="/services/:slug/:subSlug" element={<ServiceDetail />} />
             <Route path="/services-we-provide" element={<Services />} />
             <Route path="/services-we-provide/:slug" element={<ServiceDetail />} />
+            <Route path="/services-we-provide/:slug/:subSlug" element={<ServiceDetail />} />
+            <Route path="/industries" element={<Industries />} />
+            <Route path="/industries/:slug" element={<IndustryDetail />} />
             <Route path="/portfolio" element={<Portfolio />} />
             <Route path="/case-studies" element={<Portfolio />} />
 
@@ -215,6 +235,14 @@ export default function App() {
               }
             />
             <Route
+              path="/admin/festive"
+              element={
+                <ProtectedRoute>
+                  <AdminFestiveManager />
+                </ProtectedRoute>
+              }
+            />
+            <Route
               path="/admin/scripts"
               element={
                 <ProtectedRoute>
@@ -227,7 +255,11 @@ export default function App() {
           </Routes>
         </Suspense>
       </main>
-      {!isAdminRoute && <Footer />}
+      {!isAdminRoute && (
+        <div className="public-cliff-footer">
+          <Footer />
+        </div>
+      )}
       {!isAdminRoute && <ConsultModal />}
       {!isAdminRoute && <FloatingButtons />}
     </AdminAuthProvider>

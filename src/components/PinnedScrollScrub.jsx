@@ -32,6 +32,7 @@ export default function PinnedScrollScrub({
   assetImage = '/images/ber_capabilities_mockup.webp',
   images = [],
 }) {
+  const outerRef = useRef(null);
   const containerRef = useRef(null);
   const [activeTab, setActiveTab] = useState(0);
   const activeTabRef = useRef(0);
@@ -131,7 +132,7 @@ export default function PinnedScrollScrub({
         },
       });
     },
-    { scope: containerRef, dependencies: [featureCards.length] }
+    { scope: outerRef, dependencies: [featureCards.length] }
   );
 
   if (featureCards.length === 0) return null;
@@ -141,7 +142,8 @@ export default function PinnedScrollScrub({
   const displayBadge = showcase?.badge || 'Interactive Architecture Showcase';
 
   return (
-    <section className="pss-section-wrapper" ref={containerRef}>
+    <div className="pss-pin-outer" ref={outerRef}>
+      <section className="pss-section-wrapper" ref={containerRef}>
       {/* Ambient background glow & grid */}
       <div className="pss-ambient-bg">
         <div className="pss-glow-orb pss-glow-orb--top"></div>
@@ -227,12 +229,10 @@ export default function PinnedScrollScrub({
           </div>
         </div>
 
-        {/* Bottom Scroll Prompt */}
-        <div className="pss-scroll-indicator">
-          <span className="pss-scroll-text">Scroll or click cards to view architecture</span>
-          <ChevronDown size={16} className="pss-scroll-arrow" />
-        </div>
+       
+        
       </div>
-    </section>
+      </section>
+    </div>
   );
 }

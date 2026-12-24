@@ -12,8 +12,8 @@
   border-radius: 22px;
   padding: 38px 34px;
   box-shadow: 
-    0 20px 48px -12px rgba(32, 40, 91, 0.08),
-    0 2px 6px rgba(19, 133, 172, 0.04),
+    0 20px 48px -12px rgba(27, 36, 82, 0.08),
+    0 2px 6px rgba(26, 127, 164, 0.04),
     inset 0 1px 1px rgba(255, 255, 255, 1);
   position: relative;
   transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
@@ -21,10 +21,10 @@
 
 .tm__card:hover {
   transform: translateY(-5px);
-  border-color: rgba(22, 161, 206, 0.45);
+  border-color: rgba(26, 127, 164, 0.45);
   box-shadow: 
-    0 28px 60px -10px rgba(19, 133, 172, 0.18),
-    0 0 0 1px rgba(22, 161, 206, 0.25);
+    0 28px 60px -10px rgba(26, 127, 164, 0.18),
+    0 0 0 1px rgba(26, 127, 164, 0.25);
 }
 
 .tm__quote {

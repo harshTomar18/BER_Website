@@ -1,50 +1,52 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import {
-  ChevronRight,
-  Phone,
-  Mail,
   ShieldCheck,
-  ArrowRight,
   Clock,
   Lock,
-  Zap,
-  Layout,
-  Layers,
-  Code2,
-  Search,
-  ShoppingCart,
-  CreditCard,
-  Smartphone,
-  Sparkles,
-  Cpu,
-  BarChart3,
-  Database,
-  Palette,
-  Bot,
-  MessageCircle,
-  Globe,
   Award,
+  Building2,
+  CheckCircle2,
+  AlertTriangle,
+  Sparkles,
 } from 'lucide-react';
-import PageBanner from '../components/PageBanner';
-import FaqSection from '../sections/FaqSection';
-import CtaBand from '../sections/CtaBand';
+import ServiceCategoryHero from '../components/services/ServiceCategoryHero';
+import ServiceDetailHero from '../components/services/ServiceDetailHero';
+import SubServicesBentoShowcase from '../components/services/SubServicesBentoShowcase';
+import ServiceBenefits from '../components/services/ServiceBenefits';
+import ServiceProcess from '../components/services/ServiceProcess';
+import RelatedServices from '../components/services/RelatedServices';
+import ServiceFAQ from '../components/services/ServiceFAQ';
+import ServiceCTA from '../components/services/ServiceCTA';
 import PinnedImageSwap from '../components/PinnedImageSwap';
-import { company } from '../config/siteConfig';
-import { useConsult } from '../context/ConsultContext';
+import PinnedScrollScrub from '../components/PinnedScrollScrub';
+import FaqSection from '../sections/FaqSection';
 import { serviceApi } from '../api';
 import NotFound from './NotFound';
-import { WhatsAppIcon } from '../components/SocialIcons';
+import '../components/services/ServicesArchitecture.css';
 import './ServiceDetail.css';
 
+const DEFAULT_INDUSTRIES = [
+  'SaaS & B2B Technology',
+  'D2C & Retail eCommerce',
+  'Healthcare & Clinics',
+  'FinTech & Financial Services',
+  'Education & EdTech',
+  'Real Estate & PropTech',
+  'Logistics & Supply Chain',
+  'FMCG & Manufacturing',
+];
+
 export default function ServiceDetail() {
-  const { slug } = useParams();
-  const { openModal } = useConsult();
+  const { slug, subSlug } = useParams();
 
   const [service, setService] = useState(null);
-  const [allServices, setAllServices] = useState([]);
+  const [parentService, setParentService] = useState(null);
+  const [siblingSubServices, setSiblingSubServices] = useState([]);
   const [loading, setLoading] = useState(true);
   const [notFound, setNotFound] = useState(false);
+
+  const activeSlug = subSlug || slug;
 
   const formatSlugTitle = (rawSlug = '') =>
     rawSlug
@@ -53,7 +55,6 @@ export default function ServiceDetail() {
       .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
       .join(' ');
 
-  // Fetch current service and all services for sidebar
   useEffect(() => {
     let isMounted = true;
     window.scrollTo(0, 0);
@@ -61,26 +62,23 @@ export default function ServiceDetail() {
     const loadData = async () => {
       setLoading(true);
       setNotFound(false);
+      setParentService(null);
+      setSiblingSubServices([]);
       try {
-        const [srvResult, listResult] = await Promise.allSettled([
-          serviceApi.getPublicServiceBySlug(slug),
-          serviceApi.getPublicServices(),
-        ]);
+        const res = subSlug
+          ? await serviceApi.getPublicSubServiceBySlug(slug, subSlug)
+          : await serviceApi.getPublicServiceBySlug(slug);
 
         if (!isMounted) return;
 
-        const srvRes = srvResult.status === 'fulfilled' ? srvResult.value : null;
-        const srvErr = srvResult.status === 'rejected' ? srvResult.reason : null;
-        const listRes = listResult.status === 'fulfilled' ? listResult.value : null;
-
-        if (srvRes?.success && srvRes?.data?.service) {
-          setService(srvRes.data.service);
-        } else if (srvErr?.status === 404 || (srvRes && !srvRes.data?.service)) {
+        if (res?.success && res?.data?.service) {
+          setService(res.data.service);
+          setParentService(res.data.parentService || null);
+          setSiblingSubServices(
+            Array.isArray(res.data.siblingSubServices) ? res.data.siblingSubServices : []
+          );
+        } else {
           setNotFound(true);
-        }
-
-        if (listRes?.success && Array.isArray(listRes?.data?.services)) {
-          setAllServices(listRes.data.services);
         }
       } catch (err) {
         console.error('Failed to load service detail:', err);
@@ -94,22 +92,31 @@ export default function ServiceDetail() {
     return () => {
       isMounted = false;
     };
-  }, [slug]);
+  }, [slug, subSlug]);
 
-  // Dynamic SEO Metadata & JSON-LD Schema for individual service page
+  // Dynamic SEO Metadata, Canonical URL, Open Graph, Twitter Card & JSON-LD (Service + BreadcrumbList + FAQPage)
   useEffect(() => {
-    const titleText = service?.title || formatSlugTitle(slug) || 'Digital Engineering Services';
+    const titleText =
+      service?.metaTitle ||
+      service?.title ||
+      formatSlugTitle(activeSlug) ||
+      'Digital Engineering Services';
+    const fullTitle = service?.metaTitle ? service.metaTitle : `${titleText} | BER Services`;
     const descText =
+      service?.metaDescription ||
       service?.tagline ||
       service?.short ||
-      (typeof service?.overview === 'string' ? service.overview : '') ||
-      `Explore ${titleText} at BER Services — custom enterprise engineering, scalable architecture, and SEO-ready digital solutions.`;
-    const canonicalUrl =
-      typeof window !== 'undefined'
-        ? `${window.location.origin}/services-we-provide/${service?.slug || slug}`
-        : `https://thebermedia.com/services-we-provide/${service?.slug || slug}`;
+      (Array.isArray(service?.overview) ? service.overview[0] : '') ||
+      `Explore ${titleText} at BER Services — enterprise engineering, scalable architecture, and SEO-ready digital solutions.`;
+    const keywordsText = Array.isArray(service?.keywords) ? service.keywords.join(', ') : '';
 
-    document.title = `${titleText} | BER Services`;
+    const origin = typeof window !== 'undefined' ? window.location.origin : 'https://thebermedia.com';
+    const canonicalPath = subSlug
+      ? `/services/${slug}/${subSlug}`
+      : `/services/${service?.slug || slug}`;
+    const canonicalUrl = `${origin}${canonicalPath}`;
+
+    document.title = fullTitle;
 
     const setMeta = (attrName, attrVal, content) => {
       if (!content) return;
@@ -123,10 +130,15 @@ export default function ServiceDetail() {
     };
 
     setMeta('name', 'description', descText.slice(0, 160));
+    if (keywordsText) setMeta('name', 'keywords', keywordsText);
     setMeta('name', 'robots', notFound ? 'noindex, nofollow' : 'index, follow');
-    setMeta('property', 'og:title', `${titleText} | BER Services`);
+    setMeta('property', 'og:title', fullTitle);
     setMeta('property', 'og:description', descText.slice(0, 160));
     setMeta('property', 'og:url', canonicalUrl);
+    setMeta('property', 'og:type', 'website');
+    setMeta('name', 'twitter:card', 'summary_large_image');
+    setMeta('name', 'twitter:title', fullTitle);
+    setMeta('name', 'twitter:description', descText.slice(0, 160));
 
     let canonicalEl = document.querySelector('link[rel="canonical"]');
     if (!canonicalEl) {
@@ -145,466 +157,332 @@ export default function ServiceDetail() {
         scriptEl.type = 'application/ld+json';
         document.head.appendChild(scriptEl);
       }
-      scriptEl.textContent = JSON.stringify({
-        '@context': 'https://schema.org',
-        '@type': 'Service',
-        name: service.title,
-        description: descText,
-        url: canonicalUrl,
-        provider: {
-          '@type': 'Organization',
-          name: 'BER Services Pvt. Ltd.',
-          url: 'https://thebermedia.com',
+
+      const breadcrumbItems = [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: origin },
+        { '@type': 'ListItem', position: 2, name: 'Services', item: `${origin}/services` },
+      ];
+      if ((subSlug || service.isSubService) && parentService) {
+        breadcrumbItems.push({
+          '@type': 'ListItem',
+          position: 3,
+          name: parentService.title,
+          item: `${origin}/services/${parentService.slug}`,
+        });
+        breadcrumbItems.push({
+          '@type': 'ListItem',
+          position: 4,
+          name: service.title,
+          item: canonicalUrl,
+        });
+      } else {
+        breadcrumbItems.push({
+          '@type': 'ListItem',
+          position: 3,
+          name: service.title,
+          item: canonicalUrl,
+        });
+      }
+
+      const graph = [
+        {
+          '@type': 'Service',
+          name: service.title,
+          description: descText,
+          url: canonicalUrl,
+          provider: {
+            '@type': 'Organization',
+            name: 'BER Services Pvt. Ltd.',
+            url: 'https://thebermedia.com',
+          },
         },
-      });
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: breadcrumbItems,
+        },
+      ];
+
+      if (Array.isArray(service.faqs) && service.faqs.length > 0) {
+        graph.push({
+          '@type': 'FAQPage',
+          mainEntity: service.faqs.map((f) => ({
+            '@type': 'Question',
+            name: f.q,
+            acceptedAnswer: { '@type': 'Answer', text: f.a },
+          })),
+        });
+      }
+
+      scriptEl.textContent = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
     }
 
     return () => {
       const existingSchema = document.getElementById('ber-service-jsonld');
       if (existingSchema) existingSchema.remove();
     };
-  }, [service, slug, notFound]);
+  }, [service, parentService, slug, subSlug, activeSlug, notFound]);
 
   if (loading) {
-    const fallbackTitle = formatSlugTitle(slug) || 'Enterprise Digital Services';
     return (
-      <>
-        <PageBanner
-          title={fallbackTitle}
-          crumbs={[
-            { label: 'Services We Provide', to: '/services-we-provide' },
-            { label: fallbackTitle },
-          ]}
-        />
-        <div className="sd-page-wrapper" style={{ minHeight: '60vh', padding: '60px 20px' }}>
-          <div className="container" style={{ textAlign: 'center' }}>
-            <h1 className="sd-title" style={{ marginBottom: 16 }}>{fallbackTitle}</h1>
-            <p className="sd-desc" style={{ maxWidth: 680, margin: '0 auto 28px' }}>
-              Enterprise-grade {fallbackTitle.toLowerCase()} engineered by BER Services for scalable performance, modern security, and measurable ROI.
-            </p>
-            <div className="asm-spinner asm-spinner--lg" style={{ margin: '0 auto' }}></div>
-          </div>
+      <section className="svc-hero">
+        <div className="container" style={{ textAlign: 'center', padding: '60px 20px' }}>
+          <h1 className="svc-hero__title">{formatSlugTitle(activeSlug)}</h1>
+          <p className="svc-hero__sub" style={{ margin: '0 auto' }}>
+            Loading service specifications...
+          </p>
         </div>
-      </>
+      </section>
     );
   }
 
-  if (notFound) {
+  if (notFound || !service) {
     return <NotFound />;
   }
 
-  if (!service) {
-    const fallbackTitle = formatSlugTitle(slug) || 'Enterprise Digital Services';
-    return (
-      <>
-        <PageBanner
-          title={fallbackTitle}
-          crumbs={[
-            { label: 'Services We Provide', to: '/services-we-provide' },
-            { label: fallbackTitle },
-          ]}
-        />
-        <div className="sd-page-wrapper" style={{ minHeight: '60vh', padding: '60px 20px' }}>
-          <div className="container" style={{ textAlign: 'center' }}>
-            <h1 className="sd-title" style={{ marginBottom: 16 }}>{fallbackTitle}</h1>
-            <p className="sd-desc" style={{ maxWidth: 680, margin: '0 auto' }}>
-              Enterprise-grade {fallbackTitle.toLowerCase()} engineered by BER Services for scalable performance, modern security, and measurable ROI.
-            </p>
-          </div>
-        </div>
-      </>
-    );
-  }
-
   const s = service;
-  const otherServices = allServices.filter((x) => x.slug !== slug);
-
-  // Icon mapper for services sidebar tabs
-  const getServiceIcon = (serviceSlug) => {
-    switch (serviceSlug) {
-      case 'website-designing-development':
-        return <Globe size={16} />;
-      case 'ecommerce-website-development':
-        return <ShoppingCart size={16} />;
-      case 'mobile-app-development':
-        return <Smartphone size={16} />;
-      case 'custom-software-development':
-        return <Code2 size={16} />;
-      case 'digital-marketing':
-        return <BarChart3 size={16} />;
-      case 'branding-graphic-design-services':
-        return <Palette size={16} />;
-      case 'ai-automation-services':
-        return <Bot size={16} />;
-      default:
-        return <Sparkles size={16} />;
-    }
-  };
+  const isSub = Boolean(subSlug || s.isSubService);
+  const subServicesList = Array.isArray(s.subServices) ? s.subServices : [];
+  const relatedList = isSub
+    ? siblingSubServices.filter((item) => item.slug !== s.slug).slice(0, 3)
+    : [];
 
   const getGuaranteeIcon = (iconName) => {
     switch (iconName) {
-      case 'ShieldCheck':
-        return <ShieldCheck size={28} className="sd-guarantee-icon" />;
       case 'Clock':
-        return <Clock size={28} className="sd-guarantee-icon" />;
+        return <Clock size={26} className="sd-guarantee-icon" />;
       case 'Lock':
-        return <Lock size={28} className="sd-guarantee-icon" />;
+        return <Lock size={26} className="sd-guarantee-icon" />;
       case 'Award':
-        return <Award size={28} className="sd-guarantee-icon" />;
+        return <Award size={26} className="sd-guarantee-icon" />;
       default:
-        return <ShieldCheck size={28} className="sd-guarantee-icon" />;
+        return <ShieldCheck size={26} className="sd-guarantee-icon" />;
     }
   };
 
-  const deskPhone = s.deskCard?.phone || company.phone || '';
-  const deskEmail = s.deskCard?.email || company.email || '';
-  const deskWhatsapp = s.deskCard?.whatsapp || company.whatsapp || '';
-
   return (
-    <>
-      <PageBanner
-        title={s.title || ''}
-        crumbs={[
-          { label: 'Services We Provide', to: '/services-we-provide' },
-          { label: s.title || '' },
-        ]}
-      />
+    <div className="sd-page-root" key={activeSlug}>
+      {/* LEVEL 2 vs LEVEL 3 HERO */}
+      {isSub ? (
+        <ServiceDetailHero service={s} parentService={parentService} />
+      ) : (
+        <ServiceCategoryHero service={s} />
+      )}
 
-      <div className="sd-page-wrapper">
+      {/* INTRODUCTION / OVERVIEW & TECHNOLOGIES */}
+      <section className="svc-band">
         <div className="container">
-          {/* =====================================================
-              1. ARCHITECTURE & EXECUTIVE OVERVIEW
-              ===================================================== */}
-          <section className="sd-overview-section">
-            <div className="sd-overview-grid">
-              {/* Left Column: Visual Showcase & In-depth Story */}
-              <div className="sd-overview-main">
-                <div className="sd-hero-media">
-                  <img
-                    src={s.heroImage || s.galleryImage || s.image || '/images/ber_capabilities_mockup.webp'}
-                    alt={s.title || ''}
-                    className="sd-hero-img"
-                  />
-                  <div className="sd-hero-overlay"></div>
-                  {s.badge ? (
-                    <div className="sd-hero-badge">
-                      <Zap size={15} className="sd-hero-badge-icon" />
-                      <span>{s.badge}</span>
-                    </div>
-                  ) : null}
-                </div>
+          <div className="sd-intro-content" style={{ maxWidth: '100%' }}>
+            <span className="svc-eyebrow-dark">
+              {isSub ? 'Service Overview & Value' : 'Category Overview & Value Proposition'}
+            </span>
+            <h2 className="svc-h2-dark">
+              {isSub ? `Why ${s.title}` : `Enterprise ${s.title} Built for Scale`}
+            </h2>
 
-                <div className="sd-intro-content">
-                  <span className="sd-eyebrow">{s.eyebrow || 'Enterprise Service Overview'}</span>
-                  {s.title && <h1 className="sd-title">{s.title}</h1>}
-                  {s.tagline && <p className="sd-tagline">{s.tagline}</p>}
-
-                  <div className="sd-text-block">
-                    {Array.isArray(s.overview) && s.overview.length > 0 ? (
-                      s.overview.map((paragraph, idx) => (
-                        <p key={idx} className="sd-desc">
-                          {paragraph}
-                        </p>
-                      ))
-                    ) : typeof s.overview === 'string' && s.overview.trim() ? (
-                      <p className="sd-desc">{s.overview}</p>
-                    ) : s.long ? (
-                      <p className="sd-desc">{s.long}</p>
-                    ) : null}
-                  </div>
-                </div>
-              </div>
-
-              {/* Right Column: Direct Engineering Desk & Sidebar Tabs */}
-              <div className="sd-overview-side">
-                {allServices.length > 0 && (
-                  <div className="sd-side-tabs-card">
-                    <div className="sd-side-tabs-header">
-                      <div className="sd-side-tabs-title-wrap">
-                        <Sparkles size={16} className="sd-side-tabs-icon" />
-                        <span className="sd-side-tabs-title">Explore All Services</span>
-                      </div>
-                      <span className="sd-side-tabs-badge">{allServices.length} Services</span>
-                    </div>
-
-                    <div className="sd-side-tabs-list">
-                      {allServices.map((item) => {
-                        const isActive = item.slug === slug;
-                        return (
-                          <Link
-                            key={item.slug}
-                            to={`/services-we-provide/${item.slug}`}
-                            className={`sd-side-tab-btn ${isActive ? 'is-active' : ''}`}
-                          >
-                            <div className="sd-side-tab-icon">
-                              {getServiceIcon(item.slug)}
-                            </div>
-                            <span className="sd-side-tab-label">{item.title}</span>
-                            <ChevronRight size={15} className="sd-side-tab-chevron" />
-                          </Link>
-                        );
-                      })}
-                    </div>
-                  </div>
-                )}
-
-                <div className="sd-quick-card">
-                  <div className="sd-desk-badge">
-                    <span className="sd-pulse-dot"></span>
-                    <span>{s.deskCard?.badge || 'Chief Architect On Desk'}</span>
-                  </div>
-
-                  <h3 className="sd-quick-title">{s.deskCard?.title || 'Need Technical Scoping?'}</h3>
-                  <p className="sd-quick-desc">
-                    {s.deskCard?.desc ||
-                      'Speak directly with our senior architecture lead to analyze system requirements and get a detailed quote.'}
+            <div className="sd-text-block" style={{ marginTop: 14 }}>
+              {Array.isArray(s.overview) && s.overview.length > 0 ? (
+                s.overview.map((paragraph, idx) => (
+                  <p key={idx} className="sd-desc">
+                    {paragraph}
                   </p>
-
-                  <div className="sd-quick-contacts">
-                    {deskPhone && (
-                      <a href={`tel:${deskPhone.replace(/\s+/g, '')}`} className="sd-quick-item">
-                        <div className="sd-quick-icon">
-                          <Phone size={17} />
-                        </div>
-                        <div>
-                          <span className="sd-quick-lbl">Direct Call</span>
-                          <strong className="sd-quick-val">{deskPhone}</strong>
-                        </div>
-                      </a>
-                    )}
-
-                    {deskEmail && (
-                      <a href={`mailto:${deskEmail}`} className="sd-quick-item">
-                        <div className="sd-quick-icon">
-                          <Mail size={17} />
-                        </div>
-                        <div>
-                          <span className="sd-quick-lbl">Engineering Mail</span>
-                          <strong className="sd-quick-val">{deskEmail}</strong>
-                        </div>
-                      </a>
-                    )}
-                  </div>
-
-                  <div className="sd-quick-actions">
-                    <button className="sd-btn-consult" onClick={openModal}>
-                      <span>Request Free Estimate</span>
-                      <ArrowRight size={16} />
-                    </button>
-                    {deskWhatsapp && (
-                      <a
-                        href={deskWhatsapp}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="sd-btn-wa"
-                      >
-                        <WhatsAppIcon size={17} color="#25D366" />
-                        <span>Chat on WhatsApp</span>
-                      </a>
-                    )}
-                  </div>
-
-                  {/* Trust Micro-Badges */}
-                  <div className="sd-quick-trust">
-                    <div className="sd-trust-micro">
-                      <ShieldCheck size={14} className="sd-trust-micro-icon" />
-                      <span>100% NDA Protection</span>
-                    </div>
-                    <div className="sd-trust-micro">
-                      <Clock size={14} className="sd-trust-micro-icon" />
-                      <span>24h Rapid Response</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
+                ))
+              ) : s.long ? (
+                <p className="sd-desc">{s.long}</p>
+              ) : null}
             </div>
-          </section>
-        </div>
 
-
-        {/* =====================================================
-            FEATURE 2: THE PINNED IMAGE SWAP (DELIVERABLES)
-            ===================================================== */}
-        {s.keyDeliverables?.items && s.keyDeliverables.items.length > 0 && (
-          <PinnedImageSwap
-            deliverablesData={s.keyDeliverables}
-            onInquire={openModal}
-          />
-        )}
-
-        <div className="container">
-          {/* =====================================================
-              3. TECHNOLOGIES & TOOLS WE USE
-              ===================================================== */}
-          {Array.isArray(s.techStack) && s.techStack.length > 0 && (
-            <section className="sd-tech-section">
-              <div className="sd-section-header">
-                {s.techStackHeader?.eyebrow && (
-                  <span className="sd-pill-sm">{s.techStackHeader.eyebrow}</span>
-                )}
+            {Array.isArray(s.techStack) && s.techStack.length > 0 && (
+              <div className="sd-tech-section" style={{ marginTop: 28, marginBottom: 0 }}>
+                <span className="svc-eyebrow-dark">
+                  {s.techStackHeader?.eyebrow || 'Technologies, Tools & Platforms'}
+                </span>
                 {s.techStackHeader?.title && (
-                  <h2 className="sd-sec-heading">{s.techStackHeader.title}</h2>
+                  <h3 className="svc-h2-dark" style={{ fontSize: '1.35rem', marginTop: 6, marginBottom: 6 }}>
+                    {s.techStackHeader.title}
+                  </h3>
                 )}
                 {s.techStackHeader?.subtitle && (
-                  <p className="sd-sec-sub">{s.techStackHeader.subtitle}</p>
+                  <p className="sd-desc" style={{ marginBottom: 14 }}>
+                    {s.techStackHeader.subtitle}
+                  </p>
                 )}
-              </div>
-
-              <div className="sd-techs-grid">
-                {s.techStack.map((tech, i) => (
-                  <div key={i} className="sd-tech-card">
-                    <span
-                      className="sd-tech-card-dot"
-                      style={{ backgroundColor: tech.color || '#1385ac' }}
-                    ></span>
-                    <span className="sd-tech-card-name">{tech.name || ''}</span>
-                  </div>
-                ))}
-              </div>
-            </section>
-          )}
-
-          {/* =====================================================
-              4. 4-STEP AGILE DELIVERY PROCESS
-              ===================================================== */}
-          {Array.isArray(s.process) && s.process.length > 0 && (
-            <section className="sd-process-section">
-              <div className="sd-section-header">
-                {s.processHeader?.eyebrow && (
-                  <span className="sd-pill-sm">{s.processHeader.eyebrow}</span>
-                )}
-                {s.processHeader?.title && (
-                  <h2 className="sd-sec-heading">{s.processHeader.title}</h2>
-                )}
-                {s.processHeader?.subtitle && (
-                  <p className="sd-sec-sub">{s.processHeader.subtitle}</p>
-                )}
-              </div>
-
-              <div className="sd-process-grid">
-                {s.process.map((step, idx) => (
-                  <div key={idx} className="sd-process-step-card">
-                    <div className="sd-process-step-num">{step.step || String(idx + 1).padStart(2, '0')}</div>
-                    <h3 className="sd-process-step-title">{step.title || ''}</h3>
-                    <p className="sd-process-step-desc">{step.desc || ''}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-          )}
-
-          {/* =====================================================
-              5. MEASURABLE BUSINESS OUTCOMES (ROI)
-              ===================================================== */}
-          {Array.isArray(s.benefits) && s.benefits.length > 0 && (
-            <section className="sd-roi-section">
-              <div className="sd-section-header">
-                {s.benefitsHeader?.eyebrow && (
-                  <span className="sd-pill-sm">{s.benefitsHeader.eyebrow}</span>
-                )}
-                {s.benefitsHeader?.title && (
-                  <h2 className="sd-sec-heading">{s.benefitsHeader.title}</h2>
-                )}
-                {s.benefitsHeader?.subtitle && (
-                  <p className="sd-sec-sub">{s.benefitsHeader.subtitle}</p>
-                )}
-              </div>
-
-              <div className="sd-roi-grid">
-                {s.benefits.map((b, i) => (
-                  <div key={i} className="sd-roi-card">
-                    <div className="sd-roi-val">{b.value || ''}</div>
-                    <h4 className="sd-roi-label">{b.label || ''}</h4>
-                    <p className="sd-roi-desc">{b.desc || ''}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-          )}
-
-          {/* =====================================================
-              6. SERVICE GUARANTEES & TRUST STRIP
-              ===================================================== */}
-          {Array.isArray(s.guarantees) && s.guarantees.length > 0 && (
-            <section className="sd-guarantees-section">
-              <div className="sd-guarantees-grid">
-                {s.guarantees.map((g, idx) => (
-                  <div key={idx} className="sd-guarantee-card">
-                    {getGuaranteeIcon(g.icon)}
-                    <h4 className="sd-guarantee-title">{g.title || ''}</h4>
-                    <p className="sd-guarantee-desc">{g.desc || ''}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-          )}
-
-          {/* =====================================================
-              7. EXPLORE OTHER SERVICES
-              ===================================================== */}
-          {otherServices.length > 0 && (
-            <section className="sd-other-section">
-              <div className="sd-section-header">
-                <span className="sd-pill-sm">Complementary Offerings</span>
-                <h2 className="sd-sec-heading">Explore Other BER Services</h2>
-                <p className="sd-sec-sub">
-                  End-to-end digital solutions designed to scale every facet of your organization.
-                </p>
-              </div>
-
-              <div className="sd-other-grid">
-                {otherServices.map((item) => (
-                  <Link
-                    key={item.slug}
-                    to={`/services-we-provide/${item.slug}`}
-                    className="sd-other-card"
-                  >
-                    <div className="sd-other-card-top">
-                      <span className="sd-other-badge">{item.badge || 'Solution'}</span>
-                      <ChevronRight size={18} className="sd-other-arrow" />
+                <div className="sd-techs-grid" style={{ marginTop: 12 }}>
+                  {s.techStack.map((tech, idx) => (
+                    <div key={idx} className="sd-tech-card">
+                      <span
+                        className="sd-tech-card-dot"
+                        style={{ backgroundColor: tech.color || '#1A7FA4' }}
+                      />
+                      <span className="sd-tech-card-name">{tech.name}</span>
                     </div>
-                    <h4 className="sd-other-title">{item.title || ''}</h4>
-                    <p className="sd-other-desc">{item.short || ''}</p>
-                  </Link>
-                ))}
+                  ))}
+                </div>
               </div>
-            </section>
-          )}
-
-          {/* Direct Consultation Banner */}
-          <div className="sd-final-cta-banner">
-            <div className="sd-final-cta-text">
-              <h3 className="sd-final-cta-title">
-                {s.finalCta?.title || 'Ready to architect your solution?'}
-              </h3>
-              <p className="sd-final-cta-desc">
-                {s.finalCta?.desc || 'Book a confidential discovery session with our senior technology team.'}
-              </p>
-            </div>
-            <div className="sd-final-cta-btns">
-              <button className="sd-final-btn-primary" onClick={openModal}>
-                <span>{s.finalCta?.buttonText || 'Get Free Consultation'}</span>
-                <ArrowRight size={18} />
-              </button>
-              {deskWhatsapp && (
-                <a
-                  href={deskWhatsapp}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="sd-final-btn-secondary"
-                >
-                  <WhatsAppIcon size={18} color="#25D366" />
-                  <span>Chat on WhatsApp</span>
-                </a>
-              )}
-            </div>
+            )}
           </div>
         </div>
-      </div>
+      </section>
 
-      <FaqSection page="services" title="Frequently Asked Questions" />
+      {/* LEVEL 2: ALL SUB-SERVICES AS BENTO SHOWCASE */}
+      {!isSub && subServicesList.length > 0 && (
+        <SubServicesBentoShowcase
+          subServices={subServicesList}
+          parentSlug={s.slug}
+          categoryTitle={s.title}
+        />
+      )}
 
-      <CtaBand />
-    </>
+      {/* LEVEL 3: BUSINESS PROBLEMS WE SOLVE & WHAT IS INCLUDED */}
+      {isSub && Array.isArray(s.capabilities) && s.capabilities.length > 0 && (
+        <section className="svc-band svc-band--alt">
+          <div className="container">
+            <div className="svc-l1-header">
+              <span className="svc-eyebrow-dark">Business Problems We Solve</span>
+              <h2 className="svc-h2-dark">Key Capabilities & Challenges Addressed</h2>
+            </div>
+
+            <div className="svc-benefits-grid">
+              {s.capabilities.map((cap, idx) => (
+                <div key={idx} className="svc-guarantee-card sd-guarantee-card" style={{ textAlign: 'left' }}>
+                  <AlertTriangle size={22} style={{ color: '#1A7FA4', marginBottom: 10 }} />
+                  <h3 className="sd-guarantee-title">{cap.title}</h3>
+                  <p className="sd-guarantee-desc">{cap.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* INTERACTIVE ARCHITECTURE SHOWCASE (Admin Tab 3) */}
+      {s.architectureShowcase?.items?.length > 0 && (
+        <PinnedScrollScrub
+          key={`pss-${activeSlug}`}
+          showcase={s.architectureShowcase}
+          serviceTitle={s.title}
+        />
+      )}
+
+      {/* WHAT IS INCLUDED (KEY DELIVERABLES) */}
+      {s.keyDeliverables?.items?.length > 0 && (
+        <section className="svc-band" id="included-deliverables">
+          <div className="container">
+            <div className="svc-l1-header">
+              <span className="svc-eyebrow-dark">
+                {s.keyDeliverables.eyebrow || 'What Is Included'}
+              </span>
+              <h2 className="svc-h2-dark">
+                {s.keyDeliverables.title || 'Core Deliverables & Architecture'}
+              </h2>
+              {s.keyDeliverables.subtitle && (
+                <p className="svc-sub-dark">{s.keyDeliverables.subtitle}</p>
+              )}
+            </div>
+
+            <PinnedImageSwap
+              key={`pis-${activeSlug}`}
+              deliverablesData={s.keyDeliverables}
+            />
+          </div>
+        </section>
+      )}
+
+      {/* MEASURABLE OUTCOMES / BENEFITS */}
+      <ServiceBenefits header={s.benefitsHeader} benefits={s.benefits} />
+
+      {/* DEVELOPMENT / WORK PROCESS */}
+      <ServiceProcess header={s.processHeader} process={s.process} />
+
+      {/* LEVEL 2: INDUSTRIES WE SERVE */}
+      {!isSub && (
+        <section className="svc-band svc-band--alt">
+          <div className="container">
+            <div className="svc-l1-header">
+              <span className="svc-eyebrow-dark">Domain Experience</span>
+              <h2 className="svc-h2-dark">Industries We Serve</h2>
+              <p className="svc-sub-dark">
+                Battle-tested engineering and digital growth across regulated and high-velocity sectors.
+              </p>
+            </div>
+
+            <div className="svc-industries-grid">
+              {(Array.isArray(s.industries) && s.industries.length > 0 ? s.industries : DEFAULT_INDUSTRIES).map((ind) => (
+                <div key={ind} className="svc-industry-pill">
+                  <Building2 size={18} />
+                  <span>{ind}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* LEVEL 3: RELEVANT USE CASES */}
+      {isSub && Array.isArray(s.useCases) && s.useCases.length > 0 && (
+        <section className="svc-band svc-band--alt">
+          <div className="container">
+            <div className="svc-l1-header">
+              <span className="svc-eyebrow-dark">Real-World Applications</span>
+              <h2 className="svc-h2-dark">Relevant Use Cases</h2>
+            </div>
+
+            <div className="svc-benefits-grid">
+              {s.useCases.map((uc, idx) => (
+                <div key={idx} className="sd-guarantee-card" style={{ textAlign: 'left' }}>
+                  <Sparkles size={20} style={{ color: '#1A7FA4', marginBottom: 10 }} />
+                  <h3 className="sd-guarantee-title">{uc.title}</h3>
+                  <p className="sd-guarantee-desc">{uc.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* WHY CHOOSE OUR SERVICES (GUARANTEES) */}
+      {Array.isArray(s.guarantees) && s.guarantees.length > 0 && (
+        <section className="svc-band">
+          <div className="container">
+            <div className="svc-l1-header">
+              <span className="svc-eyebrow-dark">Why Choose BER Services</span>
+              <h2 className="svc-h2-dark">Enterprise Standards on Every Engagement</h2>
+            </div>
+
+            <div className="sd-guarantees-grid">
+              {s.guarantees.map((g, idx) => (
+                <div key={idx} className="sd-guarantee-card">
+                  {getGuaranteeIcon(g.icon)}
+                  <h3 className="sd-guarantee-title">{g.title}</h3>
+                  <p className="sd-guarantee-desc">{g.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* LEVEL 3: RELATED SUB-SERVICES */}
+      {isSub && relatedList.length > 0 && (
+        <RelatedServices
+          title={`More ${parentService?.title || ''} Solutions`}
+          items={relatedList}
+          parentSlug={parentService?.slug || s.parentSlug}
+        />
+      )}
+
+      {/* FAQS (Sub-service specific or category FAQs) */}
+      {Array.isArray(s.faqs) && s.faqs.length > 0 ? (
+        <ServiceFAQ faqs={s.faqs} title={`FAQs About ${s.title}`} />
+      ) : (
+        <FaqSection page="services" title={`Frequently Asked Questions`} />
+      )}
+
+      {/* STRONG CTA SECTION */}
+      <ServiceCTA
+        title={s.finalCta?.title}
+        desc={s.finalCta?.desc}
+        buttonText={s.finalCta?.buttonText || 'Request a Quote'}
+      />
+    </div>
   );
 }

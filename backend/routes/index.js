@@ -12,6 +12,7 @@ import seoRoutes from './seo.routes.js';
 import portfolioRoutes from './portfolio.routes.js';
 import sitemapRoutes from './sitemap.routes.js';
 import scriptRoutes from './script.routes.js';
+import festiveRoutes from './festive.routes.js';
 
 const apiRouter = Router();
 
@@ -29,5 +30,6 @@ apiRouter.use('/seo', seoRoutes);
 apiRouter.use('/portfolio', portfolioRoutes);
 apiRouter.use('/sitemap', sitemapRoutes);
 apiRouter.use('/scripts', scriptRoutes);
+apiRouter.use('/festive', festiveRoutes);
 
 export default apiRouter;

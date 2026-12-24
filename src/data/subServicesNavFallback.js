@@ -1,0 +1,52 @@
+export const SUB_SERVICES_NAV_FALLBACK = {
+  'website-designing-development': [
+    { slug: 'custom-nextjs-react-web-development-services', title: 'Custom Next.js & React Web Development' },
+    { slug: 'wordpress-cms-website-development-services', title: 'WordPress & CMS Website Development' },
+    { slug: 'ui-ux-web-design-prototyping-services', title: 'UI/UX Web Design & Prototyping' },
+    { slug: 'website-redesign-core-web-vitals-speed-optimization', title: 'Website Redesign & Speed Optimization' },
+    { slug: 'b2b-enterprise-corporate-website-development', title: 'B2B & Enterprise Corporate Websites' },
+  ],
+  'ecommerce-website-development': [
+    { slug: 'shopify-store-design-development-services', title: 'Shopify Store Design & Development' },
+    { slug: 'woocommerce-website-development-services', title: 'WooCommerce Website Development' },
+    { slug: 'custom-headless-ecommerce-development', title: 'Custom Headless eCommerce' },
+    { slug: 'b2b-wholesale-ecommerce-portal-development', title: 'B2B Wholesale eCommerce Portals' },
+    { slug: 'payment-gateway-erp-integration-services', title: 'Payment Gateway & ERP Integration' },
+  ],
+  'mobile-app-development': [
+    { slug: 'native-ios-android-app-development-services', title: 'Native iOS & Android App Development' },
+    { slug: 'flutter-cross-platform-mobile-app-development', title: 'Flutter Cross-Platform Mobile Apps' },
+    { slug: 'on-demand-delivery-booking-app-development', title: 'On-Demand Delivery & Booking Apps' },
+    { slug: 'mobile-app-ui-ux-design-prototyping', title: 'Mobile App UI/UX & Prototyping' },
+    { slug: 'app-maintenance-upgrades-app-store-optimization', title: 'App Maintenance & ASO' },
+  ],
+  'custom-software-development': [
+    { slug: 'saas-product-mvp-development-services', title: 'SaaS Product & MVP Development' },
+    { slug: 'custom-crm-erp-software-development', title: 'Custom CRM & ERP Software' },
+    { slug: 'enterprise-cloud-api-integration-services', title: 'Enterprise Cloud & API Integration' },
+    { slug: 'legacy-software-modernization-migration', title: 'Legacy Software Modernization' },
+    { slug: 'dedicated-software-engineering-staff-augmentation', title: 'Dedicated Engineering & Staff Augmentation' },
+  ],
+  'digital-marketing': [
+    { slug: 'technical-on-page-seo-services', title: 'Technical & On-Page SEO' },
+    { slug: 'local-seo-google-business-profile-management', title: 'Local SEO & Google Business Profile' },
+    { slug: 'ai-search-generative-engine-optimization-geo-services', title: 'AI Search & GEO Optimization' },
+    { slug: 'google-ads-ppc-campaign-management', title: 'Google Ads & PPC Management' },
+    { slug: 'meta-instagram-performance-marketing-services', title: 'Meta & Instagram Performance Ads' },
+    { slug: 'conversion-rate-optimization-cro-services', title: 'Conversion Rate Optimization (CRO)' },
+  ],
+  'branding-graphic-design-services': [
+    { slug: 'logo-design-visual-identity-systems', title: 'Logo Design & Visual Identity' },
+    { slug: 'brand-guidelines-corporate-style-kits', title: 'Brand Guidelines & Style Kits' },
+    { slug: 'fmcg-product-packaging-label-design', title: 'FMCG Product Packaging & Labels' },
+    { slug: 'social-media-ad-creative-design-services', title: 'Social Media & Ad Creative Design' },
+    { slug: 'corporate-brochures-investor-pitch-deck-design', title: 'Corporate Brochures & Pitch Decks' },
+  ],
+  'ai-automation-services': [
+    { slug: 'custom-ai-chatbots-voice-agent-development', title: 'Custom AI Chatbots & Voice Agents' },
+    { slug: 'llm-rag-enterprise-knowledge-base-integration', title: 'LLM & RAG Knowledge Base Integration' },
+    { slug: 'business-workflow-process-automation-services', title: 'Business Workflow Automation' },
+    { slug: 'ai-lead-qualification-crm-automation', title: 'AI Lead Qualification & CRM Sync' },
+    { slug: 'ai-business-intelligence-data-analytics-dashboards', title: 'AI BI & Data Analytics Dashboards' },
+  ],
+};

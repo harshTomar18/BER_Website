@@ -184,7 +184,7 @@
 }
 
 .ft__contact-list li:hover .ft__contact-icon-tile {
-  background: rgba(19, 133, 172, 0.16);
+  background: rgba(26, 127, 164, 0.16);
   border-color: var(--color-accent);
   transform: scale(1.05);
 }
@@ -236,7 +236,7 @@
 }
 
 .ft__gmb-link:hover {
-  background: rgba(19, 133, 172, 0.18);
+  background: rgba(26, 127, 164, 0.18);
   border-color: var(--color-accent);
   transform: translateY(-2px);
 }

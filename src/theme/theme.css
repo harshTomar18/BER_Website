@@ -1,35 +1,40 @@
 /* =====================================================
-   GLOBAL THEME — Aligned with BER Services Logo
-   Primary Navy: #20285b | Ocean Teal / Cyan: #1385ac | Cyan Highlight: #16a1ce
+   GLOBAL THEME — Warm Sand & Espresso Primary Palette
    ===================================================== */
 :root {
-  /* Brand colors directly from the BER Services logo */
-  --color-primary: #20285b;
-  /* authentic logo royal navy */
-  --color-primary-light: #2c377c;
-  --color-primary-dark: #141a3d;
-  --color-accent: #1385ac;
-  /* authentic logo ocean teal/cyan */
-  --color-accent-hover: #0e6e8e;
-  --color-secondary: #16a1ce;
-  /* bright cyan highlight from logo "R" */
-  --color-secondary-light: #38bdf8;
+  --hero-bg: #F4F7FA;
+  --primary: #1B2452;
+  --primary-hover: #12183A;
+  --heading: #141B38;
+  --body-text: #4A5568;
+  --accent: #1A7FA4;
+  --card-bg: #FFFFFF;
+  --border: #D5DFEA;
+  --white: #FFFFFF;
+
+  /* Mapped Legacy Theme Tokens */
+  --color-primary: #1B2452;
+  --color-primary-light: #4A5568;
+  --color-primary-dark: #12183A;
+  --color-accent: #1A7FA4;
+  --color-accent-hover: #12183A;
+  --color-secondary: #1A7FA4;
+  --color-secondary-light: #c48e70;
 
   /* Neutrals */
-  --color-bg: #f4f8fd;
-  --color-bg-alt: #eaf2fa;
-  /* soft cool ice-blue */
-  --color-text: #2f3c58;
-  --color-text-light: #5a6b86;
-  --color-heading: #121c42;
-  --color-border: #dbe7f2;
-  --color-white: #ffffff;
-  --color-on-dark: #ffffff;
-  --color-on-dark-muted: #b0c0dc;
+  --color-bg: #F4F7FA;
+  --color-bg-alt: #FFFFFF;
+  --color-text: #4A5568;
+  --color-text-light: #4A5568;
+  --color-heading: #141B38;
+  --color-border: #D5DFEA;
+  --color-white: #FFFFFF;
+  --color-on-dark: #F4F7FA;
+  --color-on-dark-muted: #D5DFEA;
 
   /* Typography */
-  --font-heading: 'Poppins', 'Segoe UI', Arial, sans-serif;
-  --font-body: 'Poppins', 'Segoe UI', Arial, sans-serif;
+  --font-heading: 'Inter Tight', 'Inter', system-ui, sans-serif;
+  --font-body: 'Inter Tight', 'Inter', system-ui, sans-serif;
   --fs-h1: clamp(2.2rem, 5vw, 3.6rem);
   --fs-h2: clamp(1.7rem, 3.2vw, 2.5rem);
   --fs-h3: 1.25rem;
@@ -41,7 +46,7 @@
   --section-pad: 50px;
   --radius: 14px;
   --radius-btn: 50px;
-  --shadow: 0 10px 30px rgba(32, 40, 91, 0.08);
-  --shadow-hover: 0 16px 40px rgba(32, 40, 91, 0.16);
+  --shadow: 0 10px 30px rgba(20, 27, 56, 0.08);
+  --shadow-hover: 0 16px 40px rgba(20, 27, 56, 0.14);
   --transition: 0.3s ease;
 }

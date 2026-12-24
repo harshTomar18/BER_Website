@@ -1,0 +1,374 @@
+/* =====================================================
+   WARM SAND & TERRACOTTA THEME — ALL PUBLIC WEBSITE PAGES
+   Matches the Hero Section Palette (Zero Black):
+   --sand #F4F7FA | --sand-lt #F8FAFC | --card #FFFFFF | --acc #1A7FA4 | --ink #141B38
+   ===================================================== */
+
+.public-cliff-theme,
+.ber-cliff-landing {
+  --ch-sand: #F4F7FA;
+  --ch-sand-lt: #FFFFFF;
+  --ch-sand-card: #FFFFFF;
+  --ch-stone: #EBF0F6;
+  --ch-acc: #1A7FA4;
+  --ch-acc-hover: #12183A;
+  --ch-ink: #141B38;
+  --ch-primary: #1B2452;
+  --ch-grey: #4A5568;
+  --ch-border: #D5DFEA;
+
+  background-color: var(--ch-sand);
+  color: var(--ch-grey);
+  font-family: 'Inter Tight', 'Inter', system-ui, sans-serif;
+}
+
+/* ── Global Header & Footer ── */
+.public-cliff-header .top-bar {
+  background: #1B2452 !important;
+  color: #FFFFFF !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.public-cliff-header .main-header {
+  background: rgba(244, 247, 250, 0.95) !important;
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--ch-border) !important;
+}
+
+.public-cliff-header .nav-link,
+.public-cliff-header .nav-dropdown-btn {
+  color: var(--ch-ink) !important;
+}
+
+.public-cliff-header .nav-link.active,
+.public-cliff-header .nav-link:hover,
+.public-cliff-header .nav-dropdown-btn:hover {
+  color: var(--ch-acc) !important;
+}
+
+.public-cliff-header .nav-link.active::after {
+  background: var(--ch-acc) !important;
+}
+
+.public-cliff-header .header-cta,
+.public-cliff-header .btn-consult {
+  background: #1B2452 !important;
+  color: #FFFFFF !important;
+}
+
+.public-cliff-header .header-cta:hover,
+.public-cliff-header .btn-consult:hover {
+  background: #12183A !important;
+  color: #FFFFFF !important;
+}
+
+.public-cliff-footer .site-footer,
+.public-cliff-footer footer {
+  background: #141B38 !important;
+  color: #F4F7FA !important;
+  border-top: 1px solid #1B2452 !important;
+}
+
+.public-cliff-footer a:hover {
+  color: var(--ch-acc) !important;
+}
+
+/* ── Eyebrows & Headings ── */
+.public-cliff-theme .section-heading__eyebrow,
+.public-cliff-theme .svc-eyebrow-dark,
+.public-cliff-theme .svc-eyebrow {
+  color: var(--ch-acc) !important;
+  letter-spacing: 0.24em;
+}
+
+.public-cliff-theme h1,
+.public-cliff-theme h2,
+.public-cliff-theme h3,
+.public-cliff-theme .section-heading__title {
+  font-family: 'Inter Tight', 'Inter', system-ui, sans-serif;
+  letter-spacing: -0.025em;
+  color: var(--ch-ink);
+}
+
+/* ── Inner Page Heroes & Banners (BER Logo Ice-Slate & Teal Gradient) ── */
+.public-cliff-theme .page-banner,
+.public-cliff-theme .svc-hero,
+.public-cliff-theme .sd-hero {
+  background:
+    radial-gradient(850px 420px at 85% 15%, rgba(26, 127, 164, 0.14), transparent 60%),
+    linear-gradient(180deg, #F4F7FA 0%, #EBF0F6 100%) !important;
+  color: var(--ch-ink) !important;
+  border-bottom: 1px solid var(--ch-border);
+}
+
+.public-cliff-theme .page-banner h1,
+.public-cliff-theme .svc-hero__title,
+.public-cliff-theme .sd-hero h1 {
+  color: var(--ch-ink) !important;
+}
+
+.public-cliff-theme .page-banner p,
+.public-cliff-theme .svc-hero__sub,
+.public-cliff-theme .sd-hero p {
+  color: var(--ch-grey) !important;
+}
+
+/* ── Alternating Warm Sand & Soft Linen Sections (No Black Anywhere) ── */
+.ber-cliff-landing .svc-section,
+.ber-cliff-landing .ng,
+.ber-cliff-landing .clients-section,
+.ber-cliff-landing .ber-contact-page,
+.public-cliff-theme .svc-band--alt {
+  background: var(--ch-sand-lt) !important;
+  color: var(--ch-ink) !important;
+  border-top: 1px solid var(--ch-border);
+}
+
+.ber-cliff-landing .ab-section,
+.ber-cliff-landing .tech-marquee-section,
+.ber-cliff-landing .section--alt,
+.ber-cliff-landing .faq-sec,
+.ber-cliff-landing .section:not(.section--alt):not(.ab-section):not(.svc-section):not(.ng):not(.clients-section):not(.tech-marquee-section),
+.public-cliff-theme .svc-band {
+  background: var(--ch-sand) !important;
+  color: var(--ch-ink) !important;
+  border-top: 1px solid var(--ch-border);
+}
+
+.ber-cliff-landing .svc-section::before,
+.ber-cliff-landing .svc-section::after {
+  display: none !important;
+}
+
+/* All Section Headings & Copy — Crisp Espresso Ink & Warm Grey */
+.public-cliff-theme .section-heading__title,
+.public-cliff-theme .svc-h2-dark,
+.public-cliff-theme .sd-guarantee-title,
+.ber-cliff-landing h2,
+.ber-cliff-landing h3,
+.ber-cliff-landing h4,
+.ber-cliff-landing .ab-title {
+  color: var(--ch-ink) !important;
+}
+
+.ber-cliff-landing .ab-title-accent,
+.ber-cliff-landing .ab-section [class*="highlight"] {
+  color: var(--ch-acc) !important;
+  -webkit-text-fill-color: var(--ch-acc) !important;
+  background: none !important;
+}
+
+.public-cliff-theme .section-heading__text,
+.public-cliff-theme .svc-sub-dark,
+.public-cliff-theme .sd-desc,
+.public-cliff-theme .sd-guarantee-desc,
+.ber-cliff-landing p {
+  color: var(--ch-grey) !important;
+}
+
+/* ── Unified Warm Ivory-Sand Cards Across All Sections & Pages ── */
+.ber-cliff-landing .svc-section .svc-deck-card,
+.ber-cliff-landing .svc-section .svc-l1-card,
+.ber-cliff-landing .ab-stats-bar,
+.ber-cliff-landing .tech-marquee-section .tm-track-capsule,
+.ber-cliff-landing .ng .ng-card,
+.ber-cliff-landing .section--alt .testimonial-card,
+.ber-cliff-landing .section .news-card,
+.ber-cliff-landing .faq-sec .faq-item,
+.public-cliff-theme .sd-intro-content,
+.public-cliff-theme .sd-guarantee-card,
+.public-cliff-theme .sd-tech-card,
+.public-cliff-theme .svc-benefit-card,
+.public-cliff-theme .svc-process-card,
+.public-cliff-theme .svc-industry-pill,
+.public-cliff-theme .svc-l1-card,
+.public-cliff-theme .portfolio-card,
+.public-cliff-theme .blog-card {
+  background: var(--ch-sand-card) !important;
+  border: 1px solid var(--ch-border) !important;
+  color: var(--ch-ink) !important;
+  box-shadow: 0 12px 30px -14px rgba(20, 27, 56, 0.08) !important;
+}
+
+.ber-cliff-landing .svc-section .svc-deck-card h3,
+.ber-cliff-landing .svc-section .svc-l1-card__title {
+  color: var(--ch-ink) !important;
+}
+
+.public-cliff-theme .svc-l1-card:hover,
+.public-cliff-theme .testimonial-card:hover,
+.public-cliff-theme .news-card:hover,
+.public-cliff-theme .ng-card:hover,
+.public-cliff-theme .sd-tech-card:hover,
+.public-cliff-theme .svc-benefit-card:hover,
+.public-cliff-theme .svc-process-card:hover,
+.public-cliff-theme .faq-item.is-open,
+.public-cliff-theme .portfolio-card:hover,
+.public-cliff-theme .blog-card:hover {
+  border-color: var(--ch-acc) !important;
+}
+
+/* Contact Inputs */
+.ber-cliff-landing .ber-contact-page input,
+.ber-cliff-landing .ber-contact-page textarea,
+.ber-cliff-landing .ber-contact-page select {
+  background: #ffffff !important;
+  border: 1px solid var(--ch-border) !important;
+  color: var(--ch-ink) !important;
+}
+
+.ber-cliff-landing .ber-contact-page label {
+  color: var(--ch-ink) !important;
+}
+
+.ber-cliff-landing .ber-contact-page input:focus,
+.ber-cliff-landing .ber-contact-page textarea:focus,
+.ber-cliff-landing .ber-contact-page select:focus {
+  border-color: var(--ch-acc) !important;
+}
+
+/* Accents, Links & Buttons */
+.public-cliff-theme .svc-benefit-card__val,
+.public-cliff-theme .svc-process-card__step,
+.public-cliff-theme .sd-guarantee-icon,
+.public-cliff-theme .svc-industry-pill svg,
+.ber-cliff-landing .svc-l1-card__cta {
+  color: var(--ch-acc) !important;
+}
+
+.public-cliff-theme .btn-primary,
+.public-cliff-theme .ab-btn-primary,
+.public-cliff-theme .contact-submit-btn,
+.public-cliff-theme .svc-cta-btn {
+  background: #1B2452 !important;
+  color: #FFFFFF !important;
+  border-color: #1B2452 !important;
+}
+
+.public-cliff-theme .btn-primary:hover,
+.public-cliff-theme .ab-btn-primary:hover,
+.public-cliff-theme .contact-submit-btn:hover,
+.public-cliff-theme .svc-cta-btn:hover {
+  background: #12183A !important;
+  color: #FFFFFF !important;
+  border-color: #12183A !important;
+}
+
+
+/* ── Remove All Remaining Blue Accents, Badges, Icons, Dots & Gradients ── */
+.public-cliff-theme .ab-badge,
+.public-cliff-theme .ab-play-icon,
+.public-cliff-theme .ab-stat-icon,
+.public-cliff-theme .pis-pill-sm,
+.public-cliff-theme .pis-card-num-badge,
+.public-cliff-theme .pis-card-icon,
+.public-cliff-theme .svc-l1-card__badge,
+.public-cliff-theme .news-cat,
+.public-cliff-theme .faq-tab.is-active,
+.public-cliff-theme .contact-info-icon,
+.public-cliff-theme .contact-chip.is-active {
+  background: rgba(192, 122, 88, 0.14) !important;
+  color: var(--ch-acc) !important;
+  border-color: rgba(192, 122, 88, 0.35) !important;
+}
+
+.public-cliff-theme .ab-badge-dot,
+.public-cliff-theme .pis-spec-check,
+.public-cliff-theme .pis-metric-dot,
+.public-cliff-theme .swiper-pagination-bullet-active {
+  background: var(--ch-acc) !important;
+}
+
+.public-cliff-theme .ab-stat-val,
+.public-cliff-theme .ab-btn-secondary,
+.public-cliff-theme .news-link,
+.public-cliff-theme .faq-icon,
+.public-cliff-theme .svc-l1-card__cta,
+.public-cliff-theme .sd-breadcrumb a:hover,
+.public-cliff-header .nav-dropdown-item:hover {
+  color: var(--ch-acc) !important;
+}
+
+.public-cliff-theme .testimonial-avatar {
+  background: var(--ch-ink) !important;
+  color: var(--ch-sand) !important;
+}
+
+.public-cliff-theme .pss-section-wrapper {
+  background: linear-gradient(180deg, #F4F7FA 0%, #E5DDD2 100%) !important;
+  color: var(--ch-ink) !important;
+}
+
+.public-cliff-theme .pss-title,
+.public-cliff-theme .pss-card-title {
+  color: var(--ch-ink) !important;
+}
+
+.public-cliff-theme .pss-tagline,
+.public-cliff-theme .pss-card-desc,
+.public-cliff-theme .pss-scroll-indicator {
+  color: var(--ch-grey) !important;
+}
+
+.public-cliff-theme .pss-glass-card {
+  background: var(--ch-sand-card) !important;
+  border-color: var(--ch-border) !important;
+}
+
+.public-cliff-theme .pss-glass-card.is-active {
+  border-color: var(--ch-acc) !important;
+  box-shadow: 0 16px 36px -12px rgba(192, 122, 88, 0.28) !important;
+}
+
+.public-cliff-theme .pss-badge,
+.public-cliff-theme .pss-card-num,
+.public-cliff-theme .pss-card-tag,
+.public-cliff-theme .pss-card-icon-wrap {
+  background: rgba(192, 122, 88, 0.14) !important;
+  color: var(--ch-acc) !important;
+  border-color: rgba(192, 122, 88, 0.3) !important;
+}
+
+.public-cliff-theme .pis-text-block.is-active .pis-block-card {
+  border-color: var(--ch-acc) !important;
+  box-shadow: 0 16px 36px -12px rgba(192, 122, 88, 0.22) !important;
+}
+
+.public-cliff-theme .pis-cta-btn {
+  background: var(--ch-ink) !important;
+  color: var(--ch-sand) !important;
+}
+
+.public-cliff-theme .pis-cta-btn:hover {
+  background: var(--ch-acc) !important;
+  color: #ffffff !important;
+}
+
+.public-cliff-header .nav-dropdown-menu {
+  background: var(--ch-sand-card) !important;
+  border: 1px solid var(--ch-border) !important;
+}
+
+.public-cliff-header .nav-dropdown-item {
+  color: var(--ch-ink) !important;
+}
+
+/* ── ServiceHero Eyebrow & Blog Article Links ── */
+.public-cliff-theme .svc-hero__eyebrow {
+  background: rgba(26, 127, 164, 0.14) !important;
+  color: #1A7FA4 !important;
+  border: 1px solid #D5DFEA !important;
+}
+
+.public-cliff-theme .bdt-article-body a,
+.public-cliff-theme .bdt-content a,
+.public-cliff-theme article a {
+  color: #1A7FA4 !important;
+  text-decoration-color: rgba(26, 127, 164, 0.45) !important;
+}
+
+.public-cliff-theme .bdt-article-body a:hover,
+.public-cliff-theme .bdt-content a:hover,
+.public-cliff-theme article a:hover {
+  color: #1B2452 !important;
+}

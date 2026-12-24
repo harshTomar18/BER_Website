@@ -148,6 +148,37 @@ const ServiceSchema = new mongoose.Schema(
       required: true,
       trim: true,
     },
+    metaTitle: {
+      type: String,
+      default: '',
+      trim: true,
+    },
+    metaDescription: {
+      type: String,
+      default: '',
+      trim: true,
+    },
+    keywords: {
+      type: [String],
+      default: [],
+    },
+    industries: {
+      type: [String],
+      default: [
+        'SaaS & B2B Technology',
+        'D2C & Retail eCommerce',
+        'Healthcare & Clinics',
+        'FinTech & Financial Services',
+        'Education & EdTech',
+        'Real Estate & PropTech',
+        'Logistics & Supply Chain',
+        'FMCG & Manufacturing',
+      ],
+    },
+    faqs: {
+      type: [{ q: String, a: String }],
+      default: [],
+    },
     eyebrow: {
       type: String,
       default: 'Enterprise Service Overview',

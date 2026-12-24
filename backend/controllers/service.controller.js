@@ -1,4 +1,6 @@
 import Service from '../models/Service.model.js';
+import SubService from '../models/SubService.model.js';
+import { SUB_SERVICES_SEED } from '../data/subServicesSeed.js';
 import { apiResponse } from '../utils/apiResponse.js';
 
 // Build complete data for each service
@@ -140,10 +142,10 @@ const initialServices = [
     tagline: 'Enterprise Web Engineering That Converts Visitors Into Long-Term Brand Advocates.',
     short: 'Websites that are modern, responsive, and actually built to grow your brand — not just look good sitting there.',
     order: 1,
-    heroImage: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1400&q=80',
-    galleryImage: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1000&q=80',
+    heroImage: '/images/services/cards/website-designing-development.jpg',
+    galleryImage: '/images/services/cards/website-designing-development.jpg',
     galleryLabel: 'Website Development',
-    image: '/images/ber_capabilities_mockup.jpg',
+    image: '/images/services/cards/website-designing-development.jpg',
     overview: [
       "In today's digital-first economy, your website is the primary operational flagship of your brand. At BER Services, we design and develop custom, high-speed, and conversion-optimized websites engineered for flawless performance across every viewport and device.",
       "From architectural wireframing and bespoke UI/UX styling to scalable frontend development and secure CMS architectures, our senior engineering team ensures your digital footprint delivers lightning-fast load speeds, robust security protocols, and measurable commercial results.",
@@ -186,10 +188,10 @@ const initialServices = [
     tagline: 'High-Converting Digital Storefronts Built for Scalable Global Transactions.',
     short: 'Online stores that make shopping simple for your customers, with secure integrations that just work in the background.',
     order: 2,
-    heroImage: 'https://images.unsplash.com/photo-1556742049-0a67c5574f73?auto=format&fit=crop&w=1400&q=80',
-    galleryImage: 'https://images.unsplash.com/photo-1557821552-17105176677c?auto=format&fit=crop&w=1000&q=80',
+    heroImage: '/images/services/cards/ecommerce-website-development.jpg',
+    galleryImage: '/images/services/cards/ecommerce-website-development.jpg',
     galleryLabel: 'eCommerce Stores',
-    image: '/images/ber_capabilities_mockup.jpg',
+    image: '/images/services/cards/ecommerce-website-development.jpg',
     overview: [
       'Modern digital commerce demands unmatched reliability, lightning-fast product discovery, and frictionless checkout flows. BER Services architects bespoke eCommerce platforms designed to turn casual browsers into repeat, high-value purchasers.',
       'Whether you require a custom Shopify Plus storefront, a highly scalable WooCommerce architecture, or a tailored headless commerce solution, we integrate enterprise payment gateways, real-time inventory management, automated tax compliance, and automated logistics tracking.',
@@ -232,10 +234,10 @@ const initialServices = [
     tagline: 'Feature-Rich iOS & Android Applications That Keep Users Actively Engaged.',
     short: 'Mobile apps that are easy for customers to use and built to genuinely connect them with your business.',
     order: 3,
-    heroImage: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=1400&q=80',
-    galleryImage: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=1000&q=80',
+    heroImage: '/images/services/cards/mobile-app-development.jpg',
+    galleryImage: '/images/services/cards/mobile-app-development.jpg',
     galleryLabel: 'Mobile Apps',
-    image: '/images/ber_capabilities_mockup.jpg',
+    image: '/images/services/cards/mobile-app-development.jpg',
     overview: [
       'Mobile devices are the central touchpoint between modern consumers and your business. BER Services develops intuitive, high-performance iOS and Android applications utilizing cutting-edge cross-platform and native technologies.',
       'From rapid MVP prototyping to full-scale enterprise deployments, we deliver seamless 60fps animations, offline-first data caching, secure biometric authentication, and robust cloud API backends that scale effortlessly with your user base.',
@@ -278,10 +280,10 @@ const initialServices = [
     tagline: 'Tailor-Made Software Systems Engineered to Automate Complex Workflows and Scale Effortlessly.',
     short: "Software built around how your business actually operates, so day-to-day work gets simpler and growth doesn't feel like a struggle.",
     order: 4,
-    heroImage: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1400&q=80',
-    galleryImage: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=80',
+    heroImage: '/images/services/cards/custom-software-development.jpg',
+    galleryImage: '/images/services/cards/custom-software-development.jpg',
     galleryLabel: 'Custom Software',
-    image: '/images/ber_capabilities_mockup.jpg',
+    image: '/images/services/cards/custom-software-development.jpg',
     overview: [
       'Off-the-shelf software often forces growing enterprises into rigid, inefficient processes. BER Services engineers custom, cloud-native software platforms tailored precisely to your operational workflows, compliance mandates, and scaling objectives.',
       'From custom ERP and CRM platforms to real-time administrative dashboards and microservices architectures, we construct modular, fault-tolerant software systems that streamline internal productivity and provide actionable business intelligence.',
@@ -324,10 +326,10 @@ const initialServices = [
     tagline: 'Data-Driven Performance Campaigns That Maximize Qualified Traffic and Measurable ROI.',
     short: 'Strategies backed by real data — more visibility, more engagement, more leads, and conversions that actually move the needle.',
     order: 5,
-    heroImage: 'https://images.unsplash.com/photo-1533750349088-cd871a92f312?auto=format&fit=crop&w=1400&q=80',
-    galleryImage: 'https://images.unsplash.com/photo-1533750349088-cd871a92f312?auto=format&fit=crop&w=1000&q=80',
+    heroImage: '/images/services/cards/digital-marketing.jpg',
+    galleryImage: '/images/services/cards/digital-marketing.jpg',
     galleryLabel: 'Digital Marketing',
-    image: '/images/ber_capabilities_mockup.jpg',
+    image: '/images/services/cards/digital-marketing.jpg',
     overview: [
       'Traffic is vanity; qualified leads and scalable revenue are sanity. BER Services builds comprehensive, data-backed digital marketing strategies designed to position your brand directly in front of active, high-intent buyers.',
       'Combining technical Search Engine Optimization (SEO), high-yield paid search and social campaigns (Google Ads, Meta Ads), conversion rate optimization (CRO), and transparent multi-touch attribution, we ensure every marketing rupee spent yields measurable commercial return.',
@@ -370,10 +372,10 @@ const initialServices = [
     tagline: 'Distinctive Visual Identities That Command Authority and Foster Customer Trust.',
     short: 'A brand identity your business can be proud of — logos, brand guidelines, brochures, catalogues, marketing material and digital creatives.',
     order: 6,
-    heroImage: 'https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=1400&q=80',
-    galleryImage: 'https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&w=1000&q=80',
+    heroImage: '/images/services/cards/branding-graphic-design-services.jpg',
+    galleryImage: '/images/services/cards/branding-graphic-design-services.jpg',
     galleryLabel: 'Branding & Design',
-    image: '/images/ber_capabilities_mockup.jpg',
+    image: '/images/services/cards/branding-graphic-design-services.jpg',
     overview: [
       'In a crowded digital marketplace, unforgettable visual branding is the differentiator between being overlooked and being chosen. BER Services creates iconic brand identities and comprehensive design systems that convey professionalism and trust.',
       'From distinctive corporate logos and typography standards to high-end sales brochures, digital advertising assets, and premium packaging, our creative studio translates your business essence into a timeless, coherent visual language.',
@@ -415,10 +417,10 @@ const initialServices = [
     tagline: 'Intelligent AI Agents and Automated Workflows That Eliminate Repetitive Tasks and Multiply Team Output.',
     short: 'Smart automation and AI tools that save time, cut repetitive work and help your team focus on what matters.',
     order: 7,
-    heroImage: 'https://images.unsplash.com/photo-1677442136019-21780efad99a?auto=format&fit=crop&w=1400&q=80',
-    galleryImage: 'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=1000&q=80',
+    heroImage: '/images/services/cards/ai-automation-services.jpg',
+    galleryImage: '/images/services/cards/ai-automation-services.jpg',
     galleryLabel: 'AI Automation',
-    image: '/images/ber_capabilities_mockup.jpg',
+    image: '/images/services/cards/ai-automation-services.jpg',
     overview: [
       "Artificial intelligence is no longer an experiment; it is the modern enterprise's most potent operational multiplier. BER Services builds enterprise-ready AI agents, Retrieval-Augmented Generation (RAG) knowledge systems, and multi-step workflow automations.",
       "From 24/7 intelligent customer care assistants to automated document parsing, lead qualification, and cross-platform CRM synchronization, we engineer secure AI systems that eliminate manual bottlenecks and let your talent focus on high-impact strategic work.",
@@ -465,24 +467,31 @@ export const seedDefaultServices = async () => {
       const existing = await Service.findOne({ slug: serviceData.slug });
       if (!existing) {
         await Service.create(serviceData);
-      } else if (!existing.architectureShowcase || !existing.architectureShowcase.items || existing.architectureShowcase.items.length === 0) {
-        // Upgrade existing document with full schema
-        await Service.updateOne(
-          { _id: existing._id },
-          {
-            $set: {
-              eyebrow: serviceData.eyebrow,
-              architectureShowcase: serviceData.architectureShowcase,
-              keyDeliverables: serviceData.keyDeliverables,
-              techStackHeader: serviceData.techStackHeader,
-              processHeader: serviceData.processHeader,
-              benefitsHeader: serviceData.benefitsHeader,
-              guarantees: serviceData.guarantees,
-              deskCard: serviceData.deskCard,
-              finalCta: serviceData.finalCta,
-            },
-          }
-        );
+      } else {
+        const patch = {};
+        if (!existing.architectureShowcase?.items?.length) {
+          patch.eyebrow = serviceData.eyebrow;
+          patch.architectureShowcase = serviceData.architectureShowcase;
+          patch.keyDeliverables = serviceData.keyDeliverables;
+          patch.techStackHeader = serviceData.techStackHeader;
+          patch.processHeader = serviceData.processHeader;
+          patch.benefitsHeader = serviceData.benefitsHeader;
+          patch.guarantees = serviceData.guarantees;
+          patch.deskCard = serviceData.deskCard;
+          patch.finalCta = serviceData.finalCta;
+        }
+        if (!existing.galleryImage || !existing.galleryImage.startsWith('/uploads/')) {
+          patch.galleryImage = serviceData.galleryImage;
+        }
+        if (!existing.image || !existing.image.startsWith('/uploads/')) {
+          patch.image = serviceData.image;
+        }
+        if (!existing.heroImage || !existing.heroImage.startsWith('/uploads/')) {
+          patch.heroImage = serviceData.heroImage;
+        }
+        if (Object.keys(patch).length > 0) {
+          await Service.updateOne({ _id: existing._id }, { $set: patch });
+        }
       }
     }
     console.log(`🌱 [Seeder] Seeded/Upgraded all default services with full interactive architecture schemas.`);
@@ -492,30 +501,155 @@ export const seedDefaultServices = async () => {
 };
 
 /**
- * Public: Get all active services
+ * Seed default sub-services idempotently (adds any missing sub-services by slug)
+ */
+export const seedDefaultSubServices = async () => {
+  try {
+    const existingSlugs = new Set(
+      (await SubService.find().select('slug').lean()).map((d) => d.slug)
+    );
+    const missing = SUB_SERVICES_SEED.filter((s) => !existingSlugs.has(s.slug));
+    if (missing.length > 0) {
+      await SubService.insertMany(missing, { ordered: false });
+      console.log(`🌱 [Seeder] Seeded ${missing.length} sub-services into MongoDB.`);
+    }
+    for (const sub of SUB_SERVICES_SEED) {
+      if (sub.image && sub.image.startsWith('/images/services/cards/')) {
+        await SubService.updateOne(
+          {
+            slug: sub.slug,
+            $or: [
+              { image: '/images/ber_capabilities_mockup.webp' },
+              { image: '' },
+              { image: { $exists: false } },
+            ],
+          },
+          { $set: { image: sub.image, heroImage: sub.heroImage || sub.image } }
+        );
+      }
+    }
+  } catch (error) {
+    console.error('❌ [Seeder Error] Failed to seed sub-services:', error.message);
+  }
+};
+
+/**
+ * Public: Get all active services (with lightweight subServices list attached)
  * GET /api/v1/services
  */
 export const getPublicServices = async (req, res, next) => {
   try {
-    const services = await Service.find({ isActive: true }).sort({ order: 1, createdAt: 1 });
-    return apiResponse.success(res, { services }, 'Services fetched successfully');
+    const [services, subServices] = await Promise.all([
+      Service.find({ isActive: true }).sort({ order: 1, createdAt: 1 }).lean(),
+      SubService.find({ isActive: true })
+        .select('_id parentSlug slug title short badge order')
+        .sort({ order: 1, createdAt: 1 })
+        .lean(),
+    ]);
+
+    const subMap = new Map();
+    for (const sub of subServices) {
+      if (!subMap.has(sub.parentSlug)) subMap.set(sub.parentSlug, []);
+      subMap.get(sub.parentSlug).push(sub);
+    }
+
+    const enriched = services.map((s) => ({
+      ...s,
+      subServices: subMap.get(s.slug) || [],
+    }));
+
+    return apiResponse.success(res, { services: enriched }, 'Services fetched successfully');
   } catch (error) {
     next(error);
   }
 };
 
 /**
- * Public: Get single service by slug
+ * Public: Get single service by slug (also supports direct sub-service slug fallback)
  * GET /api/v1/services/:slug
  */
 export const getPublicServiceBySlug = async (req, res, next) => {
   try {
-    const { slug } = req.params;
-    const service = await Service.findOne({ slug: slug.toLowerCase(), isActive: true });
-    if (!service) {
-      return apiResponse.error(res, 'Service not found.', 404);
+    const slug = (req.params.slug || '').toLowerCase();
+    const service = await Service.findOne({ slug, isActive: true }).lean();
+
+    if (service) {
+      const subServices = await SubService.find({ parentSlug: service.slug, isActive: true })
+        .select('_id parentSlug slug title short badge order')
+        .sort({ order: 1, createdAt: 1 })
+        .lean();
+      return apiResponse.success(
+        res,
+        { service: { ...service, subServices } },
+        'Service retrieved successfully'
+      );
     }
-    return apiResponse.success(res, { service }, 'Service retrieved successfully');
+
+    // Fallback: check if slug belongs directly to a SubService
+    const subService = await SubService.findOne({ slug, isActive: true }).lean();
+    if (subService) {
+      const [parentService, siblingSubServices] = await Promise.all([
+        Service.findOne({ slug: subService.parentSlug, isActive: true })
+          .select('slug title')
+          .lean(),
+        SubService.find({ parentSlug: subService.parentSlug, isActive: true })
+          .select('_id parentSlug slug title short badge order')
+          .sort({ order: 1, createdAt: 1 })
+          .lean(),
+      ]);
+      return apiResponse.success(
+        res,
+        {
+          service: { ...subService, isSubService: true },
+          parentService,
+          siblingSubServices,
+        },
+        'Sub-service retrieved successfully'
+      );
+    }
+
+    return apiResponse.error(res, 'Service not found.', 404);
+  } catch (error) {
+    next(error);
+  }
+};
+
+/**
+ * Public: Get single sub-service by parentSlug and subSlug
+ * GET /api/v1/services/:parentSlug/:subSlug
+ */
+export const getPublicSubServiceBySlug = async (req, res, next) => {
+  try {
+    const parentSlug = (req.params.parentSlug || '').toLowerCase();
+    const subSlug = (req.params.subSlug || '').toLowerCase();
+
+    const subService = await SubService.findOne({
+      parentSlug,
+      slug: subSlug,
+      isActive: true,
+    }).lean();
+
+    if (!subService) {
+      return apiResponse.error(res, 'Sub-service not found.', 404);
+    }
+
+    const [parentService, siblingSubServices] = await Promise.all([
+      Service.findOne({ slug: parentSlug, isActive: true }).select('slug title').lean(),
+      SubService.find({ parentSlug, isActive: true })
+        .select('_id parentSlug slug title short badge order')
+        .sort({ order: 1, createdAt: 1 })
+        .lean(),
+    ]);
+
+    return apiResponse.success(
+      res,
+      {
+        service: { ...subService, isSubService: true },
+        parentService,
+        siblingSubServices,
+      },
+      'Sub-service retrieved successfully'
+    );
   } catch (error) {
     next(error);
   }
@@ -634,6 +768,83 @@ export const uploadServiceImageHandler = async (req, res, next) => {
       'Service image uploaded successfully',
       201
     );
+  } catch (error) {
+    next(error);
+  }
+};
+
+// =========================================================================
+// ADMIN SUB-SERVICES CRUD
+// =========================================================================
+
+export const getAdminSubServices = async (req, res, next) => {
+  try {
+    const filter = req.query.parentSlug ? { parentSlug: req.query.parentSlug.toLowerCase() } : {};
+    const subServices = await SubService.find(filter).sort({ parentSlug: 1, order: 1, createdAt: 1 });
+    return apiResponse.success(res, { subServices }, 'Admin sub-services fetched successfully');
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const createAdminSubService = async (req, res, next) => {
+  try {
+    const { parentSlug, slug, title } = req.body;
+    if (!parentSlug || !slug || !title) {
+      return apiResponse.error(res, 'parentSlug, slug, and title are required.', 400);
+    }
+    const cleanSlug = slug.toLowerCase().trim();
+    const existing = await SubService.findOne({ slug: cleanSlug });
+    if (existing) {
+      return apiResponse.error(res, `A sub-service with slug "${cleanSlug}" already exists.`, 400);
+    }
+    const created = await SubService.create({
+      ...req.body,
+      parentSlug: parentSlug.toLowerCase().trim(),
+      slug: cleanSlug,
+    });
+    return apiResponse.success(res, { subService: created }, 'Sub-service created successfully', 201);
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const updateAdminSubService = async (req, res, next) => {
+  try {
+    const { id } = req.params;
+    const updateData = { ...req.body };
+    if (updateData.slug) {
+      updateData.slug = updateData.slug.toLowerCase().trim();
+      const duplicate = await SubService.findOne({ slug: updateData.slug, _id: { $ne: id } });
+      if (duplicate) {
+        return apiResponse.error(res, `Slug "${updateData.slug}" is already in use.`, 400);
+      }
+    }
+    if (updateData.parentSlug) {
+      updateData.parentSlug = updateData.parentSlug.toLowerCase().trim();
+    }
+    const updated = await SubService.findByIdAndUpdate(
+      id,
+      { $set: updateData },
+      { returnDocument: 'after', runValidators: true }
+    );
+    if (!updated) {
+      return apiResponse.error(res, 'Sub-service not found.', 404);
+    }
+    return apiResponse.success(res, { subService: updated }, 'Sub-service updated successfully');
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const deleteAdminSubService = async (req, res, next) => {
+  try {
+    const { id } = req.params;
+    const deleted = await SubService.findByIdAndDelete(id);
+    if (!deleted) {
+      return apiResponse.error(res, 'Sub-service not found.', 404);
+    }
+    return apiResponse.success(res, { id }, 'Sub-service deleted successfully');
   } catch (error) {
     next(error);
   }

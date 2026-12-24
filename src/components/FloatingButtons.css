@@ -103,28 +103,28 @@
 
 /* --- 2. Scroll-To-Top Button (Right) --- */
 .fb--scrolltop {
-  background: linear-gradient(135deg, #20285b 0%, #0d163a 100%);
-  color: #ffffff;
-  border: 1.5px solid rgba(22, 161, 206, 0.38);
-  box-shadow: 0 8px 25px rgba(32, 40, 91, 0.35), 0 0 16px rgba(22, 161, 206, 0.15);
+  background: #1B2452;
+  color: #FFFFFF;
+  border: 1.5px solid #D5DFEA;
+  box-shadow: 0 8px 25px rgba(20, 27, 56, 0.22);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }
 
 .fb--scrolltop:hover {
   transform: scale(1.08) translateY(-3px);
-  border-color: #00d2ff;
-  background: linear-gradient(135deg, #1385ac 0%, #20285b 100%);
-  box-shadow: 0 12px 30px rgba(22, 161, 206, 0.45), 0 0 20px rgba(0, 210, 255, 0.3);
+  border-color: #1A7FA4;
+  background: #12183A;
+  box-shadow: 0 12px 30px rgba(53, 37, 30, 0.3);
 }
 
 .fb__scroll-icon {
-  color: #38bdf8;
+  color: #FFFFFF;
   transition: all 0.25s ease;
 }
 
 .fb--scrolltop:hover .fb__scroll-icon {
-  color: #ffffff;
+  color: #F4F7FA;
   transform: translateY(-2px);
 }
 
@@ -132,8 +132,8 @@
 .fb__tooltip {
   position: absolute;
   top: 50%;
-  background: #0e1738;
-  color: #ffffff;
+  background: #141B38;
+  color: #FFFFFF;
   padding: 6px 14px;
   border-radius: 20px;
   font-size: 0.78rem;

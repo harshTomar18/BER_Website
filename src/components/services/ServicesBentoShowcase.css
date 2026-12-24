@@ -1,0 +1,561 @@
+/* =====================================================
+   SERVICES BENTO SHOWCASE — WARM SAND & ESPRESSO THEME
+   Tokens:
+   --hero-bg #F4F7FA | --primary #1B2452 | --primary-hover #12183A
+   --heading #141B38 | --body-text #4A5568 | --accent #1A7FA4
+   --card-bg #FFFFFF | --border #D5DFEA | --white #FFFFFF
+   ===================================================== */
+
+.svb-section {
+  background: #F4F7FA;
+  padding: 20px 0 42px;
+}
+
+.svb-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 14px;
+  align-items: stretch;
+}
+
+/* ── Left Tall Card (Spans 2 Rows) ── */
+.svb-tall-card {
+  grid-row: 1 / span 2;
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #1B2452;
+  border: 1px solid #D5DFEA;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 20px 44px -20px rgba(20, 27, 56, 0.24);
+}
+
+.svb-tall-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.45;
+  transform: scale(1.03);
+}
+
+.svb-tall-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(20, 27, 56, 0.78) 0%,
+    rgba(27, 36, 82, 0.56) 48%,
+    rgba(20, 27, 56, 0.88) 100%
+  );
+}
+
+.svb-tall-content {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  padding: 24px 22px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.svb-tall-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #F4F7FA;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.svb-tall-title {
+  margin: 0 0 8px 0;
+  font-size: clamp(1.45rem, 2.05vw, 1.9rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: #FFFFFF !important;
+}
+
+.svb-tall-sub {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.82);
+  max-width: 310px;
+}
+
+.svb-tall-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.svb-trust-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.svb-avatar-stack {
+  display: flex;
+  align-items: center;
+}
+
+.svb-avatar-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #FFFFFF;
+  border: 2px solid #FFFFFF;
+  margin-left: -8px;
+}
+
+.svb-avatar-dot:first-child {
+  margin-left: 0;
+}
+
+.svb-trust-text {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.svb-tall-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.svb-tall-cta {
+  display: block;
+  text-align: center;
+  text-decoration: none;
+  width: 100%;
+  padding: 12px 18px;
+  border-radius: 999px;
+  border: none;
+  background: #FFFFFF;
+  color: #141B38;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.svb-tall-cta:hover {
+  background: #1A7FA4;
+  color: #FFFFFF;
+  transform: translateY(-2px);
+}
+
+.svb-tall-cta-outline {
+  width: 100%;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.svb-tall-cta-outline:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: #FFFFFF;
+}
+
+/* ── Standard Right 4 Bento Cards ── */
+.svb-card {
+  background: #FFFFFF;
+  border: 1px solid #D5DFEA;
+  border-radius: 18px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  box-shadow: 0 10px 26px -14px rgba(20, 27, 56, 0.08);
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.svb-card:hover {
+  border-color: #1A7FA4;
+}
+
+.svb-card-body {
+  padding: 0 2px 2px;
+}
+
+.svb-card-title {
+  margin: 0 0 4px 0;
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: #141B38;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+
+.svb-card-desc {
+  margin: 0;
+  font-size: 0.81rem;
+  line-height: 1.48;
+  color: #4A5568;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Card 2: Dual Media */
+.svb-dual-media {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.svb-card--link {
+  text-decoration: none;
+  color: inherit;
+}
+
+.svb-card-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.svb-card-arrow {
+  color: #1A7FA4;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.svb-card--link:hover .svb-card-arrow {
+  transform: translate(2px, -2px);
+}
+
+.svb-dual-tile {
+  position: relative;
+  background: #F4F7FA;
+  border: 1px solid #D5DFEA;
+  border-radius: 14px;
+  height: 148px;
+  padding: 12px 12px 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  text-decoration: none;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.svb-dual-tag {
+  position: absolute;
+  bottom: 7px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(250, 247, 243, 0.92);
+  border: 1px solid #D5DFEA;
+  color: #141B38;
+  font-size: 0.68rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.svb-dual-tile:hover {
+  transform: translateY(-2px);
+  border-color: #1A7FA4;
+}
+
+.svb-dual-tile img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+/* Card 3: Gauge */
+.svb-card--gauge {
+  justify-content: space-between;
+}
+
+.svb-gauge-wrap {
+  position: relative;
+  padding: 6px 10px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.svb-gauge-svg {
+  width: 100%;
+  max-width: 165px;
+  height: auto;
+  display: block;
+}
+
+.svb-gauge-val {
+  margin-top: -34px;
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: #141B38;
+  letter-spacing: -0.03em;
+}
+
+.svb-gauge-labels {
+  width: 100%;
+  max-width: 165px;
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: #4A5568;
+}
+
+/* Card 4: Stacked Checklist Rows (All 7 Services) */
+.svb-stack-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.svb-stack-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  background: #FFFFFF;
+  border: 1px solid #D5DFEA;
+  border-radius: 12px;
+  text-decoration: none;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.svb-stack-row:hover {
+  border-color: #1A7FA4;
+  transform: translateX(2px);
+}
+
+.svb-stack-thumb {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  object-fit: contain;
+  background: #F4F7FA;
+  padding: 3px;
+  flex-shrink: 0;
+}
+
+.svb-stack-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.svb-stack-name {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #141B38;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.svb-stack-meta {
+  font-size: 0.7rem;
+  color: #4A5568;
+  margin-top: 1px;
+}
+
+.svb-stack-check {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #1B2452;
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Card 5: Wide Visual + Status Pill */
+.svb-wide-media {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 126px;
+  border-radius: 12px;
+  background: #F4F7FA;
+  border: 1px solid #D5DFEA;
+  padding: 10px;
+  overflow: hidden;
+  text-decoration: none;
+}
+
+.svb-wide-media img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.svb-live-pill {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(250, 247, 243, 0.94);
+  border: 1px solid #D5DFEA;
+  color: #141B38;
+  font-size: 0.72rem;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(20, 27, 56, 0.08);
+}
+
+.svb-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #1A7FA4;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1080px) {
+  .svb-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .svb-tall-card {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    min-height: 360px;
+  }
+}
+
+@media (max-width: 640px) {
+  .svb-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .svb-tall-card {
+    grid-column: auto;
+    min-height: 380px;
+  }
+}
+
+/* ── Bottom Row for Boxes 6 & 7 (One Service Per Box) ── */
+.svb-bottom-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.svb-card--wide {
+  flex-direction: row;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+}
+
+.svb-wide-thumb {
+  width: 112px;
+  height: 112px;
+  border-radius: 14px;
+  background: #F4F7FA;
+  border: 1px solid #D5DFEA;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.svb-wide-thumb img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.svb-wide-content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.svb-wide-eyebrow {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #1A7FA4;
+}
+
+.svb-wide-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.svb-wide-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #F4F7FA;
+  border: 1px solid #D5DFEA;
+  color: #141B38;
+  font-size: 0.72rem;
+  font-weight: 500;
+}
+
+@media (max-width: 960px) {
+  .svb-bottom-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .svb-card--wide {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .svb-wide-thumb {
+    width: 100%;
+    height: 160px;
+  }
+}

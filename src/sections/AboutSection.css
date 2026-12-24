@@ -5,7 +5,7 @@
 
 .ab-section {
   position: relative;
-  /* background-color: #f4f8fd;
+  /* background-color: #F4F7FA;
   background-image: url('/images/Background.png'); */
   background-size: cover;
   background-position: center top;
@@ -99,9 +99,9 @@
 .ab-badge-dot {
   width: 8px;
   height: 8px;
-  background-color: #1385ac;
+  background-color: #1A7FA4;
   border-radius: 50%;
-  box-shadow: 0 0 8px rgba(19, 133, 172, 0.5);
+  box-shadow: 0 0 8px rgba(26, 127, 164, 0.5);
   animation: badge-pulse 2.2s infinite;
 }
 
@@ -109,19 +109,19 @@
   0% {
     transform: scale(0.9);
     opacity: 0.8;
-    box-shadow: 0 0 4px rgba(19, 133, 172, 0.4);
+    box-shadow: 0 0 4px rgba(26, 127, 164, 0.4);
   }
 
   50% {
     transform: scale(1.25);
     opacity: 1;
-    box-shadow: 0 0 10px rgba(19, 133, 172, 0.8);
+    box-shadow: 0 0 10px rgba(26, 127, 164, 0.8);
   }
 
   100% {
     transform: scale(0.9);
     opacity: 0.8;
-    box-shadow: 0 0 4px rgba(19, 133, 172, 0.4);
+    box-shadow: 0 0 4px rgba(26, 127, 164, 0.4);
   }
 }
 
@@ -131,19 +131,19 @@
   font-size: clamp(2.3rem, 4vw, 3.4rem);
   font-weight: 700;
   line-height: 1.18;
-  color: #20285b;
+  color: #1B2452;
   letter-spacing: -0.015em;
   margin: 0 0 22px 0;
 }
 
 .ab-title-block {
   display: block;
-  color: #20285b;
+  color: #1B2452;
 }
 
 .ab-title-accent {
   display: block;
-  color: #1385ac;
+  color: #1A7FA4;
   font-weight: 700;
 }
 
@@ -173,16 +173,16 @@
   font-size: 0.98rem;
   font-weight: 600;
   color: #ffffff !important;
-  background: linear-gradient(135deg, #1385ac 0%, #20285b 100%);
+  background: linear-gradient(135deg, #1A7FA4 0%, #1B2452 100%);
   border-radius: 50px;
-  box-shadow: 0 10px 26px rgba(19, 133, 172, 0.38);
+  box-shadow: 0 10px 26px rgba(26, 127, 164, 0.38);
   transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
   cursor: pointer;
   border: none;
 }
 
 .ab-btn-primary:hover {
-  background: linear-gradient(135deg, #16a1ce 0%, #141a3d 100%);
+  background: linear-gradient(135deg, #1A7FA4 0%, #141B38 100%);
   transform: translateY(-2px);
   box-shadow: 0 14px 32px rgba(0, 98, 255, 0.5);
 }
@@ -225,19 +225,19 @@
 
 .ab-play-icon {
   margin-left: 2px;
-  color: #1385ac;
+  color: #1A7FA4;
   transition: transform 0.25s ease;
 }
 
 .ab-btn-secondary:hover .ab-play-circle {
   background: #f0f8fb;
-  border-color: #1385ac;
+  border-color: #1A7FA4;
   transform: scale(1.06);
-  box-shadow: 0 8px 20px rgba(19, 133, 172, 0.18);
+  box-shadow: 0 8px 20px rgba(26, 127, 164, 0.18);
 }
 
 .ab-btn-secondary:hover {
-  color: #1385ac;
+  color: #1A7FA4;
 }
 
 /* -----------------------------------------------------
@@ -257,7 +257,7 @@
   max-width: 520px;
   border-radius: 24px;
   overflow: hidden;
-  box-shadow: 0 20px 50px rgba(11, 30, 74, 0.12), 0 4px 12px rgba(19, 133, 172, 0.08);
+  box-shadow: 0 20px 50px rgba(11, 30, 74, 0.12), 0 4px 12px rgba(26, 127, 164, 0.08);
   border: 1px solid rgba(215, 232, 255, 0.9);
   background: rgba(255, 255, 255, 0.85);
   backdrop-filter: blur(12px);
@@ -289,7 +289,7 @@
   transform: translate(-50%, -50%);
   width: 90%;
   height: 90%;
-  background: radial-gradient(circle, rgba(22, 161, 206, 0.18) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(26, 127, 164, 0.18) 0%, transparent 70%);
   pointer-events: none;
   z-index: 0;
 }
@@ -306,7 +306,7 @@
   border-radius: 22px;
   box-shadow:
     0 16px 45px rgba(11, 30, 74, 0.05),
-    0 2px 6px rgba(19, 133, 172, 0.03);
+    0 2px 6px rgba(26, 127, 164, 0.03);
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   padding: 26px 36px;
@@ -338,13 +338,13 @@
   height: 48px;
   border-radius: 14px;
   background: linear-gradient(135deg, #f0f8fb 0%, #e0f2f7 100%);
-  border: 1px solid rgba(19, 133, 172, 0.2);
+  border: 1px solid rgba(26, 127, 164, 0.2);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #1385ac;
+  color: #1A7FA4;
   box-shadow:
-    0 4px 12px rgba(19, 133, 172, 0.08),
+    0 4px 12px rgba(26, 127, 164, 0.08),
     inset 0 1px 2px rgba(255, 255, 255, 0.9);
   flex-shrink: 0;
 }

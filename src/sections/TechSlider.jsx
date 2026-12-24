@@ -96,19 +96,6 @@ export default function TechSlider() {
 
   return (
     <section className="section tech-marquee-section">
-      {/* Neo-Glass Background Lighting & Floating Orbs (Contained) */}
-      <div className="tm-bg-decor" aria-hidden="true">
-        <div className="tm-bg-glow tm-bg-glow--left"></div>
-        <div className="tm-bg-glow tm-bg-glow--right"></div>
-        <div className="tm-bg-wave-line tm-bg-wave-line--1"></div>
-        <div className="tm-bg-wave-line tm-bg-wave-line--2"></div>
-        <div className="tm-glass-cube tm-glass-cube--1"></div>
-        <div className="tm-glass-cube tm-glass-cube--2"></div>
-        <div className="tm-glass-cube tm-glass-cube--3"></div>
-        <div className="tm-glass-orb tm-glass-orb--1"></div>
-        <div className="tm-glass-orb tm-glass-orb--2"></div>
-      </div>
-
       <div className="container">
         {/* Section Heading */}
         {(eyebrow || title) && (

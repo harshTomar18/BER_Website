@@ -25,6 +25,7 @@ import {
   Award
 } from 'lucide-react';
 import AdminLayout from '../components/AdminLayout';
+import AdminSubServicesPanel from '../components/AdminSubServicesPanel';
 import { serviceApi } from '../../api';
 import '../styles/AdminServicesManager.css';
 
@@ -154,10 +155,25 @@ const BLANK_SERVICE = {
   },
   capabilities: [],
   points: [],
+  metaTitle: '',
+  metaDescription: '',
+  keywords: [],
+  industries: [
+    'SaaS & B2B Technology',
+    'D2C & Retail eCommerce',
+    'Healthcare & Clinics',
+    'FinTech & Financial Services',
+    'Education & EdTech',
+    'Real Estate & PropTech',
+    'Logistics & Supply Chain',
+    'FMCG & Manufacturing',
+  ],
+  faqs: [],
   isActive: true,
 };
 
 export default function AdminServicesManager() {
+  const [managerMode, setManagerMode] = useState('categories'); // 'categories' | 'subservices'
   const [services, setServices] = useState([]);
   const [selectedServiceId, setSelectedServiceId] = useState(null);
   const [activeSubTab, setActiveSubTab] = useState('basic'); // 'basic' | 'overview' | 'showcase' | 'deliverables' | 'techProcess' | 'benefitsGuarantees' | 'media'
@@ -623,9 +639,27 @@ export default function AdminServicesManager() {
           </div>
 
           <div className="asm-header-actions">
-            {formData.slug && (
+            <div style={{ display: 'inline-flex', background: '#f1f5f9', padding: 4, borderRadius: 10, border: '1px solid #cbd5e1' }}>
+              <button
+                type="button"
+                className={`asm-tab ${managerMode === 'categories' ? 'is-active' : ''}`}
+                style={{ padding: '6px 14px', borderRadius: 8 }}
+                onClick={() => setManagerMode('categories')}
+              >
+                Main Categories ({services.length})
+              </button>
+              <button
+                type="button"
+                className={`asm-tab ${managerMode === 'subservices' ? 'is-active' : ''}`}
+                style={{ padding: '6px 14px', borderRadius: 8 }}
+                onClick={() => setManagerMode('subservices')}
+              >
+                Sub-Services (36)
+              </button>
+            </div>
+            {managerMode === 'categories' && formData.slug && (
               <Link
-                to={`/services-we-provide/${formData.slug}`}
+                to={`/services/${formData.slug}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="asm-btn-secondary"
@@ -635,7 +669,7 @@ export default function AdminServicesManager() {
               </Link>
             )}
 
-            {selectedServiceId !== 'new' && (
+            {managerMode === 'categories' && selectedServiceId !== 'new' && (
               <button
                 type="button"
                 className="asm-btn-danger"
@@ -647,15 +681,17 @@ export default function AdminServicesManager() {
               </button>
             )}
 
-            <button
-              type="button"
-              className="asm-btn-primary"
-              onClick={handleSave}
-              disabled={saving || loading}
-            >
-              {saving ? <div className="asm-spinner"></div> : <Save size={16} />}
-              <span>{selectedServiceId === 'new' ? 'Create Service' : 'Save Service'}</span>
-            </button>
+            {managerMode === 'categories' && (
+              <button
+                type="button"
+                className="asm-btn-primary"
+                onClick={handleSave}
+                disabled={saving || loading}
+              >
+                {saving ? <div className="asm-spinner"></div> : <Save size={16} />}
+                <span>{selectedServiceId === 'new' ? 'Create Service' : 'Save Service'}</span>
+              </button>
+            )}
           </div>
         </div>
 
@@ -686,6 +722,10 @@ export default function AdminServicesManager() {
           </div>
         )}
 
+        {managerMode === 'subservices' ? (
+          <AdminSubServicesPanel parentServices={services} />
+        ) : (
+        <>
         {/* 1. HORIZONTAL SERVICES TABS SELECTOR */}
         <div className="asm-service-tabs-wrap">
           <div className="asm-service-tabs">
@@ -882,11 +922,124 @@ export default function AdminServicesManager() {
                   <div className="asm-field">
                     <label className="asm-label">Short Description (Card teaser)</label>
                     <textarea
-                      className="asm-textarea"
-                      placeholder="Brief 1-2 sentence description..."
-                      value={formData.short}
+                      rows="2"
+                      className="asm-input"
+                      placeholder="Short summary..."
+                      value={formData.short || ''}
                       onChange={(e) => setFormData({ ...formData, short: e.target.value })}
                     />
+                  </div>
+
+                  <div className="asm-row-2">
+                    <div className="asm-field">
+                      <label className="asm-label">SEO Meta Title</label>
+                      <input
+                        type="text"
+                        className="asm-input"
+                        placeholder="e.g. Website Designing & Development | BER Services"
+                        value={formData.metaTitle || ''}
+                        onChange={(e) => setFormData({ ...formData, metaTitle: e.target.value })}
+                      />
+                    </div>
+                    <div className="asm-field">
+                      <label className="asm-label">SEO Keywords (comma-separated)</label>
+                      <input
+                        type="text"
+                        className="asm-input"
+                        placeholder="e.g. web development, react agency, custom websites"
+                        value={Array.isArray(formData.keywords) ? formData.keywords.join(', ') : ''}
+                        onChange={(e) =>
+                          setFormData({
+                            ...formData,
+                            keywords: e.target.value.split(',').map((k) => k.trim()).filter(Boolean),
+                          })
+                        }
+                      />
+                    </div>
+                  </div>
+
+                  <div className="asm-field">
+                    <label className="asm-label">SEO Meta Description</label>
+                    <textarea
+                      rows="2"
+                      className="asm-input"
+                      placeholder="140-160 char SEO description..."
+                      value={formData.metaDescription || ''}
+                      onChange={(e) => setFormData({ ...formData, metaDescription: e.target.value })}
+                    />
+                  </div>
+
+                  <div className="asm-field">
+                    <label className="asm-label">Industries We Serve (comma-separated)</label>
+                    <input
+                      type="text"
+                      className="asm-input"
+                      placeholder="SaaS & B2B Technology, D2C & Retail eCommerce, Healthcare..."
+                      value={Array.isArray(formData.industries) ? formData.industries.join(', ') : ''}
+                      onChange={(e) =>
+                        setFormData({
+                          ...formData,
+                          industries: e.target.value.split(',').map((i) => i.trim()).filter(Boolean),
+                        })
+                      }
+                    />
+                  </div>
+
+                  <div className="asm-field">
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
+                      <label className="asm-label" style={{ margin: 0 }}>Category FAQs</label>
+                      <button
+                        type="button"
+                        className="asm-btn-secondary"
+                        onClick={() =>
+                          setFormData((prev) => ({
+                            ...prev,
+                            faqs: [...(prev.faqs || []), { q: '', a: '' }],
+                          }))
+                        }
+                      >
+                        + Add FAQ
+                      </button>
+                    </div>
+                    {(formData.faqs || []).map((f, idx) => (
+                      <div key={idx} style={{ border: '1px solid #e2e8f0', borderRadius: 10, padding: 10, marginBottom: 8 }}>
+                        <div style={{ display: 'flex', gap: 8, marginBottom: 6 }}>
+                          <input
+                            className="asm-input"
+                            placeholder="Question"
+                            value={f.q}
+                            onChange={(e) => {
+                              const faqs = [...(formData.faqs || [])];
+                              faqs[idx] = { ...faqs[idx], q: e.target.value };
+                              setFormData({ ...formData, faqs });
+                            }}
+                          />
+                          <button
+                            type="button"
+                            className="asm-btn-danger"
+                            onClick={() =>
+                              setFormData({
+                                ...formData,
+                                faqs: (formData.faqs || []).filter((_, i) => i !== idx),
+                              })
+                            }
+                          >
+                            <Trash2 size={14} />
+                          </button>
+                        </div>
+                        <textarea
+                          rows="2"
+                          className="asm-input"
+                          placeholder="Answer"
+                          value={f.a}
+                          onChange={(e) => {
+                            const faqs = [...(formData.faqs || [])];
+                            faqs[idx] = { ...faqs[idx], a: e.target.value };
+                            setFormData({ ...formData, faqs });
+                          }}
+                        />
+                      </div>
+                    ))}
                   </div>
 
                   <div className="asm-row-2">
@@ -2362,6 +2515,8 @@ export default function AdminServicesManager() {
               </div>
             )}
           </form>
+        )}
+        </>
         )}
       </div>
     </AdminLayout>

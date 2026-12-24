@@ -44,7 +44,8 @@ export default function AdminSidebar({
     location.pathname.startsWith('/admin/portfolio') ||
     location.pathname.startsWith('/admin/faqs') ||
     location.pathname.startsWith('/admin/seo') ||
-    location.pathname.startsWith('/admin/scripts')
+    location.pathname.startsWith('/admin/scripts') ||
+    location.pathname.startsWith('/admin/festive')
   );
 
   const handleLogout = () => {
@@ -118,6 +119,12 @@ export default function AdminSidebar({
       label: 'Tracking & GTM Scripts',
       icon: Code,
       path: '/admin/seo/scripts',
+    },
+    {
+      id: 'festive',
+      label: 'Festive & Seasonal',
+      icon: Sparkles,
+      path: '/admin/festive',
     },
   ];
 

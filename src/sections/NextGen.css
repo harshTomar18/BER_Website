@@ -1,5 +1,5 @@
 .ng {
-  background: linear-gradient(135deg, #0e1738 0%, #172b5c 55%, #1385ac 100%);
+  background: linear-gradient(135deg, #141B38 0%, #172b5c 55%, #1A7FA4 100%);
   padding: 72px 0;
   position: relative;
   overflow: hidden;
@@ -14,7 +14,7 @@
   width: 480px;
   height: 480px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(22, 161, 206, 0.22) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(26, 127, 164, 0.22) 0%, transparent 70%);
   filter: blur(80px);
   pointer-events: none;
 }

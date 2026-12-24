@@ -37,7 +37,7 @@ function getFontSize(font) {
   return match ? parseInt(match[1], 10) : 42;
 }
 
-function createTextTexture(gl, text, font = '700 42px "Poppins", sans-serif', color = '#20285b') {
+function createTextTexture(gl, text, font = '700 42px "Inter Tight", sans-serif', color = '#141B38') {
   const canvas = document.createElement('canvas');
   const context = canvas.getContext('2d');
   if (!context) throw new Error('Could not get 2d context');
@@ -66,7 +66,7 @@ function createTextTexture(gl, text, font = '700 42px "Poppins", sans-serif', co
 }
 
 class Title {
-  constructor({ gl, plane, renderer, text, textColor = '#20285b', font = '700 42px "Poppins", sans-serif' }) {
+  constructor({ gl, plane, renderer, text, textColor = '#141B38', font = '700 42px "Inter Tight", sans-serif' }) {
     autoBind(this);
     this.gl = gl;
     this.plane = plane;
@@ -620,7 +620,7 @@ export const CircularGallery = forwardRef(function CircularGallery(
   {
     items,
     bend = 3,
-    textColor = '#20285b',
+    textColor = '#141B38',
     borderRadius = 0.08,
     font = '700 42px "Poppins", sans-serif',
     scrollSpeed = 2,

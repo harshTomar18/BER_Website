@@ -60,24 +60,46 @@ export function NewsCard({ post }) {
   );
 }
 
+const NEWS_CACHE_KEY = 'ber_db_news_v1';
+
+const readCachedNews = () => {
+  try {
+    const raw = localStorage.getItem(NEWS_CACHE_KEY);
+    const parsed = raw ? JSON.parse(raw) : null;
+    return Array.isArray(parsed) && parsed.length > 0 ? parsed : null;
+  } catch {
+    return null;
+  }
+};
+
 export default function NewsSection() {
-  const [posts, setPosts] = useState(news.posts || []);
+  const [posts, setPosts] = useState(() => readCachedNews() || []);
 
   useEffect(() => {
+    let mounted = true;
     const fetchLatest = async () => {
       try {
         const res = await blogApi.getPublicBlogs({ limit: 3 });
-        if (res.success && res.data?.blogs && res.data.blogs.length > 0) {
+        if (mounted && res.success && res.data?.blogs && res.data.blogs.length > 0) {
           setPosts(res.data.blogs);
+          try {
+            localStorage.setItem(NEWS_CACHE_KEY, JSON.stringify(res.data.blogs));
+          } catch {}
+        } else if (mounted) {
+          setPosts((prev) => (prev.length > 0 ? prev : news.posts || []));
         }
       } catch (err) {
-        // Soft fallback to siteConfig if offline
         console.error('Failed to load dynamic news section:', err);
+        if (mounted) {
+          setPosts((prev) => (prev.length > 0 ? prev : news.posts || []));
+        }
       }
     };
 
-    const timer = setTimeout(fetchLatest, 1000);
-    return () => clearTimeout(timer);
+    fetchLatest();
+    return () => {
+      mounted = false;
+    };
   }, []);
 
   return (

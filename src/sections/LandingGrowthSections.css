@@ -1,0 +1,418 @@
+/* =====================================================
+   LANDING GROWTH SECTIONS — WARM SAND & ESPRESSO THEME
+   Tokens:
+   --sand #F4F7FA | --card #FFFFFF | --primary #1B2452
+   --heading #141B38 | --body #4A5568 | --accent #1A7FA4 | --border #D5DFEA
+   ===================================================== */
+
+.lgs-section {
+  background: #F4F7FA;
+  padding: 76px 0;
+  border-top: 1px solid #D5DFEA;
+}
+
+.lgs-section--alt {
+  background: #EBF0F6;
+}
+
+.lgs-section--engagement {
+  background: #F4F7FA;
+  color: #141B38;
+  border-top: 1px solid #D5DFEA;
+}
+
+.lgs-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+}
+
+.lgs-header-left {
+  max-width: 650px;
+}
+
+.lgs-eyebrow {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #1A7FA4;
+  margin-bottom: 10px;
+}
+
+.lgs-title {
+  margin: 0;
+  font-size: clamp(1.85rem, 3.2vw, 2.65rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: #141B38;
+}
+
+.lgs-section--engagement .lgs-title {
+  color: #141B38;
+}
+
+.lgs-sub {
+  margin: 12px 0 0;
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: #4A5568;
+  max-width: 560px;
+}
+
+.lgs-section--engagement .lgs-sub {
+  color: #4A5568;
+}
+
+/* ── 1. Workflow Section ── */
+.lgs-workflow-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.lgs-step-card {
+  background: #FFFFFF;
+  border: 1px solid #D5DFEA;
+  border-radius: 18px;
+  padding: 24px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.lgs-step-card:hover {
+  transform: translateY(-4px);
+  border-color: #1A7FA4;
+  box-shadow: 0 18px 36px -18px rgba(20, 27, 56, 0.18);
+}
+
+.lgs-step-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.lgs-step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #1B2452;
+  color: #FFFFFF;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.lgs-step-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #F4F7FA;
+  border: 1px solid #D5DFEA;
+  color: #1A7FA4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lgs-step-title {
+  margin: 4px 0 0;
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: #141B38;
+  line-height: 1.3;
+}
+
+.lgs-step-desc {
+  margin: 0;
+  font-size: 0.87rem;
+  line-height: 1.58;
+  color: #4A5568;
+  flex: 1;
+}
+
+.lgs-step-deliverable {
+  padding-top: 12px;
+  border-top: 1px solid #EBF0F6;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #1A7FA4;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.lgs-sla-strip {
+  margin-top: 20px;
+  background: #1B2452;
+  color: #FFFFFF;
+  border-radius: 16px;
+  padding: 20px 26px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.lgs-sla-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-left: 16px;
+  border-left: 1px solid rgba(244, 247, 250, 0.2);
+}
+
+.lgs-sla-item:first-child {
+  padding-left: 0;
+  border-left: none;
+}
+
+.lgs-sla-val {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  letter-spacing: -0.02em;
+}
+
+.lgs-sla-lbl {
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: rgba(244, 247, 250, 0.75);
+}
+
+/* ── 2. Industries Section ── */
+.lgs-ind-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.lgs-ind-card {
+  background: #FFFFFF;
+  border: 1px solid #D5DFEA;
+  border-radius: 18px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: border-color 0.22s ease, transform 0.22s ease;
+}
+
+.lgs-ind-card:hover {
+  border-color: #1A7FA4;
+  transform: translateY(-3px);
+}
+
+.lgs-ind-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.lgs-ind-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: #F4F7FA;
+  border: 1px solid #D5DFEA;
+  color: #1B2452;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.lgs-ind-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #141B38;
+}
+
+.lgs-ind-desc {
+  margin: 0;
+  font-size: 0.87rem;
+  line-height: 1.55;
+  color: #4A5568;
+}
+
+.lgs-ind-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.lgs-ind-tag {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #F4F7FA;
+  border: 1px solid #D5DFEA;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: #1B2452;
+}
+
+/* ── 3. Engagement Models Section ── */
+.lgs-eng-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.lgs-eng-card {
+  background: #FFFFFF !important;
+  border: 1px solid #D5DFEA !important;
+  border-radius: 20px;
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: 0 12px 30px -18px rgba(20, 27, 56, 0.14);
+  transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.lgs-eng-card--featured {
+  background: #FFFFFF !important;
+  border: 2px solid #1A7FA4 !important;
+  box-shadow: 0 22px 44px -20px rgba(27, 36, 82, 0.22);
+}
+
+.lgs-eng-card:hover {
+  border-color: #1A7FA4 !important;
+  transform: translateY(-4px);
+}
+
+.lgs-eng-badge {
+  align-self: flex-start;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: #F4F7FA !important;
+  border: 1px solid #D5DFEA !important;
+  color: #1B2452 !important;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.lgs-eng-card--featured .lgs-eng-badge {
+  background: #1B2452 !important;
+  border-color: #1B2452 !important;
+  color: #FFFFFF !important;
+}
+
+.lgs-eng-title {
+  margin: 0;
+  font-size: 1.22rem;
+  font-weight: 600;
+  color: #141B38 !important;
+}
+
+.lgs-eng-desc {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.58;
+  color: #4A5568 !important;
+}
+
+.lgs-eng-list {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 14px 0 0;
+  border-top: 1px solid #EBF0F6;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  flex: 1;
+}
+
+.lgs-eng-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: #141B38 !important;
+  line-height: 1.45;
+}
+
+.lgs-eng-list svg {
+  color: #1A7FA4 !important;
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.lgs-eng-btn {
+  margin-top: 8px;
+  width: 100%;
+  padding: 12px 18px;
+  border-radius: 999px;
+  border: 1px solid #1B2452 !important;
+  background: transparent !important;
+  color: #1B2452 !important;
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.lgs-eng-card--featured .lgs-eng-btn,
+.lgs-eng-btn:hover {
+  background: #1B2452 !important;
+  color: #FFFFFF !important;
+  border-color: #1B2452 !important;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+  .lgs-workflow-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .lgs-ind-grid,
+  .lgs-eng-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .lgs-sla-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .lgs-sla-item:nth-child(3) {
+    padding-left: 0;
+    border-left: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .lgs-section {
+    padding: 56px 0;
+  }
+  .lgs-workflow-grid,
+  .lgs-ind-grid,
+  .lgs-eng-grid,
+  .lgs-sla-strip {
+    grid-template-columns: 1fr;
+  }
+  .lgs-sla-item {
+    padding-left: 0;
+    border-left: none;
+    padding-top: 10px;
+    border-top: 1px solid rgba(244, 247, 250, 0.16);
+  }
+  .lgs-sla-item:first-child {
+    padding-top: 0;
+    border-top: none;
+  }
+}

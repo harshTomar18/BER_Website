@@ -40,6 +40,35 @@ export const serviceApi = {
   },
 
   /**
+   * Fetch a single active sub-service by parentSlug and subSlug
+   * @param {string} parentSlug
+   * @param {string} subSlug
+   */
+  async getPublicSubServiceBySlug(parentSlug, subSlug) {
+    return apiClient.get(`/api/v1/services/${parentSlug}/${subSlug}`);
+  },
+
+  /**
+   * Admin Sub-Services CRUD (Protected)
+   */
+  async getAdminSubServices(parentSlug = '') {
+    const q = parentSlug ? `?parentSlug=${encodeURIComponent(parentSlug)}` : '';
+    return apiClient.get(`/api/v1/services/admin/sub-services${q}`);
+  },
+
+  async createSubService(data) {
+    return apiClient.post('/api/v1/services/admin/sub-services', data);
+  },
+
+  async updateSubService(id, data) {
+    return apiClient.put(`/api/v1/services/admin/sub-services/${id}`, data);
+  },
+
+  async deleteSubService(id) {
+    return apiClient.delete(`/api/v1/services/admin/sub-services/${id}`);
+  },
+
+  /**
    * Fetch all services for admin management (Protected)
    */
   async getAdminServices() {

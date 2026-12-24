@@ -9,7 +9,7 @@ import { generateSitemapXml, seedDefaultSitemap } from './controllers/sitemap.co
 import { seedDefaultAdmin } from './controllers/auth.controller.js';
 import { seedDefaultHero } from './controllers/hero.controller.js';
 import { seedDefaultAbout } from './controllers/about.controller.js';
-import { seedDefaultServices } from './controllers/service.controller.js';
+import { seedDefaultServices, seedDefaultSubServices } from './controllers/service.controller.js';
 import { seedDefaultShowcase } from './controllers/showcase.controller.js';
 import { seedDefaultFaqs } from './controllers/faq.controller.js';
 import { seedDefaultSeo } from './controllers/seo.controller.js';
@@ -37,6 +37,7 @@ export const runInitialSeeds = async () => {
     await seedDefaultHero();
     await seedDefaultAbout();
     await seedDefaultServices();
+    await seedDefaultSubServices();
     await seedDefaultShowcase();
     await seedDefaultFaqs();
     await seedDefaultSeo();

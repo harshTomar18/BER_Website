@@ -2,6 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import Sitemap from '../models/Sitemap.model.js';
 import Service from '../models/Service.model.js';
+import SubService from '../models/SubService.model.js';
 import Blog from '../models/Blog.model.js';
 import Seo from '../models/Seo.model.js';
 import ApiResponse from '../utils/apiResponse.js';
@@ -75,6 +76,26 @@ export const syncDynamicSitemap = async () => {
           changefreq: 'weekly',
           isIncluded: true,
           lastmod: srv.updatedAt || new Date(),
+          isCustom: false,
+        });
+      }
+    }
+
+    // 2.5 Sync Active Sub-Services
+    const activeSubServices = await SubService.find({ isActive: { $ne: false } }).select('parentSlug slug title updatedAt');
+    for (const sub of activeSubServices) {
+      if (!sub.parentSlug || !sub.slug) continue;
+      const subPath = `/services-we-provide/${sub.parentSlug}/${sub.slug}`;
+      const exists = await Sitemap.findOne({ loc: subPath });
+      if (!exists) {
+        await Sitemap.create({
+          loc: subPath,
+          title: sub.title || `Service: ${sub.slug}`,
+          category: 'service',
+          priority: 0.85,
+          changefreq: 'weekly',
+          isIncluded: true,
+          lastmod: sub.updatedAt || new Date(),
           isCustom: false,
         });
       }
