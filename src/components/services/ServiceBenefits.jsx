@@ -1,4 +1,5 @@
 import React from 'react';
+import OdometerNumber from '../OdometerNumber';
 import './ServicesArchitecture.css';
 
 export default function ServiceBenefits({ header, benefits = [] }) {
@@ -16,7 +17,7 @@ export default function ServiceBenefits({ header, benefits = [] }) {
         <div className="svc-benefits-grid">
           {benefits.map((item, idx) => (
             <div key={idx} className="svc-benefit-card">
-              <div className="svc-benefit-card__val">{item.value}</div>
+              <div className="svc-benefit-card__val"><OdometerNumber value={item.value} /></div>
               <div className="svc-benefit-card__lbl">{item.label}</div>
               {item.desc && <p className="svc-benefit-card__desc">{item.desc}</p>}
             </div>

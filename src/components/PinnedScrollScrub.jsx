@@ -80,9 +80,9 @@ export default function PinnedScrollScrub({
         {
           num: '01',
           tag: 'Core Performance',
-          title: 'Sub-Second Global Edge Delivery',
-          desc: 'Engineered with micro-frontend hydration, automated asset compression, and edge CDN routing achieving sub-400ms TTFB worldwide.',
-          metric: 'Sub-400ms TTFB • 99/100 Lighthouse',
+          title: 'Global Edge CDN Delivery',
+          desc: 'Engineered with modular hydration, automated asset compression, and edge CDN routing for reliable worldwide performance.',
+          metric: 'Global Edge CDN • Clean Architecture',
           hudBadge: 'EDGE PERFORMANCE ENGINE',
           icon: 'Zap',
           image: (images && images[0]) || 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1400&q=85',

@@ -71,7 +71,7 @@ export const portfolioProjects = [
     client: 'Luxe Apparel Inc.',
     industry: 'Direct-to-Consumer Fashion',
     featured: true,
-    tagline: 'Sub-Second Next.js Headless Storefront Delivering 185% YoY Mobile Sales Acceleration.',
+    tagline: 'Next.js Headless Storefront Delivering 185% YoY Mobile Sales Acceleration.',
     overview: 'A hyper-fast international storefront integrating custom 3D garment lookbooks, multi-currency checkout, and bi-directional Shopify Plus inventory automation.',
     challenge: 'A slow legacy monolithic theme caused 65% mobile drop-offs during flash drops and peak festival discount campaigns, with average load times exceeding 5.4 seconds.',
     solution: 'Designed an ultra-responsive headless frontend on Next.js 14 and Tailwind, hooked into Shopify GraphQL APIs with global edge caching across 280+ Cloudflare PoPs.',
@@ -118,7 +118,7 @@ export const portfolioProjects = [
     metrics: [
       { value: '80+ Cities', label: 'Deployed Scale' },
       { value: '+210%', label: 'Enterprise Inquiries' },
-      { value: '0.5s', label: 'Page Load Speed' }
+      { value: '99/100', label: 'Lighthouse Performance' }
     ],
     techStack: [
       { name: 'React 18', color: '#61dafb' },
@@ -130,7 +130,7 @@ export const portfolioProjects = [
       'Interactive 3D visual intelligence capability map',
       'Enterprise government compliance certification portal',
       'Multi-lingual localization support (English, Arabic, Spanish)',
-      'Sub-second Core Web Vitals optimization'
+      'Core Web Vitals optimization'
     ],
     testimonial: {
       quote: 'BER Services captured the high-tech essence of our AI platforms with breathtaking digital execution.',
@@ -194,7 +194,7 @@ export const portfolioProjects = [
     metrics: [
       { value: '1,500+ Buses', label: 'Active Fleet Tracked' },
       { value: '-32%', label: 'Depot Energy Bills' },
-      { value: '100ms', label: 'IoT Stream Frequency' }
+      { value: 'Real-Time', label: 'IoT Telemetry Stream' }
     ],
     techStack: [
       { name: 'Flutter 3', color: '#02569b' },
@@ -232,7 +232,7 @@ export const portfolioProjects = [
     metrics: [
       { value: '50K+', label: 'Active App Users' },
       { value: '99.9%', label: 'Transaction Success' },
-      { value: '<100ms', label: 'Quote Stream Speed' }
+      { value: 'Live', label: 'Quote Data Stream' }
     ],
     techStack: [
       { name: 'Flutter 3', color: '#02569b' },
@@ -358,7 +358,7 @@ export const portfolioProjects = [
       'Interactive 360° virtual walkthrough engine',
       'Multi-currency property EMI & tax calculation matrix',
       'Direct WhatsApp VIP sales concierge routing',
-      'Sub-second mobile responsive performance'
+      'Mobile-first responsive performance'
     ],
     testimonial: {
       quote: 'The website closed multiple 8-figure penthouse sales from international buyers before construction was even finished.',

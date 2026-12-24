@@ -4,6 +4,7 @@ import { ArrowRight, Play, Code, Users, Zap, Star } from 'lucide-react';
 import Ber3DArtwork from '../components/Ber3DArtwork';
 import { useConsult } from '../context/ConsultContext';
 import { aboutApi } from '../api';
+import OdometerNumber from '../components/OdometerNumber';
 import './AboutSection.css';
 
 /**
@@ -165,7 +166,7 @@ export default function AboutSection() {
                   {renderStatIcon(stat.icon)}
                 </div>
                 <div className="ab-stat-meta">
-                  <span className="ab-stat-value">{stat.n || ''}</span>
+                  <span className="ab-stat-value"><OdometerNumber value={stat.n || ''} /></span>
                   <span className="ab-stat-label">{stat.l || ''}</span>
                 </div>
               </div>

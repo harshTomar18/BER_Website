@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowRight, Sparkles } from 'lucide-react';
 import ServiceBreadcrumb from './ServiceBreadcrumb';
+import OdometerNumber from '../OdometerNumber';
 import { useConsult } from '../../context/ConsultContext';
 import './ServicesArchitecture.css';
 
@@ -36,15 +37,15 @@ export default function ServicesHero({ totalCategories = 7, totalSubServices = 3
 
             <div className="svc-hero__metrics">
               <div>
-                <div className="svc-hero__metric-val">{totalCategories}</div>
+                <div className="svc-hero__metric-val"><OdometerNumber value={totalCategories} immediate /></div>
                 <div className="svc-hero__metric-lbl">Core Practices</div>
               </div>
               <div>
-                <div className="svc-hero__metric-val">{totalSubServices}</div>
+                <div className="svc-hero__metric-val"><OdometerNumber value={totalSubServices} immediate /></div>
                 <div className="svc-hero__metric-lbl">Specialized Solutions</div>
               </div>
               <div>
-                <div className="svc-hero__metric-val">500+</div>
+                <div className="svc-hero__metric-val"><OdometerNumber value="500+" immediate /></div>
                 <div className="svc-hero__metric-lbl">Projects Delivered</div>
               </div>
             </div>

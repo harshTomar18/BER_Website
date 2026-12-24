@@ -22,7 +22,7 @@ export const DEFAULT_PORTFOLIO_PROJECTS = [
     categoryLabel: 'eCommerce Stores',
     image: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=800&q=75',
     liveUrl: 'https://thebermedia.com/',
-    tagline: 'Sub-Second Next.js Headless Storefront Delivering 185% YoY Mobile Sales Acceleration.',
+    tagline: 'Next.js Headless Storefront Delivering 185% YoY Mobile Sales Acceleration.',
     industry: 'Direct-to-Consumer Fashion',
     featured: true,
     order: 2,

@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, Check } from 'lucide-react';
 import { useConsult } from '../../context/ConsultContext';
+import OdometerNumber from '../OdometerNumber';
 import { resolveMainServiceImage } from '../../utils/serviceImageMap';
 import './ServicesBentoShowcase.css';
 
@@ -187,7 +188,7 @@ export default function ServicesBentoShowcase({ services = [] }) {
                     strokeLinecap="round"
                   />
                 </svg>
-                <div className="svb-gauge-val">98%</div>
+                <div className="svb-gauge-val"><OdometerNumber value="98%" /></div>
                 <div className="svb-gauge-labels">
                   <span>Traffic</span>
                   <span>Conversion</span>

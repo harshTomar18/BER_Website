@@ -373,7 +373,7 @@ export default function ContactSection({
             </div>
             <div className="live-status-badge">
               <Clock size={14} />
-              <span>Avg. response under 2 hours</span>
+              <span>Dedicated Senior Support</span>
             </div>
           </div>
 

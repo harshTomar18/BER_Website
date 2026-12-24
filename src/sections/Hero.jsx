@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Play, Pause, Volume2, VolumeX, ArrowRight } from 'lucide-react';
 import { useConsult } from '../context/ConsultContext';
 import { heroApi } from '../api';
+import OdometerNumber from '../components/OdometerNumber';
 import './Hero.css';
 
 const defaultHeroConfig = {
@@ -339,7 +340,7 @@ export default function Hero() {
               <div className="ch-frame-stats">
                 {hero.stats.slice(0, 2).map((st, idx) => (
                   <div key={idx} className="ch-frame-stat">
-                    <span className="ch-stat-val">{st.value}</span>
+                    <span className="ch-stat-val"><OdometerNumber value={st.value} immediate /></span>
                     <span className="ch-stat-lbl">{st.label}</span>
                   </div>
                 ))}

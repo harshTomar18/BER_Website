@@ -10,6 +10,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import ServiceBreadcrumb from '../components/services/ServiceBreadcrumb';
+import OdometerNumber from '../components/OdometerNumber';
 import ServiceCTA from '../components/services/ServiceCTA';
 import NotFound from './NotFound';
 import { INDUSTRIES_DATA, getIndustryBySlug } from '../data/industriesData';
@@ -87,7 +88,7 @@ export default function IndustryDetail() {
                 <div className="svc-hero__metrics">
                   {industry.metrics.map((m) => (
                     <div key={m.label}>
-                      <div className="svc-hero__metric-val">{m.value}</div>
+                      <div className="svc-hero__metric-val"><OdometerNumber value={m.value} immediate /></div>
                       <div className="svc-hero__metric-lbl">{m.label}</div>
                     </div>
                   ))}
@@ -106,7 +107,7 @@ export default function IndustryDetail() {
                     <Sparkles size={15} />
                   </span>
                   <div>
-                    <div className="ind-float-chip__val">{industry.metrics[0].value}</div>
+                    <div className="ind-float-chip__val"><OdometerNumber value={industry.metrics[0].value} immediate /></div>
                     <div className="ind-float-chip__lbl">{industry.metrics[0].label}</div>
                   </div>
                 </div>
@@ -178,7 +179,7 @@ export default function IndustryDetail() {
                 <div className="ind-bento-tall__footer">
                   {industry.metrics?.[1] && (
                     <div className="ind-bento-tall__stat">
-                      <b>{industry.metrics[1].value}</b>
+                      <b><OdometerNumber value={industry.metrics[1].value} /></b>
                       <span>{industry.metrics[1].label}</span>
                     </div>
                   )}

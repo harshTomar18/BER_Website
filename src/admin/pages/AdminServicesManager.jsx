@@ -51,7 +51,7 @@ const BLANK_SERVICE = {
       {
         num: '01',
         tag: 'Core Performance',
-        title: 'Sub-Second Global Edge Delivery',
+        title: 'Global Edge CDN Delivery',
         desc: 'Engineered with micro-frontend hydration, automated asset compression, and edge CDN routing achieving sub-400ms TTFB worldwide.',
         metric: 'Sub-400ms TTFB • 99/100 Lighthouse',
         hudBadge: 'EDGE PERFORMANCE ENGINE',
@@ -2117,7 +2117,7 @@ export default function AdminServicesManager() {
                               <input
                                 type="text"
                                 className="asm-input"
-                                placeholder="e.g. <1.2s, 100%, 3.8x"
+                                placeholder="e.g. 99/100, 100%, 3.8x"
                                 value={b.value}
                                 onChange={(e) => handleBenefitChange(idx, 'value', e.target.value)}
                               />

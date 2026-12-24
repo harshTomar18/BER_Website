@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Building2 } from 'lucide-react';
 import ServiceBreadcrumb from '../components/services/ServiceBreadcrumb';
+import OdometerNumber from '../components/OdometerNumber';
 import ServiceCTA from '../components/services/ServiceCTA';
 import { INDUSTRIES_DATA } from '../data/industriesData';
 import { useConsult } from '../context/ConsultContext';
@@ -46,15 +47,15 @@ export default function Industries() {
 
               <div className="svc-hero__metrics">
                 <div>
-                  <div className="svc-hero__metric-val">{INDUSTRIES_DATA.length}</div>
+                  <div className="svc-hero__metric-val"><OdometerNumber value={INDUSTRIES_DATA.length} immediate /></div>
                   <div className="svc-hero__metric-lbl">Verticals Served</div>
                 </div>
                 <div>
-                  <div className="svc-hero__metric-val">500+</div>
+                  <div className="svc-hero__metric-val"><OdometerNumber value="500+" immediate /></div>
                   <div className="svc-hero__metric-lbl">Projects Delivered</div>
                 </div>
                 <div>
-                  <div className="svc-hero__metric-val">99.98%</div>
+                  <div className="svc-hero__metric-val"><OdometerNumber value="99.98%" immediate /></div>
                   <div className="svc-hero__metric-lbl">Platform Uptime</div>
                 </div>
               </div>

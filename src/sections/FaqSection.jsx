@@ -46,7 +46,7 @@ const PAGE_FALLBACK_FAQS = {
     },
     {
       q: "What is BER Services' core engineering philosophy and quality benchmark?",
-      a: 'We architect systems for high availability, zero bloat, sub-second latency, and measurable business ROI. Every release goes through automated regression suites, Core Web Vitals benchmarks, and OWASP security audits.',
+      a: 'We architect systems for high availability, zero bloat, clean latency, and measurable business ROI. Every release goes through automated regression suites, Core Web Vitals benchmarks, and OWASP security audits.',
       category: 'Philosophy',
     },
     {
@@ -100,7 +100,7 @@ const PAGE_FALLBACK_FAQS = {
     },
     {
       q: 'What measurable commercial ROI and performance benchmarks do your clients achieve?',
-      a: 'Our clients consistently see an average of 3.4x conversion uplift, 90+ Lighthouse performance scores, sub-second page loads, and 99.98% platform reliability under peak traffic.',
+      a: 'Our clients consistently see an average of 3.4x conversion uplift, 90+ Lighthouse performance scores, streamlined mobile UX, and 99.98% platform reliability under peak traffic.',
       category: 'Impact & ROI',
     },
   ],

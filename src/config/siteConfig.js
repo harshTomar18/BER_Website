@@ -86,7 +86,7 @@ export const services = [
       {
         icon: 'Zap',
         title: 'Core Web Vitals & Speed Optimization',
-        desc: 'Sub-second page rendering, asset compression, and clean code architectures benchmarked for perfect Lighthouse scores.'
+        desc: 'Optimized page rendering, asset compression, and clean code architectures benchmarked for perfect Lighthouse scores.'
       },
       {
         icon: 'Layers',
@@ -124,7 +124,7 @@ export const services = [
       { step: '04', title: 'Speed Audits, Security & Live Launch', desc: 'Rigorous staging quality assurance, Core Web Vitals benchmarking, SSL configuration, and seamless zero-downtime production deployment.' }
     ],
     benefits: [
-      { value: '<1.2s', label: 'Average Page Load', desc: 'Lightning-fast delivery keeping bounce rates near zero.' },
+      { value: '99/100', label: 'Core Web Vitals Focus', desc: 'Lightning-fast delivery keeping bounce rates near zero.' },
       { value: '100%', label: 'Mobile Optimized', desc: 'Flawless touch interactions on every phone and tablet.' },
       { value: '99.98%', label: 'Uptime Reliability', desc: 'Enterprise-grade hosting architecture built for high traffic.' },
       { value: '3x', label: 'Conversion Uplift', desc: 'Clear call-to-actions strategically placed to generate qualified leads.' }

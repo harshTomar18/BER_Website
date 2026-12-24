@@ -1,5 +1,6 @@
 import React from 'react';
 import { Compass, Layers, Code2, Rocket, CheckCircle2 } from 'lucide-react';
+import OdometerNumber from '../components/OdometerNumber';
 import './LandingGrowthSections.css';
 
 const WORKFLOW_STEPS = [
@@ -7,7 +8,7 @@ const WORKFLOW_STEPS = [
     num: '01',
     icon: Compass,
     title: 'Discovery & Technical Blueprint',
-    desc: 'We audit your business goals, user flows, SEO/ad targets, and system integrations to lock down a clear architecture and milestone plan within 48 hours.',
+    desc: 'We audit your business goals, user flows, SEO/ad targets, and system integrations to lock down a clear architecture and milestone plan.',
     deliverable: 'Architecture Spec & Fixed Roadmap',
   },
   {
@@ -34,7 +35,7 @@ const WORKFLOW_STEPS = [
 ];
 
 const SLA_METRICS = [
-  { value: '< 2 hrs', label: 'Engineering Desk Response' },
+  { value: 'Dedicated', label: 'Senior Engineering Desk' },
   { value: 'Weekly', label: 'Live Staging Demos' },
   { value: '100%', label: 'IP & Source Code Ownership' },
   { value: '99.98%', label: 'Uptime Reliability Target' },
@@ -79,7 +80,7 @@ export default function LandingWorkflow() {
         <div className="lgs-sla-strip">
           {SLA_METRICS.map((item) => (
             <div key={item.label} className="lgs-sla-item">
-              <span className="lgs-sla-val">{item.value}</span>
+              <span className="lgs-sla-val"><OdometerNumber value={item.value} /></span>
               <span className="lgs-sla-lbl">{item.label}</span>
             </div>
           ))}

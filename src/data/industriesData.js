@@ -12,7 +12,7 @@ export const INDUSTRIES_DATA = [
       'Custom healthcare websites, patient booking portals, EHR integrations, and HIPAA-conscious medical software development by BER Services.',
     image: '/images/services/inner/offline-mode-and-local-data-sync.jpg',
     metrics: [
-      { value: '< 1.2s', label: 'Mobile Patient Portal Load' },
+      { value: '99/100', label: 'Core Web Vitals Focus' },
       { value: '3.4×', label: 'Online Appointment Conversion' },
       { value: '99.98%', label: 'Clinical System Uptime' },
     ],
@@ -236,7 +236,7 @@ export const INDUSTRIES_DATA = [
     metrics: [
       { value: '256-bit', label: 'End-to-End Payload Encryption' },
       { value: '45%', label: 'Faster Digital KYC Completion' },
-      { value: '< 100ms', label: 'API Gateway Response Target' },
+      { value: '99.98%', label: 'API Gateway Availability' },
     ],
     challenges: [
       {
@@ -456,7 +456,7 @@ export const INDUSTRIES_DATA = [
       'Real estate websites, property search portals, AI lead qualification, and high-ROI buyer lead generation by BER Services.',
     image: '/images/services/inner/corporate-stationery-and-print-collateral.jpg',
     metrics: [
-      { value: '< 60s', label: 'AI WhatsApp Lead Response' },
+      { value: '24/7', label: 'AI WhatsApp Lead Qualification' },
       { value: '3.2×', label: 'Site-Visit Booking Rate' },
       { value: '40%', label: 'Lower Cost Per Qualified Lead' },
     ],
@@ -471,7 +471,7 @@ export const INDUSTRIES_DATA = [
       },
       {
         title: 'Delayed Follow-Ups After Ad Clicks',
-        desc: 'In real estate, response within 5 minutes wins the site visit. We wire instant WhatsApp + CRM triggers on every form.',
+        desc: 'In real estate, immediate engagement wins the site visit. We wire automated WhatsApp + CRM triggers on every form.',
       },
       {
         title: 'Lack of Visual Trust for Pre-Launch Projects',
@@ -605,7 +605,7 @@ export const INDUSTRIES_DATA = [
     image: '/images/services/inner/conversion-rate-optimization-cro.jpg',
     metrics: [
       { value: '+34%', label: 'Average Checkout Conversion Lift' },
-      { value: '< 1.5s', label: 'Mobile PDP Load Speed' },
+      { value: 'Mobile-First', label: 'Conversion-Ready PDP UX' },
       { value: '4.2×', label: 'Targeted Performance ROAS' },
     ],
     challenges: [
@@ -653,7 +653,7 @@ export const INDUSTRIES_DATA = [
     faqs: [
       {
         q: 'Should we choose Shopify, WooCommerce, or Custom Headless for our D2C brand?',
-        a: 'Shopify is ideal for rapid D2C scaling, WooCommerce offers zero platform transaction fees and full WordPress ownership, and Headless Next.js delivers sub-second speed for high-traffic catalogs. We help you pick the right fit.',
+        a: 'Shopify is ideal for rapid D2C scaling, WooCommerce offers zero platform transaction fees and full WordPress ownership, and Headless Next.js delivers decoupled performance for high-traffic catalogs. We help you pick the right fit.',
       },
       {
         q: 'Do you set up server-side tracking (Meta CAPI & GA4) for accurate ROAS?',

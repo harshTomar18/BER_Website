@@ -12,7 +12,7 @@ const AGENCY_PROCESS = [
   {
     step: '01',
     title: 'Discovery & Technical Scoping',
-    desc: 'We align on business goals, target users, SEO/ad objectives, and architectural constraints within 24 hours.',
+    desc: 'We align on business goals, target users, SEO/ad objectives, and architectural constraints with a clear milestone plan.',
   },
   {
     step: '02',

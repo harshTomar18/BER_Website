@@ -16,7 +16,7 @@ const buildCompleteServiceData = (base) => {
       {
         num: '01',
         tag: 'Core Performance',
-        title: 'Sub-Second Global Edge Delivery',
+        title: 'Global Edge CDN Delivery',
         desc: 'Engineered with micro-frontend hydration, automated asset compression, and edge CDN routing achieving sub-400ms TTFB worldwide.',
         metric: 'Sub-400ms TTFB • 99/100 Lighthouse',
         hudBadge: 'EDGE PERFORMANCE ENGINE',
@@ -153,7 +153,7 @@ const initialServices = [
     long: 'We design and develop custom, responsive and SEO-ready websites that represent your brand and convert visitors into customers. From planning and UI design to development, testing and launch, we handle the whole journey.',
     capabilities: [
       { icon: 'Layout', title: 'Custom UI/UX & Responsive Design', desc: 'Bespoke design systems and mobile-first responsive layouts that captivate audiences and maximize user engagement.' },
-      { icon: 'Zap', title: 'Core Web Vitals & Speed Optimization', desc: 'Sub-second page rendering, asset compression, and clean code architectures benchmarked for perfect Lighthouse scores.' },
+      { icon: 'Zap', title: 'Core Web Vitals & Speed Optimization', desc: 'Optimized page rendering, asset compression, and clean code architectures benchmarked for perfect Lighthouse scores.' },
       { icon: 'Layers', title: 'Headless CMS & Admin Portals', desc: 'Effortless content editing workflows with enterprise CMS platforms including WordPress, Strapi, and custom admin dashboards.' },
       { icon: 'Search', title: 'Technical SEO & Metadata Architecture', desc: 'Structured schema markup, semantic HTML5, and automated sitemaps built to dominate Google search rankings from day one.' },
       { icon: 'ShieldCheck', title: 'Enterprise Security & SSL Protocols', desc: 'Bank-grade SSL encryption, automated DDoS safeguards, and strict input sanitization preventing vulnerabilities.' },
@@ -174,7 +174,7 @@ const initialServices = [
       { step: '04', title: 'Speed Audits, Security & Live Launch', desc: 'Rigorous staging quality assurance, Core Web Vitals benchmarking, SSL configuration, and seamless zero-downtime production deployment.' },
     ],
     benefits: [
-      { value: '<1.2s', label: 'Average Page Load', desc: 'Lightning-fast delivery keeping bounce rates near zero.' },
+      { value: '99/100', label: 'Core Web Vitals Focus', desc: 'Lightning-fast delivery keeping bounce rates near zero.' },
       { value: '100%', label: 'Mobile Optimized', desc: 'Flawless touch interactions on every phone and tablet.' },
       { value: '99.9%', label: 'Uptime Reliability', desc: 'Enterprise-grade hosting architecture built for high traffic.' },
       { value: '3x', label: 'Conversion Uplift', desc: 'Clear call-to-actions strategically placed to generate qualified leads.' },
