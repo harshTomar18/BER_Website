@@ -12,6 +12,7 @@ import 'swiper/css/effect-coverflow';
 import SectionHeading from '../components/SectionHeading';
 import { homeServices } from '../config/siteConfig';
 import { serviceApi } from '../api';
+import { MAIN_SERVICE_IMAGE_MAP, resolveMainServiceImage } from '../utils/serviceImageMap';
 import './ServicesSection.css';
 
 /**
@@ -110,7 +111,8 @@ export default function ServicesSection({
   const galleryItems = useMemo(() => {
     return servicesList.map((s) => ({
       _id: s._id || s.slug,
-      image: s.galleryImage || s.image || s.heroImage || '',
+      image: resolveMainServiceImage(s),
+      fallbackImage: MAIN_SERVICE_IMAGE_MAP[s.slug] || '/images/services/cards/website-designing-development.jpg',
       text: s.galleryLabel || s.title || '',
       slug: s.slug || '',
       title: s.title || '',
@@ -234,6 +236,11 @@ export default function ServicesSection({
                             decoding="async"
                             width="450"
                             height="280"
+                            onError={(e) => {
+                              if (item.fallbackImage && e.currentTarget.src !== window.location.origin + item.fallbackImage) {
+                                e.currentTarget.src = item.fallbackImage;
+                              }
+                            }}
                           />
                         ) : (
                           <div className="svc-card-placeholder" />
