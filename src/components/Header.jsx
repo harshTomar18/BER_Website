@@ -308,14 +308,21 @@ export default function Header() {
                                   const svc = bySlug[slug];
                                   if (!svc) return null;
                                   const subs = getSubs(slug);
+                                  const isHighlighted = slug === 'hire-developers';
                                   return (
-                                    <div key={slug} className="hd__mega-group">
+                                    <div
+                                      key={slug}
+                                      className={`hd__mega-group ${isHighlighted ? 'hd__mega-group--highlight' : ''}`}
+                                    >
                                       <Link
                                         to={`/services/${slug}`}
-                                        className="hd__mega-heading"
+                                        className={`hd__mega-heading ${isHighlighted ? 'hd__mega-heading--highlight' : ''}`}
                                         onClick={close}
                                       >
-                                        {svc.title}
+                                        <span>{svc.title}</span>
+                                        {isHighlighted && (
+                                          <span className="hd__mega-badge">New</span>
+                                        )}
                                       </Link>
                                       <ul className="hd__mega-list">
                                         {subs.map((sub) => (

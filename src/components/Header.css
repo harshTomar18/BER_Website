@@ -433,6 +433,55 @@
   gap: 6px;
 }
 
+/* Highlighted Hire Developers group */
+.hd__mega-group--highlight {
+  background: linear-gradient(145deg, rgba(26, 127, 164, 0.11) 0%, rgba(27, 36, 82, 0.06) 100%);
+  border: 1.5px solid rgba(26, 127, 164, 0.42);
+  border-radius: 12px;
+  padding: 12px 13px;
+  margin: 0 -13px;
+  box-shadow: 0 8px 20px -8px rgba(26, 127, 164, 0.25);
+}
+
+.hd__mega-heading.hd__mega-heading--highlight {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: #0e5a78 !important;
+  border-bottom: 1.5px solid rgba(26, 127, 164, 0.35);
+  padding-bottom: 7px;
+  margin-bottom: 2px;
+}
+
+.hd__mega-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #1A7FA4 0%, #1B2452 100%);
+  color: #ffffff;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.hd__mega-group--highlight .hd__mega-list a {
+  color: #1B2452 !important;
+  font-weight: 600;
+  margin-left: -6px;
+  padding: 4px 6px;
+}
+
+.hd__mega-group--highlight .hd__mega-list a:hover {
+  background: rgba(26, 127, 164, 0.16);
+  color: #0e5a78 !important;
+}
+
 .hd__mega-heading {
   display: block;
   font-size: 0.88rem;
@@ -835,6 +884,10 @@
     white-space: normal;
     margin-left: 0;
     padding: 6px 8px;
+  }
+
+  .hd__mega-group--highlight {
+    margin: 0;
   }
 
   .hd__mega-grid {
