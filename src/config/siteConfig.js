@@ -979,6 +979,7 @@ export const formServices = [
   'Digital Marketing',
   'Branding & Graphic Design Services',
   'AI Automation Solutions',
+  'Hire Developers',
   'Others'
 ];
 

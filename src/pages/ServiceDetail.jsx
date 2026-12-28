@@ -19,7 +19,6 @@ import RelatedServices from '../components/services/RelatedServices';
 import ServiceFAQ from '../components/services/ServiceFAQ';
 import ServiceCTA from '../components/services/ServiceCTA';
 import PinnedImageSwap from '../components/PinnedImageSwap';
-import PinnedScrollScrub from '../components/PinnedScrollScrub';
 import FaqSection from '../sections/FaqSection';
 import { serviceApi } from '../api';
 import NotFound from './NotFound';
@@ -352,15 +351,6 @@ export default function ServiceDetail() {
             </div>
           </div>
         </section>
-      )}
-
-      {/* INTERACTIVE ARCHITECTURE SHOWCASE (Admin Tab 3) */}
-      {s.architectureShowcase?.items?.length > 0 && (
-        <PinnedScrollScrub
-          key={`pss-${activeSlug}`}
-          showcase={s.architectureShowcase}
-          serviceTitle={s.title}
-        />
       )}
 
       {/* WHAT IS INCLUDED (KEY DELIVERABLES) */}

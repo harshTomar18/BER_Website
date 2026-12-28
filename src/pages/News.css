@@ -263,30 +263,31 @@
   overflow: hidden;
 }
 
-/* Read More Button (Green Pill matching screenshot) */
+/* Read More Button */
 .nws-card-btn-wrap {
   margin-top: auto;
 }
 
 .nws-btn-read-more {
   display: inline-block;
-  padding: 7px 20px;
-  background: #16a34a;
-  color: #ffffff;
+  padding: 8px 22px;
+  background: #1B2452;
+  color: #ffffff !important;
   font-size: 0.76rem;
-  font-weight: 800;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
-  border-radius: 20px;
+  letter-spacing: 0.06em;
+  border-radius: 999px;
   text-decoration: none;
-  box-shadow: 0 2px 6px rgba(22, 163, 74, 0.25);
+  box-shadow: 0 3px 10px rgba(27, 36, 82, 0.22);
   transition: all 0.2s ease;
 }
 
 .nws-btn-read-more:hover {
-  background: #15803d;
+  background: #1A7FA4;
+  color: #ffffff !important;
   transform: translateY(-1px);
-  box-shadow: 0 4px 10px rgba(22, 163, 74, 0.35);
+  box-shadow: 0 6px 14px rgba(26, 127, 164, 0.32);
 }
 
 /* =====================================================
@@ -546,18 +547,19 @@
   width: 100%;
   box-sizing: border-box;
   padding: 10px 14px;
-  background: #16a34a;
-  color: #ffffff;
+  background: #1B2452;
+  color: #ffffff !important;
   font-size: 0.84rem;
   font-weight: 700;
   border-radius: 8px;
   text-decoration: none;
-  box-shadow: 0 2px 8px rgba(22, 163, 74, 0.25);
+  box-shadow: 0 3px 10px rgba(27, 36, 82, 0.22);
   transition: background 0.2s ease;
 }
 
 .nws-help-btn:hover {
-  background: #15803d;
+  background: #1A7FA4;
+  color: #ffffff !important;
 }
 
 /* Loading & Empty States */

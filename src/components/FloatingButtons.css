@@ -1,35 +1,43 @@
 /* =====================================================
-   GLOBAL FLOATING ACTION WIDGETS
-   - Left: WhatsApp (High-precision SVG + Pulsing Wave)
-   - Right: Scroll-To-Top (Responsive Smooth Elevate)
+   GLOBAL FLOATING ACTION WIDGETS (Bottom-Right Stack)
+   - Top: WhatsApp (High-precision SVG + Pulsing Wave)
+   - Bottom: Scroll-To-Top (Responsive Smooth Elevate)
    ===================================================== */
 
-/* Outer Wrappers */
-.fb-wrap {
+/* Outer Vertical Stack (Bottom-Right) */
+.fb-stack {
   position: fixed;
+  right: 24px;
   bottom: 24px;
   z-index: 999;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  pointer-events: auto;
-}
-
-.fb-wrap--left {
-  left: 24px;
-}
-
-.fb-wrap--right {
-  right: 24px;
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(14px) scale(0.9);
-  transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1),
-              visibility 0.3s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   pointer-events: none;
 }
 
-.fb-wrap--right.fb-wrap--visible {
+.fb-stack > * {
+  pointer-events: auto;
+}
+
+/* Scroll-To-Top collapsible slot directly beneath WhatsApp */
+.fb-scroll-slot {
+  height: 0;
+  margin-top: 0;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px) scale(0.88);
+  transition: height 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+              margin-top 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+              opacity 0.26s cubic-bezier(0.16, 1, 0.3, 1),
+              visibility 0.26s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.fb-scroll-slot.is-visible {
+  height: 56px;
+  margin-top: 12px;
   opacity: 1;
   visibility: visible;
   transform: translateY(0) scale(1);
@@ -65,18 +73,17 @@
 }
 
 @media (max-width: 1380px) {
-  .fb-wrap {
-    bottom: 14px;
-  }
-  .fb-wrap--left {
-    left: 14px;
-  }
-  .fb-wrap--right {
-    right: 14px;
+  .fb-stack {
+    right: 16px;
+    bottom: 16px;
   }
   .fb {
-    width: 46px;
-    height: 46px;
+    width: 48px;
+    height: 48px;
+  }
+  .fb-scroll-slot.is-visible {
+    height: 48px;
+    margin-top: 10px;
   }
 }
 
@@ -186,12 +193,7 @@
 
 /* --- Mobile Responsiveness --- */
 @media (max-width: 640px) {
-  .fb-wrap--left {
-    left: 16px;
-    bottom: 18px;
-  }
-
-  .fb-wrap--right {
+  .fb-stack {
     right: 16px;
     bottom: 18px;
   }
@@ -199,6 +201,11 @@
   .fb {
     width: 48px;
     height: 48px;
+  }
+
+  .fb-scroll-slot.is-visible {
+    height: 48px;
+    margin-top: 10px;
   }
 
   .fb--whatsapp .fb__icon {

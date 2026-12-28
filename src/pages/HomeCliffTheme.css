@@ -81,13 +81,38 @@
   letter-spacing: 0.24em;
 }
 
-.public-cliff-theme h1,
-.public-cliff-theme h2,
-.public-cliff-theme h3,
-.public-cliff-theme .section-heading__title {
+:where(.public-cliff-theme) :where(h1, h2, h3, .section-heading__title) {
   font-family: 'Inter Tight', 'Inter', system-ui, sans-serif;
   letter-spacing: -0.025em;
   color: var(--ch-ink);
+}
+
+/* Guarantee crisp white headings inside dark navy / gradient cards everywhere */
+.public-cliff-theme .ind-bento-tall h1,
+.public-cliff-theme .ind-bento-tall h2,
+.public-cliff-theme .ind-bento-tall h3,
+.public-cliff-theme .ind-bento-tall h4,
+.public-cliff-theme .ind-bento-tall__title,
+.public-cliff-theme .sd-final-cta-banner h1,
+.public-cliff-theme .sd-final-cta-banner h2,
+.public-cliff-theme .sd-final-cta-banner h3,
+.public-cliff-theme .sd-final-cta-title,
+.public-cliff-theme .sd-fixed-card.is-active .sd-fixed-card-title,
+.public-cliff-theme .ab-cta-box h1,
+.public-cliff-theme .ab-cta-box h2,
+.public-cliff-theme .ab-cta-box h3,
+.public-cliff-theme .ab-cta-box__title,
+.public-cliff-theme .legal-official-contact-card h1,
+.public-cliff-theme .legal-official-contact-card h2,
+.public-cliff-theme .legal-official-contact-card h3,
+.public-cliff-theme .legal-occ-title,
+.public-cliff-theme .cta h2,
+.public-cliff-theme .cta h3,
+.public-cliff-theme .cta-band h2,
+.public-cliff-theme .cta-band h3,
+.public-cliff-header .hd__mega-promo h3,
+.public-cliff-header .hd__mega-promo h4 {
+  color: #FFFFFF !important;
 }
 
 /* ── Inner Page Heroes & Banners (BER Logo Ice-Slate & Teal Gradient) ── */
@@ -362,13 +387,13 @@
 
 .public-cliff-theme .bdt-article-body a,
 .public-cliff-theme .bdt-content a,
-.public-cliff-theme article a {
+.public-cliff-theme article a:not([class*="btn"]) {
   color: #1A7FA4 !important;
   text-decoration-color: rgba(26, 127, 164, 0.45) !important;
 }
 
 .public-cliff-theme .bdt-article-body a:hover,
 .public-cliff-theme .bdt-content a:hover,
-.public-cliff-theme article a:hover {
+.public-cliff-theme article a:not([class*="btn"]):hover {
   color: #1B2452 !important;
 }
