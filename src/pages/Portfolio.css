@@ -366,6 +366,31 @@
   transform: scale(1.05);
 }
 
+/* Loading Skeleton (prevents hardcoded fallback flash) */
+.portfolio-skeleton-card {
+  pointer-events: none;
+}
+
+.portfolio-skeleton-shimmer {
+  background: linear-gradient(90deg, #e8eef5 25%, #f4f7fa 50%, #e8eef5 75%);
+  background-size: 200% 100%;
+  animation: portfolioShimmer 1.3s ease-in-out infinite;
+}
+
+.portfolio-skeleton-line {
+  display: block;
+  border-radius: 6px;
+}
+
+@keyframes portfolioShimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
 /* Card Information Body (Clean: Only Client Brand, Category, & Heading) */
 .portfolio-card-info {
   padding: 18px 20px 22px;

@@ -7,12 +7,25 @@ import { portfolioCategories, portfolioProjects } from '../data/portfolioData';
 import { portfolioApi } from '../api';
 import './Portfolio.css';
 
+const PORTFOLIO_CACHE_KEY = 'ber_db_portfolio_v1';
+
+const readCachedPortfolio = () => {
+  try {
+    const raw = localStorage.getItem(PORTFOLIO_CACHE_KEY);
+    const parsed = raw ? JSON.parse(raw) : null;
+    return Array.isArray(parsed) && parsed.length > 0 ? parsed : null;
+  } catch {
+    return null;
+  }
+};
+
 export default function Portfolio() {
   const [activeCategory, setActiveCategory] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
-  const [projectsList, setProjectsList] = useState(portfolioProjects);
+  const [projectsList, setProjectsList] = useState(() => readCachedPortfolio() || []);
+  const [loading, setLoading] = useState(() => !readCachedPortfolio());
 
-  // Fetch dynamic projects from API on mount
+  // Fetch dynamic projects from API on mount (renders cached DB data immediately, no fallback flash)
   useEffect(() => {
     let isMounted = true;
     portfolioApi
@@ -21,14 +34,22 @@ export default function Portfolio() {
         if (
           isMounted &&
           res?.success &&
-          Array.isArray(res?.data?.projects) &&
-          res.data.projects.length > 0
+          Array.isArray(res?.data?.projects)
         ) {
           setProjectsList(res.data.projects);
+          try {
+            localStorage.setItem(PORTFOLIO_CACHE_KEY, JSON.stringify(res.data.projects));
+          } catch {}
         }
       })
       .catch((err) => {
-        console.warn('[Portfolio] Notice loading dynamic projects, using fallback data:', err?.message || err);
+        console.warn('[Portfolio] Notice loading dynamic projects:', err?.message || err);
+        if (isMounted) {
+          setProjectsList((prev) => (prev.length > 0 ? prev : portfolioProjects));
+        }
+      })
+      .finally(() => {
+        if (isMounted) setLoading(false);
       });
 
     return () => {
@@ -103,7 +124,22 @@ export default function Portfolio() {
               CLEAN VISUAL-FIRST SHOWCASE GRID
               Pure Artwork, Zero Badges, No Arrows, No Popups
               ===================================================== */}
-          {filteredProjects.length === 0 ? (
+          {loading ? (
+            <div className="portfolio-showcase-grid" aria-busy="true" aria-label="Loading portfolio projects">
+              {[0, 1, 2, 3, 4, 5].map((i) => (
+                <div key={i} className="portfolio-showcase-card portfolio-skeleton-card">
+                  <div className="portfolio-card-artwork portfolio-skeleton-shimmer" />
+                  <div className="portfolio-card-info">
+                    <div className="portfolio-card-meta-line">
+                      <span className="portfolio-skeleton-line portfolio-skeleton-shimmer" style={{ width: '42%', height: 12 }} />
+                      <span className="portfolio-skeleton-line portfolio-skeleton-shimmer" style={{ width: '28%', height: 20, borderRadius: 999 }} />
+                    </div>
+                    <span className="portfolio-skeleton-line portfolio-skeleton-shimmer" style={{ width: '82%', height: 18, marginTop: 4 }} />
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : filteredProjects.length === 0 ? (
             <div className="portfolio-empty-state">
               <div className="portfolio-empty-icon">
                 <SlidersHorizontal size={36} />
