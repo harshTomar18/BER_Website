@@ -35,14 +35,36 @@ export default function PageBarReveal() {
       const W = canvas.width;
       const H = canvas.height;
       ctx.clearRect(0, 0, W, H);
+
+      // Continuous BER Navy -> Ocean Teal gradient so all 10 bars feel seamless & cohesive
+      const grad = ctx.createLinearGradient(0, 0, W, H);
+      grad.addColorStop(0, '#141B38');
+      grad.addColorStop(0.5, '#1B2452');
+      grad.addColorStop(1, '#1A7FA4');
+
       for (let c = 0; c < GC; c++) {
         const p = easeIO(clamp((ms - c * STAG) / BAR));
         if (p < 1) {
           const x0 = Math.round((c * W) / GC);
           const x1 = Math.round(((c + 1) * W) / GC);
+          const bw = x1 - x0;
           const y0 = Math.round(p * H);
-          ctx.fillStyle = '#EDF2F7';
-          ctx.fillRect(x0, y0, x1 - x0, H - y0);
+
+          // Main seamless brand gradient bar
+          ctx.fillStyle = grad;
+          ctx.fillRect(x0, y0, bw, H - y0);
+
+          // Subtle 1px hairline seam so each of the 10 bars reads crisply without looking uneven
+          if (c < GC - 1) {
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.09)';
+            ctx.fillRect(x1 - 1, y0, 1, H - y0);
+          }
+
+          // Crisp 2px accent leading edge while bar slides away
+          if (p > 0) {
+            ctx.fillStyle = 'rgba(56, 189, 248, 0.65)';
+            ctx.fillRect(x0, y0, bw, 2);
+          }
         }
       }
     };
