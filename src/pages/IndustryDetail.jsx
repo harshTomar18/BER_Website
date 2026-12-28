@@ -276,7 +276,7 @@ export default function IndustryDetail() {
       {/* Industry FAQs */}
       <section className="ind-band ind-band--alt">
         <div className="container">
-          <div className="ind-grid-header">
+          <div className="ind-grid-header ind-faq-header">
             <span className="svc-eyebrow-dark">Frequently Asked Questions</span>
             <h2 className="svc-h2-dark">{industry.shortTitle} Solutions FAQ</h2>
           </div>

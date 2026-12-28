@@ -624,12 +624,19 @@
   color: #1A7FA4;
 }
 
-/* ── FAQ Accordion ── */
+/* ── FAQ Accordion (unified centered layout matching FaqSection) ── */
+.ind-grid-header.ind-faq-header {
+  max-width: 720px;
+  margin: 0 auto 40px;
+  text-align: center;
+}
+
 .ind-faq-list {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  max-width: 860px;
+  max-width: 960px;
+  margin: 0 auto;
 }
 
 .ind-faq-item {

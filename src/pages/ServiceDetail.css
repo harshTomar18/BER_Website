@@ -1594,8 +1594,14 @@
   background: #F4F7FA;
 }
 
+.svc-l1-header.svc-faq-header {
+  max-width: 720px;
+  margin: 0 auto 40px;
+  text-align: center;
+}
+
 .sd-sub-faqs-list {
-  max-width: 860px;
+  max-width: 960px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;

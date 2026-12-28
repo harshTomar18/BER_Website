@@ -10,7 +10,7 @@ export default function ServiceFAQ({ faqs = [], title = 'Frequently Asked Questi
   return (
     <section className="svc-band svc-band--alt">
       <div className="container">
-        <div className="svc-l1-header">
+        <div className="svc-l1-header svc-faq-header">
           <span className="svc-eyebrow-dark">Common Questions</span>
           <h2 className="svc-h2-dark">{title}</h2>
         </div>
