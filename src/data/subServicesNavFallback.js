@@ -49,4 +49,11 @@ export const SUB_SERVICES_NAV_FALLBACK = {
     { slug: 'ai-lead-qualification-crm-automation', title: 'AI Lead Qualification & CRM Sync' },
     { slug: 'ai-business-intelligence-data-analytics-dashboards', title: 'AI BI & Data Analytics Dashboards' },
   ],
+  'hire-developers': [
+    { slug: 'hire-react-nextjs-developers', title: 'Hire React & Next.js Developers' },
+    { slug: 'hire-nodejs-backend-developers', title: 'Hire Node.js & Backend Developers' },
+    { slug: 'hire-full-stack-developers', title: 'Hire Full-Stack Developers' },
+    { slug: 'hire-mobile-app-developers', title: 'Hire Mobile App Developers' },
+    { slug: 'hire-ai-ml-python-developers', title: 'Hire AI/ML & Python Developers' },
+  ],
 };

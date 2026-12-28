@@ -1,5 +1,6 @@
 import express from 'express';
 import cors from 'cors';
+import helmet from 'helmet';
 import { config } from './config/env.js';
 import { connectDB } from './config/db.js';
 import { requestLogger } from './middlewares/logger.middleware.js';
@@ -24,6 +25,9 @@ const __dirname = path.dirname(__filename);
 const uploadsDir = path.join(__dirname, '../uploads');
 
 const app = express();
+
+// Trust first reverse proxy (Nginx / Hostinger) so req.ip reflects the real client IP
+app.set('trust proxy', 1);
 
 // Track seeding state to run seeds only once per process lifecycle
 let isSeeding = false;
@@ -69,22 +73,35 @@ app.use(async (req, res, next) => {
   next();
 });
 
-// 2. Global Middlewares
+// 2. Global Security & Utility Middlewares
+app.use(
+  helmet({
+    crossOriginResourcePolicy: { policy: 'cross-origin' },
+    contentSecurityPolicy: false,
+  })
+);
+
+const allowedOrigins = new Set(
+  [
+    config.clientUrl,
+    'https://thebermedia.com',
+    'https://www.thebermedia.com',
+  ].filter(Boolean)
+);
+
 app.use(
   cors({
     origin: (origin, callback) => {
-      // Allow requests with no origin (mobile apps, curl, or same-origin)
+      // Allow requests with no origin (mobile apps, server-to-server, same-origin)
       if (!origin) return callback(null, true);
-      // Allow vercel preview and production domains, localhost, or configured clientUrl
+      if (allowedOrigins.has(origin)) return callback(null, true);
       if (
-        origin.endsWith('.vercel.app') ||
-        origin.includes('localhost') ||
-        origin.includes('127.0.0.1') ||
-        origin === config.clientUrl
+        config.env !== 'production' &&
+        (origin.startsWith('http://localhost:') || origin.startsWith('http://127.0.0.1:'))
       ) {
         return callback(null, true);
       }
-      return callback(null, true);
+      return callback(new Error(`Origin ${origin} is not allowed by CORS`));
     },
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
     credentials: true,
@@ -99,6 +116,7 @@ app.use(
     setHeaders: (res) => {
       res.setHeader('Access-Control-Allow-Origin', '*');
       res.setHeader('Cross-Origin-Resource-Policy', 'cross-origin');
+      res.setHeader('X-Content-Type-Options', 'nosniff');
     },
   })
 );
@@ -125,36 +143,34 @@ app.get('/', (req, res) => {
 app.use(notFoundHandler);
 app.use(globalErrorHandler);
 
-// 6. Server Listener (Only in standalone / non-serverless mode)
-if (!process.env.VERCEL) {
-  if (config.mongoUri) {
-    connectDB()
-      .then(() => runInitialSeeds())
-      .catch((err) => console.warn('Initial DB connect/seed warning:', err.message));
-  }
-
-  const server = app.listen(config.port, () => {
-    console.log(`🚀 [Server Ready] Running on http://localhost:${config.port} (${config.env})`);
-  });
-
-  // 7. Graceful Shutdown Handlers
-  const handleShutdown = async (signal) => {
-    console.log(`\n🛑 [${signal}] Signal received. Closing server gracefully...`);
-    server.close(async () => {
-      console.log('🔒 HTTP server closed.');
-      try {
-        await mongoose.connection.close(false);
-        console.log('💾 MongoDB connection terminated cleanly.');
-        process.exit(0);
-      } catch (err) {
-        console.error('Error closing MongoDB connection:', err);
-        process.exit(1);
-      }
-    });
-  };
-
-  process.on('SIGTERM', () => handleShutdown('SIGTERM'));
-  process.on('SIGINT', () => handleShutdown('SIGINT'));
+// 6. Server Listener
+if (config.mongoUri) {
+  connectDB()
+    .then(() => runInitialSeeds())
+    .catch((err) => console.warn('Initial DB connect/seed warning:', err.message));
 }
+
+const server = app.listen(config.port, () => {
+  console.log(`🚀 [Server Ready] Running on http://localhost:${config.port} (${config.env})`);
+});
+
+// 7. Graceful Shutdown Handlers
+const handleShutdown = async (signal) => {
+  console.log(`\n🛑 [${signal}] Signal received. Closing server gracefully...`);
+  server.close(async () => {
+    console.log('🔒 HTTP server closed.');
+    try {
+      await mongoose.connection.close(false);
+      console.log('💾 MongoDB connection terminated cleanly.');
+      process.exit(0);
+    } catch (err) {
+      console.error('Error closing MongoDB connection:', err);
+      process.exit(1);
+    }
+  });
+};
+
+process.on('SIGTERM', () => handleShutdown('SIGTERM'));
+process.on('SIGINT', () => handleShutdown('SIGINT'));
 
 export default app;

@@ -12,3 +12,4 @@ export { portfolioApi } from './portfolio.api';
 export { sitemapApi } from './sitemap.api';
 export { scriptApi } from './script.api';
 export { festiveApi } from './festive.api';
+export { userApi } from './user.api';

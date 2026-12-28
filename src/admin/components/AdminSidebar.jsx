@@ -1,5 +1,4 @@
-
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import {
   LayoutDashboard,
@@ -19,11 +18,73 @@ import {
   HelpCircle,
   Briefcase,
   FileCode,
-  Code
+  Code,
+  BookOpen,
+  Search,
+  UserCog
 } from 'lucide-react';
 
 import { useAdminAuth } from '../context/AdminAuthContext';
 import '../styles/AdminSidebar.css';
+
+const MENU_GROUPS = [
+  {
+    id: 'landing',
+    label: 'Landing Page',
+    icon: Globe,
+    items: [
+      { id: 'hero', perm: 'hero', label: 'Home Hero Section', icon: Sparkles, path: '/admin/hero' },
+      { id: 'about', perm: 'about', label: 'About BER Manager', icon: Info, path: '/admin/about' },
+      { id: 'services', perm: 'services', label: 'Services & Tabs Manager', icon: Layers, path: '/admin/services' },
+      { id: 'showcase', perm: 'showcase', label: 'Clients & Showcase', icon: Award, path: '/admin/showcase' },
+      { id: 'portfolio', perm: 'portfolio', label: 'Portfolio & Projects', icon: Briefcase, path: '/admin/portfolio' },
+      { id: 'festive', perm: 'festive', label: 'Festive & Seasonal', icon: Sparkles, path: '/admin/festive' },
+    ],
+  },
+  {
+    id: 'content',
+    label: 'Content & Blog',
+    icon: BookOpen,
+    items: [
+      { id: 'blogs', perm: 'blogs', label: 'Articles & Content Hub', icon: FileText, path: '/admin/blogs' },
+      { id: 'categories', perm: 'categories', label: 'Taxonomy & Categories', icon: Layers, path: '/admin/categories' },
+      { id: 'faqs', perm: 'faqs', label: 'FAQ Manager', icon: HelpCircle, path: '/admin/faqs' },
+    ],
+  },
+  {
+    id: 'seo-group',
+    label: 'SEO & Tracking',
+    icon: Search,
+    items: [
+      { id: 'seo', perm: 'seo', label: 'Google SEO & Schema', icon: Globe, path: '/admin/seo' },
+      { id: 'sitemap', perm: 'sitemap', label: 'XML Sitemap & Index', icon: FileCode, path: '/admin/seo?tab=sitemap' },
+      { id: 'scripts', perm: 'scripts', label: 'Tracking & GTM Scripts', icon: Code, path: '/admin/seo/scripts' },
+    ],
+  },
+  {
+    id: 'administration',
+    label: 'Administration',
+    icon: ShieldCheck,
+    items: [
+      { id: 'users', perm: 'users', label: 'Users & Access (RBAC)', icon: UserCog, path: '/admin/users' },
+    ],
+  },
+];
+
+const isSubItemActive = (item, pathname, search) => {
+  const isSitemapTab = new URLSearchParams(search).get('tab') === 'sitemap';
+
+  if (item.id === 'seo') {
+    return pathname === '/admin/seo' && !isSitemapTab;
+  }
+  if (item.id === 'sitemap') {
+    return pathname === '/admin/seo' && isSitemapTab;
+  }
+  if (item.id === 'scripts') {
+    return pathname.startsWith('/admin/seo/scripts') || pathname.startsWith('/admin/scripts');
+  }
+  return pathname.startsWith(item.path);
+};
 
 export default function AdminSidebar({
   activeTab = 'overview',
@@ -32,101 +93,38 @@ export default function AdminSidebar({
   onCloseSidebar,
   leadsCount = 0
 }) {
-  const { admin, logout } = useAdminAuth();
+  const { admin, logout, hasPermission } = useAdminAuth();
   const navigate = useNavigate();
   const location = useLocation();
 
-  const [landingExpanded, setLandingExpanded] = useState(
-    location.pathname.startsWith('/admin/hero') ||
-    location.pathname.startsWith('/admin/about') ||
-    location.pathname.startsWith('/admin/services') ||
-    location.pathname.startsWith('/admin/showcase') ||
-    location.pathname.startsWith('/admin/portfolio') ||
-    location.pathname.startsWith('/admin/faqs') ||
-    location.pathname.startsWith('/admin/seo') ||
-    location.pathname.startsWith('/admin/scripts') ||
-    location.pathname.startsWith('/admin/festive')
-  );
+  const getInitialOpenGroups = () => {
+    const map = {};
+    for (const group of MENU_GROUPS) {
+      map[group.id] = group.items.some((item) =>
+        isSubItemActive(item, location.pathname, location.search)
+      );
+    }
+    return map;
+  };
+
+  const [openGroups, setOpenGroups] = useState(getInitialOpenGroups);
+
+  // Auto-expand the group matching the current route on navigation
+  useEffect(() => {
+    for (const group of MENU_GROUPS) {
+      const hasActive = group.items.some((item) =>
+        isSubItemActive(item, location.pathname, location.search)
+      );
+      if (hasActive) {
+        setOpenGroups((prev) => (prev[group.id] ? prev : { ...prev, [group.id]: true }));
+      }
+    }
+  }, [location.pathname, location.search]);
 
   const handleLogout = () => {
     logout();
     navigate('/admin/login');
   };
-
-  const landingPageItems = [
-    {
-      id: 'hero',
-      label: 'Home Hero Section',
-      icon: Sparkles,
-      path: '/admin/hero',
-    },
-    {
-      id: 'about',
-      label: 'About BER Manager',
-      icon: Info,
-      path: '/admin/about',
-    },
-    {
-      id: 'services',
-      label: 'Services & Tabs Manager',
-      icon: Layers,
-      path: '/admin/services',
-    },
-    {
-      id: 'showcase',
-      label: 'Clients & Showcase',
-      icon: Award,
-      path: '/admin/showcase',
-    },
-    {
-      id: 'portfolio',
-      label: 'Portfolio & Projects',
-      icon: Briefcase,
-      path: '/admin/portfolio',
-    },
-    {
-      id: 'blogs',
-      label: 'Articles & Content Hub',
-      icon: FileText,
-      path: '/admin/blogs',
-    },
-    {
-      id: 'categories',
-      label: 'Taxonomy & Categories',
-      icon: Layers,
-      path: '/admin/categories',
-    },
-    {
-      id: 'faqs',
-      label: 'FAQ Manager',
-      icon: HelpCircle,
-      path: '/admin/faqs',
-    },
-    {
-      id: 'seo',
-      label: 'Google SEO & Meta',
-      icon: Globe,
-      path: '/admin/seo',
-    },
-    {
-      id: 'sitemap',
-      label: 'XML Sitemap & Index',
-      icon: FileCode,
-      path: '/admin/seo?tab=sitemap',
-    },
-    {
-      id: 'scripts',
-      label: 'Tracking & GTM Scripts',
-      icon: Code,
-      path: '/admin/seo/scripts',
-    },
-    {
-      id: 'festive',
-      label: 'Festive & Seasonal',
-      icon: Sparkles,
-      path: '/admin/festive',
-    },
-  ];
 
   const isOnInquiriesPage = location.pathname.startsWith('/admin/inquiries');
   const seenNewCount = parseInt(localStorage.getItem('ber_inquiries_seen_new') || '0', 10) || 0;
@@ -138,26 +136,36 @@ export default function AdminSidebar({
   const navItems = [
     {
       id: 'overview',
+      perm: 'overview',
       label: 'Executive Overview',
       icon: LayoutDashboard,
       path: '/admin/dashboard',
     },
     {
       id: 'leads',
+      perm: 'leads',
       label: 'Client Inquiries',
       icon: Users,
       path: '/admin/inquiries',
       badge: unseenLeadsCount > 0 ? unseenLeadsCount : null,
       badgeColor: 'cyan',
     },
-
     {
       id: 'system',
+      perm: null,
       label: 'System Status',
       icon: Activity,
       path: null,
     },
   ];
+
+  const visibleTopNavItems = navItems.slice(0, 2).filter((item) => !item.perm || hasPermission(item.perm));
+  const visibleGroups = MENU_GROUPS
+    .map((group) => ({
+      ...group,
+      items: group.items.filter((item) => hasPermission(item.perm)),
+    }))
+    .filter((group) => group.items.length > 0);
 
   const userInitial = admin?.name
     ? admin.name.charAt(0).toUpperCase()
@@ -165,22 +173,17 @@ export default function AdminSidebar({
       ? admin.email.charAt(0).toUpperCase()
       : '';
 
-  const isLandingActive = landingPageItems.some(
-    item => location.pathname.startsWith(item.path)
-  );
-
   const handleItemClick = (item) => {
     if (onSelectTab) onSelectTab(item.id);
-
-    if (item.path) {
-      navigate(item.path);
-    }
-
+    if (item.path) navigate(item.path);
     if (onCloseSidebar) onCloseSidebar();
   };
 
-  const handleLandingClick = () => {
-    setLandingExpanded(prev => !prev);
+  const toggleGroup = (groupId) => {
+    setOpenGroups((prev) => ({
+      ...prev,
+      [groupId]: !prev[groupId],
+    }));
   };
 
   return (
@@ -225,8 +228,8 @@ export default function AdminSidebar({
 
           <nav className="asb-nav">
 
-            {/* Normal Navigation Items */}
-            {navItems.slice(0, 2).map((item) => {
+            {/* Primary Top Items */}
+            {visibleTopNavItems.map((item) => {
               const Icon = item.icon;
 
               const isActive =
@@ -261,57 +264,64 @@ export default function AdminSidebar({
               );
             })}
 
-            {/* Landing Page Parent Menu */}
-            <div className={`asb-landing-group ${isLandingActive ? 'is-active' : ''}`}>
+            {/* Grouped Collapsible Parent Menus with Related Submenus */}
+            {visibleGroups.map((group) => {
+              const GroupIcon = group.icon;
+              const isExpanded = !!openGroups[group.id];
+              const isGroupActive = group.items.some((item) =>
+                isSubItemActive(item, location.pathname, location.search)
+              );
 
-              <button
-                type="button"
-                className={`asb-nav__item asb-landing-toggle ${isLandingActive ? 'is-active' : ''}`}
-                onClick={handleLandingClick}
-                aria-expanded={landingExpanded}
-              >
-                <Globe size={18} className="asb-nav__icon" />
+              return (
+                <div
+                  key={group.id}
+                  className={`asb-landing-group ${isGroupActive ? 'is-active' : ''}`}
+                >
+                  <button
+                    type="button"
+                    className={`asb-nav__item asb-landing-toggle ${isGroupActive ? 'is-active' : ''}`}
+                    onClick={() => toggleGroup(group.id)}
+                    aria-expanded={isExpanded}
+                  >
+                    <GroupIcon size={18} className="asb-nav__icon" />
 
-                <span className="asb-nav__label">
-                  Landing Page
-                </span>
+                    <span className="asb-nav__label">
+                      {group.label}
+                    </span>
 
-                <ChevronDown
-                  size={16}
-                  className={`asb-chevron ${landingExpanded ? 'is-expanded' : ''}`}
-                />
-              </button>
+                    <ChevronDown
+                      size={16}
+                      className={`asb-chevron ${isExpanded ? 'is-expanded' : ''}`}
+                    />
+                  </button>
 
-              {/* Landing Page Submenus */}
-              {landingExpanded && (
-                <div className="asb-submenu">
-                  {landingPageItems.map((item) => {
-                    const Icon = item.icon;
+                  {isExpanded && (
+                    <div className="asb-submenu">
+                      {group.items.map((item) => {
+                        const Icon = item.icon;
+                        const isActive = isSubItemActive(
+                          item,
+                          location.pathname,
+                          location.search
+                        );
 
-                    const isActive =
-                      location.pathname.startsWith(item.path);
-
-                    return (
-                      <button
-                        key={item.id}
-                        type="button"
-                        className={`asb-submenu__item ${isActive ? 'is-active' : ''}`}
-                        onClick={() => handleItemClick(item)}
-                      >
-                        <Icon
-                          size={16}
-                          className="asb-submenu__icon"
-                        />
-
-                        <span className="asb-nav__label">
-                          {item.label}
-                        </span>
-                      </button>
-                    );
-                  })}
+                        return (
+                          <button
+                            key={item.id}
+                            type="button"
+                            className={`asb-submenu__item ${isActive ? 'is-active' : ''}`}
+                            onClick={() => handleItemClick(item)}
+                          >
+                            <Icon size={15} className="asb-submenu__icon" />
+                            <span className="asb-nav__label">{item.label}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
                 </div>
-              )}
-            </div>
+              );
+            })}
 
             {/* Remaining Navigation Items */}
             {navItems.slice(2).map((item) => {

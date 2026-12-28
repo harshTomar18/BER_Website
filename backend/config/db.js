@@ -11,7 +11,7 @@ export const connectDB = async () => {
   }
 
   if (!config.mongoUri) {
-    console.warn('⚠️ [MongoDB Warning]: MONGODB_URI is not set. In Vercel, add MONGODB_URI in Project Settings > Environment Variables.');
+    console.warn('⚠️ [MongoDB Warning]: MONGODB_URI is not set in backend/.env.');
     return null;
   }
 

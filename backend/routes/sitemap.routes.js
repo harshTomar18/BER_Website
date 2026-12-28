@@ -7,7 +7,7 @@ import {
   deleteCustomSitemapEntry,
   triggerSitemapSync,
 } from '../controllers/sitemap.controller.js';
-import { requireAuth } from '../middlewares/auth.middleware.js';
+import { requireAuth, requirePermission } from '../middlewares/auth.middleware.js';
 
 const router = express.Router();
 
@@ -16,10 +16,10 @@ router.get('/xml', generateSitemapXml);
 router.get('/sitemap.xml', generateSitemapXml);
 
 // Protected: Admin Sitemap Management
-router.get('/admin', requireAuth, getAdminSitemapList);
-router.post('/custom', requireAuth, createCustomSitemapEntry);
-router.post('/sync', requireAuth, triggerSitemapSync);
-router.put('/:id', requireAuth, updateSitemapEntry);
-router.delete('/:id', requireAuth, deleteCustomSitemapEntry);
+router.get('/admin', requireAuth, requirePermission('sitemap'), getAdminSitemapList);
+router.post('/custom', requireAuth, requirePermission('sitemap'), createCustomSitemapEntry);
+router.post('/sync', requireAuth, requirePermission('sitemap'), triggerSitemapSync);
+router.put('/:id', requireAuth, requirePermission('sitemap'), updateSitemapEntry);
+router.delete('/:id', requireAuth, requirePermission('sitemap'), deleteCustomSitemapEntry);
 
 export default router;

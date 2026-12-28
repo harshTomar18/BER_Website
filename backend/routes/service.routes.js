@@ -13,22 +13,22 @@ import {
   deleteAdminSubService,
   uploadServiceImageHandler,
 } from '../controllers/service.controller.js';
-import { requireAuth } from '../middlewares/auth.middleware.js';
+import { requireAuth, requirePermission } from '../middlewares/auth.middleware.js';
 import { uploadServiceImage } from '../middlewares/upload.middleware.js';
 
 const router = express.Router();
 
 // 1. Protected Admin Routes (must come before /:parentSlug/:subSlug and /:slug)
-router.get('/admin/all', requireAuth, getAdminServices);
-router.post('/admin', requireAuth, createAdminService);
-router.put('/admin/:id', requireAuth, updateAdminService);
-router.delete('/admin/:id', requireAuth, deleteAdminService);
-router.post('/admin/upload-image', requireAuth, uploadServiceImage, uploadServiceImageHandler);
+router.get('/admin/all', requireAuth, requirePermission('services'), getAdminServices);
+router.post('/admin', requireAuth, requirePermission('services'), createAdminService);
+router.put('/admin/:id', requireAuth, requirePermission('services'), updateAdminService);
+router.delete('/admin/:id', requireAuth, requirePermission('services'), deleteAdminService);
+router.post('/admin/upload-image', requireAuth, requirePermission('services'), uploadServiceImage, uploadServiceImageHandler);
 
-router.get('/admin/sub-services', requireAuth, getAdminSubServices);
-router.post('/admin/sub-services', requireAuth, createAdminSubService);
-router.put('/admin/sub-services/:id', requireAuth, updateAdminSubService);
-router.delete('/admin/sub-services/:id', requireAuth, deleteAdminSubService);
+router.get('/admin/sub-services', requireAuth, requirePermission('services'), getAdminSubServices);
+router.post('/admin/sub-services', requireAuth, requirePermission('services'), createAdminSubService);
+router.put('/admin/sub-services/:id', requireAuth, requirePermission('services'), updateAdminSubService);
+router.delete('/admin/sub-services/:id', requireAuth, requirePermission('services'), deleteAdminSubService);
 
 // 2. Public Routes
 router.get('/', getPublicServices);

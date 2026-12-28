@@ -4,6 +4,7 @@ import Sitemap from '../models/Sitemap.model.js';
 import Service from '../models/Service.model.js';
 import SubService from '../models/SubService.model.js';
 import Blog from '../models/Blog.model.js';
+import { escapeRegex } from '../utils/escapeRegex.js';
 import Seo from '../models/Seo.model.js';
 import ApiResponse from '../utils/apiResponse.js';
 
@@ -216,7 +217,7 @@ export const getAdminSitemapList = async (req, res, next) => {
     }
 
     if (search) {
-      const q = search.trim();
+      const q = escapeRegex(search);
       query.$or = [{ loc: { $regex: q, $options: 'i' } }, { title: { $regex: q, $options: 'i' } }];
     }
 

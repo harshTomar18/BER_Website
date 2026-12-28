@@ -1,5 +1,6 @@
 import TrackingScript from '../models/TrackingScript.model.js';
 import ApiResponse from '../utils/apiResponse.js';
+import { escapeRegex } from '../utils/escapeRegex.js';
 
 /**
  * Automatically detects and extracts tracking IDs from snippet strings
@@ -88,7 +89,7 @@ export const getAdminScripts = async (req, res, next) => {
     }
 
     if (search) {
-      const q = search.trim();
+      const q = escapeRegex(search);
       query.$or = [
         { name: { $regex: q, $options: 'i' } },
         { detectedTagIds: { $regex: q, $options: 'i' } },

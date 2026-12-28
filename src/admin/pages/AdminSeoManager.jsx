@@ -26,6 +26,8 @@ import {
 } from 'lucide-react';
 import AdminLayout from '../components/AdminLayout';
 import { seoApi, sitemapApi } from '../../api';
+import { useAdminAuth } from '../context/AdminAuthContext';
+import { buildPageSchema } from '../../utils/seoSchema';
 import '../styles/AdminSeoManager.css';
 
 const AVAILABLE_PAGES = [
@@ -54,6 +56,9 @@ const INITIAL_SEO_STATE = {
   ogDescription: '',
   ogImage: '',
   twitterCard: 'summary_large_image',
+  schemaEnabled: true,
+  schemaMode: 'auto',
+  customSchema: '',
 };
 
 const SITEMAP_CATEGORIES = [
@@ -65,8 +70,14 @@ const SITEMAP_CATEGORIES = [
 ];
 
 export default function AdminSeoManager() {
+  const { hasPermission } = useAdminAuth();
+  const canSeo = hasPermission('seo');
+  const canSitemap = hasPermission('sitemap');
+  const canScripts = hasPermission('scripts');
+
   const [searchParams, setSearchParams] = useSearchParams();
-  const initialTab = searchParams.get('tab') === 'sitemap' ? 'sitemap' : 'meta';
+  const requestedSitemap = searchParams.get('tab') === 'sitemap';
+  const initialTab = !canSeo && canSitemap ? 'sitemap' : requestedSitemap && canSitemap ? 'sitemap' : 'meta';
   const [activeTab, setActiveTab] = useState(initialTab); // 'meta' | 'sitemap'
 
   // --- Meta SEO State ---
@@ -93,6 +104,7 @@ export default function AdminSeoManager() {
   const [sitemapSearch, setSitemapSearch] = useState('');
   const [sitemapSyncing, setSitemapSyncing] = useState(false);
   const [copiedUrl, setCopiedUrl] = useState(false);
+  const [copiedSchema, setCopiedSchema] = useState(false);
 
   // Custom Sitemap URL Modal State
   const [isCustomModalOpen, setIsCustomModalOpen] = useState(false);
@@ -131,6 +143,9 @@ export default function AdminSeoManager() {
             ...INITIAL_SEO_STATE,
             ...loaded,
             keywords: Array.isArray(loaded.keywords) ? loaded.keywords : [],
+            schemaEnabled: loaded.schemaEnabled !== false,
+            schemaMode: loaded.schemaMode === 'custom' ? 'custom' : 'auto',
+            customSchema: typeof loaded.customSchema === 'string' ? loaded.customSchema : '',
           });
         }
       })
@@ -274,7 +289,20 @@ export default function AdminSeoManager() {
       ogTitle: (formData.ogTitle || formData.title).trim(),
       ogDescription: (formData.ogDescription || formData.description).trim(),
       ogImage: formData.ogImage.trim(),
+      schemaEnabled: formData.schemaEnabled !== false,
+      schemaMode: formData.schemaMode === 'custom' ? 'custom' : 'auto',
+      customSchema: (formData.customSchema || '').trim(),
     };
+
+    if (payload.schemaMode === 'custom' && payload.customSchema) {
+      try {
+        JSON.parse(payload.customSchema);
+      } catch (jsonErr) {
+        setSaving(false);
+        setError(`Invalid Custom JSON-LD Schema: ${jsonErr.message}`);
+        return;
+      }
+    }
 
     try {
       const res = await seoApi.updateSeo(selectedPageKey, payload);
@@ -436,37 +464,43 @@ export default function AdminSeoManager() {
 
         {/* Tab Switcher: Page Meta vs Dynamic XML Sitemap */}
         <div className="asm-nav-tabs">
-          <button
-            type="button"
-            className={`asm-nav-tab ${activeTab === 'meta' ? 'is-active' : ''}`}
-            onClick={() => handleTabSwitch('meta')}
-          >
-            <Globe size={16} />
-            <span>Page Meta Tags & SEO</span>
-            <span className="asm-nav-tab-badge">9 Pages</span>
-          </button>
+          {canSeo && (
+            <button
+              type="button"
+              className={`asm-nav-tab ${activeTab === 'meta' ? 'is-active' : ''}`}
+              onClick={() => handleTabSwitch('meta')}
+            >
+              <Globe size={16} />
+              <span>Page Meta Tags & SEO</span>
+              <span className="asm-nav-tab-badge">9 Pages</span>
+            </button>
+          )}
 
-          <button
-            type="button"
-            className={`asm-nav-tab ${activeTab === 'sitemap' ? 'is-active' : ''}`}
-            onClick={() => handleTabSwitch('sitemap')}
-          >
-            <FileCode size={16} />
-            <span>Dynamic XML Sitemap</span>
-            <span className="asm-nav-tab-badge">
-              {sitemapStats.includedCount > 0 ? `${sitemapStats.includedCount} Indexed` : 'Live XML'}
-            </span>
-          </button>
+          {canSitemap && (
+            <button
+              type="button"
+              className={`asm-nav-tab ${activeTab === 'sitemap' ? 'is-active' : ''}`}
+              onClick={() => handleTabSwitch('sitemap')}
+            >
+              <FileCode size={16} />
+              <span>Dynamic XML Sitemap</span>
+              <span className="asm-nav-tab-badge">
+                {sitemapStats.includedCount > 0 ? `${sitemapStats.includedCount} Indexed` : 'Live XML'}
+              </span>
+            </button>
+          )}
 
-          <a
-            href="/admin/seo/scripts"
-            className="asm-nav-tab"
-            style={{ textDecoration: 'none' }}
-          >
-            <Code size={16} />
-            <span>Tracking Scripts & GTM</span>
-            <span className="asm-nav-tab-badge">GTM / GA4</span>
-          </a>
+          {canScripts && (
+            <a
+              href="/admin/seo/scripts"
+              className="asm-nav-tab"
+              style={{ textDecoration: 'none' }}
+            >
+              <Code size={16} />
+              <span>Tracking Scripts & GTM</span>
+              <span className="asm-nav-tab-badge">GTM / GA4</span>
+            </a>
+          )}
         </div>
 
         {/* Alerts */}
@@ -759,6 +793,200 @@ export default function AdminSeoManager() {
                   </div>
                 </div>
               </div>
+
+              {/* 5B. Structured Data / JSON-LD Schema Generator */}
+              {(() => {
+                const autoSchemaObj = buildPageSchema({
+                  pathname: currentPage?.path || '/',
+                  seo: {
+                    ...formData,
+                    canonicalUrl:
+                      formData.canonicalUrl || `https://thebermedia.com${currentPage?.path || '/'}`,
+                  },
+                  docTitle: formData.title,
+                  metaDescription: formData.description,
+                });
+                const autoSchemaJson = JSON.stringify(autoSchemaObj, null, 2);
+
+                let customJsonError = null;
+                if (formData.schemaMode === 'custom' && formData.customSchema.trim()) {
+                  try {
+                    JSON.parse(formData.customSchema.trim());
+                  } catch (e) {
+                    customJsonError = e.message;
+                  }
+                }
+
+                const handleCopySchema = () => {
+                  const text = formData.schemaMode === 'custom' && formData.customSchema.trim()
+                    ? formData.customSchema
+                    : autoSchemaJson;
+                  navigator.clipboard?.writeText(text);
+                  setCopiedSchema(true);
+                  setTimeout(() => setCopiedSchema(false), 1800);
+                };
+
+                const handleFormatCustomJson = () => {
+                  try {
+                    const parsed = JSON.parse(formData.customSchema.trim());
+                    setFormData((prev) => ({
+                      ...prev,
+                      customSchema: JSON.stringify(parsed, null, 2),
+                    }));
+                    setError(null);
+                  } catch (e) {
+                    setError(`Cannot format invalid JSON: ${e.message}`);
+                  }
+                };
+
+                return (
+                  <div className="asm-seo-section-box asm-schema-box">
+                    <div className="asm-schema-header">
+                      <div>
+                        <h3 className="asm-seo-sec-title" style={{ marginBottom: 4 }}>
+                          <Code size={14} style={{ verticalAlign: 'middle', marginRight: 6 }} />
+                          Structured Data / JSON-LD Schema
+                        </h3>
+                        <p className="asm-schema-sub">
+                          Automatically generates valid Schema.org JSON-LD per page (Organization, WebSite, BreadcrumbList, ProfessionalService, CollectionPage, AboutPage, ContactPage, Blog, etc.).
+                        </p>
+                      </div>
+
+                      <label className="asm-schema-toggle">
+                        <input
+                          type="checkbox"
+                          checked={formData.schemaEnabled !== false}
+                          onChange={(e) =>
+                            setFormData((prev) => ({ ...prev, schemaEnabled: e.target.checked }))
+                          }
+                        />
+                        <span className="asm-schema-toggle-track" />
+                        <span className="asm-schema-toggle-label">
+                          {formData.schemaEnabled !== false ? 'Enabled' : 'Disabled'}
+                        </span>
+                      </label>
+                    </div>
+
+                    {formData.schemaEnabled !== false && (
+                      <>
+                        <div className="asm-schema-controls">
+                          <div className="asm-schema-mode-pills">
+                            <button
+                              type="button"
+                              className={`asm-schema-mode-btn ${formData.schemaMode !== 'custom' ? 'is-active' : ''}`}
+                              onClick={() => setFormData((prev) => ({ ...prev, schemaMode: 'auto' }))}
+                            >
+                              <Sparkles size={13} />
+                              <span>Auto-Generate (Recommended)</span>
+                            </button>
+                            <button
+                              type="button"
+                              className={`asm-schema-mode-btn ${formData.schemaMode === 'custom' ? 'is-active' : ''}`}
+                              onClick={() =>
+                                setFormData((prev) => ({
+                                  ...prev,
+                                  schemaMode: 'custom',
+                                  customSchema: prev.customSchema?.trim() ? prev.customSchema : autoSchemaJson,
+                                }))
+                              }
+                            >
+                              <FileCode size={13} />
+                              <span>Custom JSON-LD Override</span>
+                            </button>
+                          </div>
+
+                          <div className="asm-schema-actions">
+                            {formData.schemaMode === 'custom' && (
+                              <>
+                                <button
+                                  type="button"
+                                  className="asm-schema-action-btn"
+                                  onClick={handleFormatCustomJson}
+                                  disabled={!formData.customSchema.trim()}
+                                >
+                                  Format JSON
+                                </button>
+                                <button
+                                  type="button"
+                                  className="asm-schema-action-btn"
+                                  onClick={() =>
+                                    setFormData((prev) => ({ ...prev, customSchema: autoSchemaJson }))
+                                  }
+                                >
+                                  <RefreshCw size={12} />
+                                  <span>Reset from Auto</span>
+                                </button>
+                              </>
+                            )}
+                            <button
+                              type="button"
+                              className="asm-schema-action-btn"
+                              onClick={handleCopySchema}
+                            >
+                              {copiedSchema ? <Check size={12} color="#10b981" /> : <Copy size={12} />}
+                              <span>{copiedSchema ? 'Copied!' : 'Copy JSON'}</span>
+                            </button>
+                          </div>
+                        </div>
+
+                        {formData.schemaMode === 'custom' ? (
+                          <div className="asm-schema-editor-wrap">
+                            <textarea
+                              className={`asm-schema-textarea ${customJsonError ? 'is-invalid' : ''}`}
+                              rows={14}
+                              spellCheck={false}
+                              value={formData.customSchema}
+                              onChange={(e) =>
+                                setFormData((prev) => ({ ...prev, customSchema: e.target.value }))
+                              }
+                              placeholder='{\n  "@context": "https://schema.org",\n  "@graph": [...]\n}'
+                            />
+                            <div className={`asm-schema-status ${customJsonError ? 'is-error' : 'is-valid'}`}>
+                              {customJsonError ? (
+                                <>
+                                  <AlertCircle size={13} />
+                                  <span>Invalid JSON: {customJsonError}</span>
+                                </>
+                              ) : (
+                                <>
+                                  <CheckCircle2 size={13} />
+                                  <span>
+                                    {formData.customSchema.trim()
+                                      ? 'Valid JSON-LD — will override auto-generated schema when saved.'
+                                      : 'Empty — auto-generated schema will be used as fallback.'}
+                                  </span>
+                                </>
+                              )}
+                            </div>
+                          </div>
+                        ) : (
+                          <div className="asm-schema-preview-wrap">
+                            <div className="asm-schema-preview-bar">
+                              <span>
+                                Live Auto-Generated Schema Preview for <strong>{currentPage?.path || '/'}</strong>
+                              </span>
+                              <button
+                                type="button"
+                                className="asm-schema-action-btn"
+                                onClick={() =>
+                                  setFormData((prev) => ({
+                                    ...prev,
+                                    schemaMode: 'custom',
+                                    customSchema: autoSchemaJson,
+                                  }))
+                                }
+                              >
+                                Customize Schema
+                              </button>
+                            </div>
+                            <pre className="asm-schema-pre">{autoSchemaJson}</pre>
+                          </div>
+                        )}
+                      </>
+                    )}
+                  </div>
+                );
+              })()}
 
               {/* 6. Live Google Search Result Preview */}
               <div className="asm-seo-preview-card">

@@ -253,12 +253,12 @@ export default function Hero() {
             {hero.primaryCta?.action === 'link' && hero.primaryCta?.url ? (
               <Link to={hero.primaryCta.url} className="ch-btn-primary">
                 <span>{hero.primaryCta.text || 'Get a Free Consultation'}</span>
-                <ArrowRight size={15} />
+                <ArrowRight size={18} />
               </Link>
             ) : (
               <button type="button" onClick={openModal} className="ch-btn-primary">
                 <span>{hero.primaryCta?.text || 'Get a Free Consultation'}</span>
-                <ArrowRight size={15} />
+                <ArrowRight size={18} />
               </button>
             )}
 

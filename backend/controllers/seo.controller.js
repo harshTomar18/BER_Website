@@ -199,10 +199,46 @@ export const getSeoByPage = async (req, res, next) => {
  * Admin: Create or update SEO configuration for a page
  * PUT /api/v1/seo/:pageKey
  */
+const ALLOWED_SEO_FIELDS = [
+  'pageName',
+  'pagePath',
+  'title',
+  'description',
+  'keywords',
+  'canonicalUrl',
+  'robots',
+  'status',
+  'ogTitle',
+  'ogDescription',
+  'ogImage',
+  'twitterCard',
+  'schemaEnabled',
+  'schemaMode',
+  'customSchema',
+];
+
 export const upsertSeo = async (req, res, next) => {
   try {
     const { pageKey } = req.params;
-    const updateData = req.body;
+    const updateData = {};
+    for (const field of ALLOWED_SEO_FIELDS) {
+      if (Object.prototype.hasOwnProperty.call(req.body, field)) {
+        updateData[field] = req.body[field];
+      }
+    }
+
+    if (updateData.schemaMode === 'custom' && typeof updateData.customSchema === 'string' && updateData.customSchema.trim()) {
+      try {
+        const parsed = JSON.parse(updateData.customSchema.trim());
+        updateData.customSchema = JSON.stringify(parsed, null, 2);
+      } catch (parseErr) {
+        return ApiResponse.error(
+          res,
+          `Invalid Custom JSON-LD Schema: ${parseErr.message}`,
+          400
+        );
+      }
+    }
 
     const updated = await Seo.findOneAndUpdate(
       { pageKey: pageKey.toLowerCase().trim() },

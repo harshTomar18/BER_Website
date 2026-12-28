@@ -1,17 +1,12 @@
 import multer from 'multer';
 import path from 'path';
 import fs from 'fs';
-import os from 'os';
 import { fileURLToPath } from 'url';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-// In serverless environments (Vercel/AWS Lambda), the root filesystem is read-only.
-// We use os.tmpdir() on Vercel so any disk writing operations happen in /tmp.
-const baseUploadDir = process.env.VERCEL
-  ? path.join(os.tmpdir(), 'uploads')
-  : path.join(__dirname, '../../uploads');
+const baseUploadDir = path.join(__dirname, '../../uploads');
 
 const uploadDir = path.join(baseUploadDir, 'blogs');
 const heroUploadDir = path.join(baseUploadDir, 'hero');
@@ -22,9 +17,8 @@ const seoUploadDir = path.join(baseUploadDir, 'seo');
 const portfolioUploadDir = path.join(baseUploadDir, 'portfolio');
 const festiveUploadDir = path.join(baseUploadDir, 'festive');
 
-// Ensure destination folders exist safely without crashing on read-only serverless filesystems
+// Ensure destination folders exist safely
 const ensureDirSafe = (dir) => {
-  if (process.env.VERCEL) return;
   try {
     if (!fs.existsSync(dir)) {
       fs.mkdirSync(dir, { recursive: true });
@@ -77,15 +71,39 @@ const seoStorage = createSafeDiskStorage(seoUploadDir, 'seo');
 const portfolioStorage = createSafeDiskStorage(portfolioUploadDir, 'portfolio');
 const festiveStorage = createSafeDiskStorage(festiveUploadDir, 'festive');
 
-const fileFilter = (req, file, cb) => {
-  const allowedTypes = /jpeg|jpg|png|webp|gif|svg\+xml|svg/;
-  const mimeMatch = allowedTypes.test(file.mimetype);
-  const extMatch = allowedTypes.test(path.extname(file.originalname).toLowerCase());
+const ALLOWED_IMAGE_EXT = new Set(['.jpg', '.jpeg', '.png', '.webp', '.gif']);
+const ALLOWED_IMAGE_MIME = new Set(['image/jpeg', 'image/png', 'image/webp', 'image/gif']);
 
-  if (mimeMatch || extMatch) {
+const ALLOWED_MEDIA_EXT = new Set([
+  '.jpg',
+  '.jpeg',
+  '.png',
+  '.webp',
+  '.gif',
+  '.mp4',
+  '.webm',
+  '.ogg',
+  '.mov',
+]);
+const ALLOWED_MEDIA_MIME = new Set([
+  'image/jpeg',
+  'image/png',
+  'image/webp',
+  'image/gif',
+  'video/mp4',
+  'video/webm',
+  'video/ogg',
+  'video/quicktime',
+]);
+
+const fileFilter = (req, file, cb) => {
+  const ext = path.extname(file.originalname || '').toLowerCase();
+  const mime = (file.mimetype || '').toLowerCase();
+
+  if (ALLOWED_IMAGE_EXT.has(ext) && ALLOWED_IMAGE_MIME.has(mime)) {
     cb(null, true);
   } else {
-    cb(new Error('Only valid image files (JPG, PNG, WebP, GIF, SVG) are permitted.'), false);
+    cb(new Error('Only valid raster image files (JPG, PNG, WebP, GIF) are permitted.'), false);
   }
 };
 
@@ -106,16 +124,15 @@ export const uploadHeroImage = multer({
 }).single('image');
 
 const mediaFilter = (req, file, cb) => {
-  const allowedTypes = /jpeg|jpg|png|webp|gif|svg\+xml|svg|mp4|webm|ogg|quicktime|mov/;
-  const mimeMatch = allowedTypes.test(file.mimetype);
-  const extMatch = allowedTypes.test(path.extname(file.originalname).toLowerCase());
+  const ext = path.extname(file.originalname || '').toLowerCase();
+  const mime = (file.mimetype || '').toLowerCase();
 
-  if (mimeMatch || extMatch) {
+  if (ALLOWED_MEDIA_EXT.has(ext) && ALLOWED_MEDIA_MIME.has(mime)) {
     cb(null, true);
   } else {
     cb(
       new Error(
-        'Only valid media files (JPG, PNG, WebP, GIF, SVG, MP4, WebM, MOV) are permitted.'
+        'Only valid media files (JPG, PNG, WebP, GIF, MP4, WebM, OGG, MOV) are permitted.'
       ),
       false
     );

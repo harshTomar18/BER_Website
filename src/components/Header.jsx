@@ -1,13 +1,12 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { ChevronDown, Mail } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 import { company, nav, services } from '../config/siteConfig';
 import { INDUSTRIES_DATA } from '../data/industriesData';
 import { SUB_SERVICES_NAV_FALLBACK } from '../data/subServicesNavFallback';
 import { images } from '../config/images';
 import { useConsult } from '../context/ConsultContext';
 import { serviceApi } from '../api';
-import { FacebookIcon, InstagramIcon, LinkedInIcon, WhatsAppIcon } from './SocialIcons';
 import './Header.css';
 
 export default function Header() {
@@ -44,6 +43,19 @@ export default function Header() {
   useEffect(() => {
     close();
   }, [location.pathname]);
+
+  // Lock background scroll while mobile menu is open so only the drawer scrolls
+  useEffect(() => {
+    if (!mobile) return;
+    const prevBodyOverflow = document.body.style.overflow;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+    document.body.style.overflow = 'hidden';
+    document.documentElement.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prevBodyOverflow;
+      document.documentElement.style.overflow = prevHtmlOverflow;
+    };
+  }, [mobile]);
 
   // 1. IntersectionObserver observing top sentinel to guarantee top state reset
   useEffect(() => {
@@ -128,63 +140,6 @@ export default function Header() {
         className={`hd ${isScrolled ? 'hd--scrolled' : ''} ${isHidden ? 'hd--hidden' : 'hd--visible'
           }`}
       >
-        {/* Top Announcement & Quick Contact Bar */}
-        <div className="hd__top">
-          <div className="container hd__top-in">
-            <div className="hd__social">
-              <a
-                href="https://www.facebook.com/people/Find-Injury-Care/61581088291026/"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Facebook"
-                title="Follow us on Facebook"
-                className="hd__social-link hd__social-link--fb"
-              >
-                <FacebookIcon size={14} className="hd__social-icon" />
-                <span>Facebook</span>
-              </a>
-              <a
-                href="https://www.instagram.com/findinjurycare/"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Instagram"
-                title="Follow us on Instagram"
-                className="hd__social-link hd__social-link--ig"
-              >
-                <InstagramIcon size={14} className="hd__social-icon" />
-                <span>Instagram</span>
-              </a>
-              <a
-                href="https://www.linkedin.com/company/find-injury-care/home/"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="LinkedIn"
-                title="Connect on LinkedIn"
-                className="hd__social-link hd__social-link--li"
-              >
-                <LinkedInIcon size={14} className="hd__social-icon" />
-                <span>LinkedIn</span>
-              </a>
-            </div>
-            <div className="hd__contact">
-              <a
-                href={company.whatsapp}
-                target="_blank"
-                rel="noreferrer"
-                className="hd__contact-link hd__contact-link--wa"
-                title="Chat with us on WhatsApp"
-              >
-                <WhatsAppIcon size={14} className="hd__contact-icon hd__contact-icon--wa" />
-                <span>Chat with us</span>
-              </a>
-              <a href={`mailto:${company.email}`} className="hd__contact-link" title="Email us directly">
-                <Mail size={14} className="hd__contact-icon" />
-                <span>Email us</span>
-              </a>
-            </div>
-          </div>
-        </div>
-
         {/* Main Navigation Bar */}
         <div className="hd__main">
           <div className="container hd__main-in">
@@ -195,8 +150,14 @@ export default function Header() {
             {/* Modern Animated Burger Button */}
             <button
               className={`hd__burger ${mobile ? 'is-open' : ''}`}
-              onClick={() => setMobile(!mobile)}
+              onClick={() =>
+                setMobile((prev) => {
+                  if (prev) setOpenMega(null);
+                  return !prev;
+                })
+              }
               aria-label="Toggle navigation"
+              aria-expanded={mobile}
             >
               <span className="hd__burger-line"></span>
               <span className="hd__burger-line"></span>
@@ -204,7 +165,7 @@ export default function Header() {
             </button>
 
             {/* Desktop & Mobile Navigation Links */}
-            <nav className={`hd__nav ${mobile ? 'is-open' : ''}`}>
+            <nav className={`hd__nav ${mobile ? 'is-open' : ''}`} data-lenis-prevent>
               <ul>
                 {nav.map((n) => {
                   const ddKey = n.dropdown === 'industries' ? 'industries' : n.dropdown ? 'services' : null;
@@ -221,7 +182,7 @@ export default function Header() {
                     ['website-designing-development', 'branding-graphic-design-services'],
                     ['ecommerce-website-development', 'mobile-app-development'],
                     ['custom-software-development', 'ai-automation-services'],
-                    ['digital-marketing'],
+                    ['digital-marketing', 'hire-developers'],
                   ];
 
                   const industryCols = [
@@ -295,19 +256,36 @@ export default function Header() {
                     'business-workflow-process-automation-services': 'Workflow Automation',
                     'ai-lead-qualification-crm-automation': 'AI Lead & CRM Automation',
                     'ai-business-intelligence-data-analytics-dashboards': 'AI BI & Analytics Dashboards',
+                    'hire-react-nextjs-developers': 'Hire React & Next.js Devs',
+                    'hire-nodejs-backend-developers': 'Hire Node.js & Backend Devs',
+                    'hire-full-stack-developers': 'Hire Full-Stack Developers',
+                    'hire-mobile-app-developers': 'Hire Mobile App Developers',
+                    'hire-ai-ml-python-developers': 'Hire AI/ML & Python Devs',
                   };
 
                   return (
                     <li
                       key={n.to}
                       className={`${ddKey ? 'has-dd' : ''} ${openMega === ddKey ? 'is-mega-open' : ''}`}
-                      onMouseEnter={() => ddKey && setOpenMega(ddKey)}
-                      onMouseLeave={() => ddKey && setOpenMega(null)}
+                      onMouseEnter={() => {
+                        if (ddKey && window.innerWidth > 992) setOpenMega(ddKey);
+                      }}
+                      onMouseLeave={() => {
+                        if (ddKey && window.innerWidth > 992) setOpenMega(null);
+                      }}
                     >
                       <NavLink
                         to={n.to}
                         end={n.to === '/'}
-                        onClick={close}
+                        onClick={(e) => {
+                          if (ddKey && window.innerWidth <= 992) {
+                            e.preventDefault();
+                            setOpenMega((prev) => (prev === ddKey ? null : ddKey));
+                            return;
+                          }
+                          close();
+                        }}
+                        aria-expanded={ddKey ? openMega === ddKey : undefined}
                         className={({ isActive }) => (isActive ? 'active' : '')}
                       >
                         <span>{n.label}</span>
@@ -317,6 +295,13 @@ export default function Header() {
                       {ddKey === 'services' && (
                         <div className="hd__mega" role="region" aria-label="Services Mega Menu">
                           <div className="container hd__mega-grid">
+                            <Link
+                              to="/services-we-provide"
+                              className="hd__mega-all-link"
+                              onClick={close}
+                            >
+                              View All Services →
+                            </Link>
                             {serviceCols.map((colSlugs, cIdx) => (
                               <div key={cIdx} className="hd__mega-col">
                                 {colSlugs.map((slug) => {
@@ -352,7 +337,7 @@ export default function Header() {
                             ))}
 
                             <div className="hd__mega-promo">
-                              <span className="hd__mega-promo-tag">7 Practices • 36 Solutions</span>
+                              <span className="hd__mega-promo-tag">8 Practices • 41 Solutions</span>
                               <h4>Grow Your Business</h4>
                               <p>
                                 Create high-converting websites, mobile apps, and AI-driven digital solutions for your brand.
@@ -375,6 +360,13 @@ export default function Header() {
                       {ddKey === 'industries' && (
                         <div className="hd__mega" role="region" aria-label="Industries Mega Menu">
                           <div className="container hd__mega-grid">
+                            <Link
+                              to="/industries"
+                              className="hd__mega-all-link"
+                              onClick={close}
+                            >
+                              View All Industries →
+                            </Link>
                             {industryCols.map((col) => (
                               <div key={col.heading} className="hd__mega-col">
                                 <div className="hd__mega-group">

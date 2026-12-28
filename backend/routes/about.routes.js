@@ -5,7 +5,7 @@ import {
   updateAdminAbout,
   uploadAboutImageHandler,
 } from '../controllers/about.controller.js';
-import { requireAuth } from '../middlewares/auth.middleware.js';
+import { requireAuth, requirePermission } from '../middlewares/auth.middleware.js';
 import { uploadAboutImage } from '../middlewares/upload.middleware.js';
 
 const router = Router();
@@ -14,8 +14,8 @@ const router = Router();
 router.get('/', getPublicAbout);
 
 // Protected Admin routes
-router.get('/admin', requireAuth, getAdminAbout);
-router.put('/admin', requireAuth, updateAdminAbout);
-router.post('/admin/upload-image', requireAuth, uploadAboutImage, uploadAboutImageHandler);
+router.get('/admin', requireAuth, requirePermission('about'), getAdminAbout);
+router.put('/admin', requireAuth, requirePermission('about'), updateAdminAbout);
+router.post('/admin/upload-image', requireAuth, requirePermission('about'), uploadAboutImage, uploadAboutImageHandler);
 
 export default router;

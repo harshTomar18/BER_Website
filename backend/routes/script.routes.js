@@ -7,7 +7,7 @@ import {
   toggleScriptActive,
   deleteScript,
 } from '../controllers/script.controller.js';
-import { requireAuth } from '../middlewares/auth.middleware.js';
+import { requireAuth, requirePermission } from '../middlewares/auth.middleware.js';
 
 const router = express.Router();
 
@@ -15,10 +15,10 @@ const router = express.Router();
 router.get('/public', getPublicActiveScripts);
 
 // Protected: Admin Management Routes
-router.get('/', requireAuth, getAdminScripts);
-router.post('/', requireAuth, createScript);
-router.put('/:id', requireAuth, updateScript);
-router.patch('/:id/toggle', requireAuth, toggleScriptActive);
-router.delete('/:id', requireAuth, deleteScript);
+router.get('/', requireAuth, requirePermission('scripts'), getAdminScripts);
+router.post('/', requireAuth, requirePermission('scripts'), createScript);
+router.put('/:id', requireAuth, requirePermission('scripts'), updateScript);
+router.patch('/:id/toggle', requireAuth, requirePermission('scripts'), toggleScriptActive);
+router.delete('/:id', requireAuth, requirePermission('scripts'), deleteScript);
 
 export default router;

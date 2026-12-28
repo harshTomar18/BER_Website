@@ -1,6 +1,7 @@
 import Blog from '../models/Blog.model.js';
 import BlogCategory from '../models/BlogCategory.model.js';
 import { apiResponse } from '../utils/apiResponse.js';
+import { escapeRegex } from '../utils/escapeRegex.js';
 
 // Helper to convert title into URL-friendly slug
 const slugify = (text) => {
@@ -241,10 +242,11 @@ export const getAdminBlogs = async (req, res, next) => {
       filter.category = category;
     }
     if (search && search.trim()) {
+      const q = escapeRegex(search);
       filter.$or = [
-        { title: { $regex: search.trim(), $options: 'i' } },
-        { slug: { $regex: search.trim(), $options: 'i' } },
-        { category: { $regex: search.trim(), $options: 'i' } },
+        { title: { $regex: q, $options: 'i' } },
+        { slug: { $regex: q, $options: 'i' } },
+        { category: { $regex: q, $options: 'i' } },
       ];
     }
 

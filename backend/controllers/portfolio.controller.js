@@ -1,5 +1,6 @@
 import Portfolio from '../models/Portfolio.model.js';
 import ApiResponse from '../utils/apiResponse.js';
+import { escapeRegex } from '../utils/escapeRegex.js';
 
 export const DEFAULT_PORTFOLIO_PROJECTS = [
   {
@@ -209,7 +210,7 @@ export const getAdminPortfolio = async (req, res, next) => {
     }
 
     if (search) {
-      const q = search.trim();
+      const q = escapeRegex(search);
       query.$or = [
         { title: { $regex: q, $options: 'i' } },
         { client: { $regex: q, $options: 'i' } },

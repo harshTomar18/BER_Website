@@ -2,6 +2,24 @@ import jwt from 'jsonwebtoken';
 import { AdminUser } from '../models/AdminUser.model.js';
 import { config } from '../config/env.js';
 import { ApiResponse } from '../utils/apiResponse.js';
+import { ALL_PERMISSIONS } from '../constants/permissions.js';
+
+const formatAdminProfile = (admin) => ({
+  id: admin._id,
+  _id: admin._id,
+  name: admin.name,
+  email: admin.email,
+  role: admin.role,
+  isActive: admin.isActive !== false,
+  permissions:
+    admin.role === 'superadmin'
+      ? ALL_PERMISSIONS
+      : Array.isArray(admin.permissions)
+        ? admin.permissions
+        : [],
+  lastLogin: admin.lastLogin,
+  createdAt: admin.createdAt,
+});
 
 /**
  * Generate signed JWT token
@@ -40,6 +58,15 @@ export const loginAdmin = async (req, res, next) => {
       return ApiResponse.error(res, 'Invalid email or password credentials.', 401);
     }
 
+    // Block deactivated accounts
+    if (admin.isActive === false) {
+      return ApiResponse.error(
+        res,
+        'Your admin account has been deactivated. Contact a Super Admin.',
+        403
+      );
+    }
+
     // Verify Password Hash
     const isMatch = await admin.comparePassword(password);
     if (!isMatch) {
@@ -53,13 +80,7 @@ export const loginAdmin = async (req, res, next) => {
     // Generate JWT token
     const token = generateToken(admin);
 
-    const adminProfile = {
-      id: admin._id,
-      name: admin.name,
-      email: admin.email,
-      role: admin.role,
-      lastLogin: admin.lastLogin,
-    };
+    const adminProfile = formatAdminProfile(admin);
 
     console.log(`🔐 [Admin Auth] Successful login for: ${admin.email}`);
 
@@ -84,7 +105,7 @@ export const getMe = async (req, res) => {
   return ApiResponse.success(
     res,
     {
-      admin: req.admin,
+      admin: formatAdminProfile(req.admin),
     },
     'Admin profile retrieved.'
   );
@@ -97,14 +118,19 @@ export const seedDefaultAdmin = async () => {
   try {
     const count = await AdminUser.countDocuments();
     if (count === 0) {
+      if (!config.adminDefaultPassword) {
+        console.warn('⚠️ [Admin Seed Skipped] ADMIN_DEFAULT_PASSWORD is not set.');
+        return;
+      }
       await AdminUser.create({
         name: 'Admin',
         email: config.adminDefaultEmail,
         password: config.adminDefaultPassword,
         role: 'superadmin',
+        permissions: ALL_PERMISSIONS,
+        isActive: true,
       });
       console.log(`👑 [Admin Seeded] Default admin created: ${config.adminDefaultEmail}`);
-      console.log(`🔑 [Admin Credentials] Password: ${config.adminDefaultPassword}`);
     }
   } catch (err) {
     console.error('❌ Error seeding default admin:', err.message);

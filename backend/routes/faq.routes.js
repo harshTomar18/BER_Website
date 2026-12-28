@@ -7,7 +7,7 @@ import {
   deleteFaq,
   reorderFaqs,
 } from '../controllers/faq.controller.js';
-import { requireAuth } from '../middlewares/auth.middleware.js';
+import { requireAuth, requirePermission } from '../middlewares/auth.middleware.js';
 
 const router = Router();
 
@@ -15,10 +15,10 @@ const router = Router();
 router.get('/', getPublicFaqs);
 
 // Protected Admin routes
-router.get('/admin', requireAuth, getAdminFaqs);
-router.post('/admin', requireAuth, createFaq);
-router.put('/admin/reorder', requireAuth, reorderFaqs);
-router.put('/admin/:id', requireAuth, updateFaq);
-router.delete('/admin/:id', requireAuth, deleteFaq);
+router.get('/admin', requireAuth, requirePermission('faqs'), getAdminFaqs);
+router.post('/admin', requireAuth, requirePermission('faqs'), createFaq);
+router.put('/admin/reorder', requireAuth, requirePermission('faqs'), reorderFaqs);
+router.put('/admin/:id', requireAuth, requirePermission('faqs'), updateFaq);
+router.delete('/admin/:id', requireAuth, requirePermission('faqs'), deleteFaq);
 
 export default router;

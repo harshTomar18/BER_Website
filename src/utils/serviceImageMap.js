@@ -6,6 +6,7 @@ export const MAIN_SERVICE_IMAGE_MAP = {
   'digital-marketing': '/images/services/cards/digital-marketing.jpg',
   'branding-graphic-design-services': '/images/services/cards/branding-graphic-design-services.jpg',
   'ai-automation-services': '/images/services/cards/ai-automation-services.jpg',
+  'hire-developers': '/images/services/cards/custom-software-development.jpg',
 };
 
 export const SUB_SERVICE_IMAGE_MAP = {
@@ -58,6 +59,13 @@ export const SUB_SERVICE_IMAGE_MAP = {
   'business-workflow-process-automation-services': '/images/services/inner/automated-multi-app-workflows.jpg',
   'ai-lead-qualification-crm-automation': '/images/services/inner/ai-automation-services.jpg',
   'ai-business-intelligence-data-analytics-dashboards': '/images/services/inner/real-time-analytics-and-bi-dashboards.jpg',
+
+  // H. Hire Developers
+  'hire-react-nextjs-developers': '/images/services/cards/custom-nextjs-react-web-development-services.jpg',
+  'hire-nodejs-backend-developers': '/images/services/inner/microservices-and-rest-graphql-apis.jpg',
+  'hire-full-stack-developers': '/images/services/cards/custom-software-development.jpg',
+  'hire-mobile-app-developers': '/images/services/inner/cross-platform-flutter-and-react-native.jpg',
+  'hire-ai-ml-python-developers': '/images/services/cards/ai-automation-services.jpg',
 };
 
 export function resolveMainServiceImage(svc, fallback) {

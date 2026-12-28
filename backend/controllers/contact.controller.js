@@ -3,6 +3,7 @@ import Blog from '../models/Blog.model.js';
 import Service from '../models/Service.model.js';
 import Showcase from '../models/Showcase.model.js';
 import { ApiResponse } from '../utils/apiResponse.js';
+import { escapeRegex } from '../utils/escapeRegex.js';
 import { sendLeadNotificationEmail } from '../utils/mailer.js';
 
 export const submitInquiry = async (req, res, next) => {
@@ -82,7 +83,7 @@ export const getInquiries = async (req, res, next) => {
       filter.status = req.query.status;
     }
     if (req.query.search) {
-      const q = req.query.search.trim();
+      const q = escapeRegex(req.query.search);
       filter.$or = [
         { name: { $regex: q, $options: 'i' } },
         { email: { $regex: q, $options: 'i' } },

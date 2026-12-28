@@ -26,12 +26,12 @@
 }
 
 /* 4-Column Grid Layout with proportional column widths */
-.ft__grid {
+.ft .ft__grid {
   display: grid;
   grid-template-columns: 1.35fr 0.9fr 1.55fr 1.3fr;
   gap: 44px;
-  padding-top: 52px;
-  padding-bottom: 42px;
+  padding-top: 64px;
+  padding-bottom: 48px;
   align-items: start;
 }
 
@@ -310,20 +310,20 @@
    RESPONSIVE DESIGN
    ----------------------------------------------------- */
 @media (max-width: 1024px) {
-  .ft__grid {
+  .ft .ft__grid {
     grid-template-columns: 1fr 1fr;
     gap: 40px;
-    padding-top: 55px;
-    padding-bottom: 45px;
+    padding-top: 56px;
+    padding-bottom: 44px;
   }
 }
 
 @media (max-width: 600px) {
-  .ft__grid {
+  .ft .ft__grid {
     grid-template-columns: 1fr;
     gap: 32px;
-    padding-top: 45px;
-    padding-bottom: 35px;
+    padding-top: 48px;
+    padding-bottom: 36px;
   }
 
   .ft__bottom-in {

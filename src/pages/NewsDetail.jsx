@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import DOMPurify from 'dompurify';
 import {
   Calendar,
   Clock,
@@ -105,18 +106,18 @@ export default function NewsDetail() {
     setMetaTag('property', 'og:description', blog.seo?.ogDescription || blog.excerpt || '');
     setMetaTag('property', 'og:image', blog.seo?.ogImage || blog.featuredImage || '');
     setMetaTag('property', 'og:type', 'article');
-    setMetaTag('property', 'og:url', window.location.href);
+    const selfCanonical = `${window.location.origin}${window.location.pathname.replace(/\/+$/, '')}`;
+    const finalCanonical = blog.seo?.canonicalUrl?.trim() || selfCanonical;
+    setMetaTag('property', 'og:url', finalCanonical);
 
-    // Canonical link
-    if (blog.seo?.canonicalUrl) {
-      let canonicalEl = document.querySelector('link[rel="canonical"]');
-      if (!canonicalEl) {
-        canonicalEl = document.createElement('link');
-        canonicalEl.setAttribute('rel', 'canonical');
-        document.head.appendChild(canonicalEl);
-      }
-      canonicalEl.setAttribute('href', blog.seo.canonicalUrl);
+    // Canonical link (uses explicit blog canonical if set, otherwise self-referencing clean URL)
+    let canonicalEl = document.querySelector('link[rel="canonical"]');
+    if (!canonicalEl) {
+      canonicalEl = document.createElement('link');
+      canonicalEl.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonicalEl);
     }
+    canonicalEl.setAttribute('href', finalCanonical);
 
     // Dynamic JSON-LD Schema Markup
     const schemaScriptId = 'blog-schema-jsonld';
@@ -361,10 +362,12 @@ export default function NewsDetail() {
               </div>
             )}
 
-            {/* Rich Article Body Content */}
+            {/* Rich Article Body Content (sanitized against XSS) */}
             <div
               className="bdt-content-body"
-              dangerouslySetInnerHTML={{ __html: processedContent }}
+              dangerouslySetInnerHTML={{
+                __html: DOMPurify.sanitize(processedContent || ''),
+              }}
             />
 
             {/* =====================================================

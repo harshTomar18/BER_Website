@@ -8,23 +8,23 @@ import {
 } from '../controllers/contact.controller.js';
 import { validateContactInput } from '../middlewares/validate.middleware.js';
 import { rateLimiter } from '../middlewares/rateLimiter.middleware.js';
-import { requireAuth } from '../middlewares/auth.middleware.js';
+import { requireAuth, requirePermission } from '../middlewares/auth.middleware.js';
 
 const router = Router();
 
 // PUBLIC: Submit Contact / Consultation Form
 router.post('/', rateLimiter({ windowMs: 60 * 1000, max: 15 }), validateContactInput, submitInquiry);
 
-// PROTECTED (Admin Only): Dashboard metrics
-router.get('/stats', requireAuth, getDashboardStats);
+// PROTECTED: Dashboard metrics (allowed for leads or overview)
+router.get('/stats', requireAuth, requirePermission('leads', 'overview'), getDashboardStats);
 
-// PROTECTED (Admin Only): Retrieve all inquiries
-router.get('/', requireAuth, getInquiries);
+// PROTECTED: Retrieve all inquiries
+router.get('/', requireAuth, requirePermission('leads'), getInquiries);
 
-// PROTECTED (Admin Only): Update inquiry status
-router.patch('/:id/status', requireAuth, updateInquiryStatus);
+// PROTECTED: Update inquiry status
+router.patch('/:id/status', requireAuth, requirePermission('leads'), updateInquiryStatus);
 
-// PROTECTED (Admin Only): Delete inquiry
-router.delete('/:id', requireAuth, deleteInquiry);
+// PROTECTED: Delete inquiry
+router.delete('/:id', requireAuth, requirePermission('leads'), deleteInquiry);
 
 export default router;

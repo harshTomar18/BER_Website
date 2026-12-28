@@ -5,7 +5,7 @@ import {
   updateAdminFestive,
   uploadFestiveMediaHandler,
 } from '../controllers/festive.controller.js';
-import { requireAuth } from '../middlewares/auth.middleware.js';
+import { requireAuth, requirePermission } from '../middlewares/auth.middleware.js';
 import { uploadFestiveMedia } from '../middlewares/upload.middleware.js';
 
 const router = Router();
@@ -14,8 +14,8 @@ const router = Router();
 router.get('/', getPublicFestive);
 
 // Protected Admin
-router.get('/admin', requireAuth, getAdminFestive);
-router.put('/admin', requireAuth, updateAdminFestive);
-router.post('/admin/upload-media', requireAuth, uploadFestiveMedia, uploadFestiveMediaHandler);
+router.get('/admin', requireAuth, requirePermission('festive'), getAdminFestive);
+router.put('/admin', requireAuth, requirePermission('festive'), updateAdminFestive);
+router.post('/admin/upload-media', requireAuth, requirePermission('festive'), uploadFestiveMedia, uploadFestiveMediaHandler);
 
 export default router;

@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
+import DOMPurify from 'dompurify';
 import {
   Save,
   ArrowLeft,
@@ -1357,7 +1358,11 @@ export default function AdminBlogEditor() {
 
                 <div
                   className="abe-preview-content"
-                  dangerouslySetInnerHTML={{ __html: formData.content || '<p>No content entered yet.</p>' }}
+                  dangerouslySetInnerHTML={{
+                    __html: DOMPurify.sanitize(
+                      formData.content || '<p>No content entered yet.</p>'
+                    ),
+                  }}
                 />
               </div>
             </div>

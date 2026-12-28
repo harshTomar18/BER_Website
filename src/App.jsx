@@ -48,6 +48,7 @@ const AdminFaqManager = lazy(() => import('./admin/pages/AdminFaqManager'));
 const AdminSeoManager = lazy(() => import('./admin/pages/AdminSeoManager'));
 const AdminScriptManager = lazy(() => import('./admin/pages/AdminScriptManager'));
 const AdminFestiveManager = lazy(() => import('./admin/pages/AdminFestiveManager'));
+const AdminUsersManager = lazy(() => import('./admin/pages/AdminUsersManager'));
 
 const PageLoader = () => (
   <div style={{ minHeight: '60vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
@@ -117,7 +118,7 @@ export default function App() {
             <Route
               path="/admin/dashboard"
               element={
-                <ProtectedRoute>
+                <ProtectedRoute requiredPermission="overview">
                   <AdminDashboard />
                 </ProtectedRoute>
               }
@@ -125,7 +126,7 @@ export default function App() {
             <Route
               path="/admin"
               element={
-                <ProtectedRoute>
+                <ProtectedRoute requiredPermission="overview">
                   <AdminDashboard />
                 </ProtectedRoute>
               }
@@ -133,7 +134,7 @@ export default function App() {
             <Route
               path="/admin/inquiries"
               element={
-                <ProtectedRoute>
+                <ProtectedRoute requiredPermission="leads">
                   <AdminInquiries />
                 </ProtectedRoute>
               }
@@ -141,7 +142,7 @@ export default function App() {
             <Route
               path="/admin/blogs"
               element={
-                <ProtectedRoute>
+                <ProtectedRoute requiredPermission="blogs">
                   <AdminBlogList />
                 </ProtectedRoute>
               }
@@ -149,7 +150,7 @@ export default function App() {
             <Route
               path="/admin/blogs/new"
               element={
-                <ProtectedRoute>
+                <ProtectedRoute requiredPermission="blogs">
                   <AdminBlogEditor />
                 </ProtectedRoute>
               }
@@ -157,7 +158,7 @@ export default function App() {
             <Route
               path="/admin/blogs/edit/:id"
               element={
-                <ProtectedRoute>
+                <ProtectedRoute requiredPermission="blogs">
                   <AdminBlogEditor />
                 </ProtectedRoute>
               }
@@ -165,7 +166,7 @@ export default function App() {
             <Route
               path="/admin/categories"
               element={
-                <ProtectedRoute>
+                <ProtectedRoute requiredPermission="categories">
                   <AdminCategories />
                 </ProtectedRoute>
               }
@@ -173,7 +174,7 @@ export default function App() {
             <Route
               path="/admin/hero"
               element={
-                <ProtectedRoute>
+                <ProtectedRoute requiredPermission="hero">
                   <AdminHeroManager />
                 </ProtectedRoute>
               }
@@ -181,7 +182,7 @@ export default function App() {
             <Route
               path="/admin/about"
               element={
-                <ProtectedRoute>
+                <ProtectedRoute requiredPermission="about">
                   <AdminAboutManager />
                 </ProtectedRoute>
               }
@@ -189,7 +190,7 @@ export default function App() {
             <Route
               path="/admin/services"
               element={
-                <ProtectedRoute>
+                <ProtectedRoute requiredPermission="services">
                   <AdminServicesManager />
                 </ProtectedRoute>
               }
@@ -197,7 +198,7 @@ export default function App() {
             <Route
               path="/admin/showcase"
               element={
-                <ProtectedRoute>
+                <ProtectedRoute requiredPermission="showcase">
                   <AdminShowcaseManager />
                 </ProtectedRoute>
               }
@@ -205,7 +206,7 @@ export default function App() {
             <Route
               path="/admin/portfolio"
               element={
-                <ProtectedRoute>
+                <ProtectedRoute requiredPermission="portfolio">
                   <AdminPortfolioManager />
                 </ProtectedRoute>
               }
@@ -213,7 +214,7 @@ export default function App() {
             <Route
               path="/admin/faqs"
               element={
-                <ProtectedRoute>
+                <ProtectedRoute requiredPermission="faqs">
                   <AdminFaqManager />
                 </ProtectedRoute>
               }
@@ -221,7 +222,7 @@ export default function App() {
             <Route
               path="/admin/seo"
               element={
-                <ProtectedRoute>
+                <ProtectedRoute requiredPermission={['seo', 'sitemap']}>
                   <AdminSeoManager />
                 </ProtectedRoute>
               }
@@ -229,7 +230,7 @@ export default function App() {
             <Route
               path="/admin/seo/scripts"
               element={
-                <ProtectedRoute>
+                <ProtectedRoute requiredPermission="scripts">
                   <AdminScriptManager />
                 </ProtectedRoute>
               }
@@ -237,7 +238,7 @@ export default function App() {
             <Route
               path="/admin/festive"
               element={
-                <ProtectedRoute>
+                <ProtectedRoute requiredPermission="festive">
                   <AdminFestiveManager />
                 </ProtectedRoute>
               }
@@ -245,8 +246,16 @@ export default function App() {
             <Route
               path="/admin/scripts"
               element={
-                <ProtectedRoute>
+                <ProtectedRoute requiredPermission="scripts">
                   <AdminScriptManager />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/admin/users"
+              element={
+                <ProtectedRoute requiredPermission="users">
+                  <AdminUsersManager />
                 </ProtectedRoute>
               }
             />

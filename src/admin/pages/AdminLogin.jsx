@@ -11,14 +11,14 @@ export default function AdminLogin() {
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(false);
 
-  const { login, isAuthenticated } = useAdminAuth();
+  const { login, isAuthenticated, getFirstAllowedPath } = useAdminAuth();
   const navigate = useNavigate();
   const location = useLocation();
 
   // Redirect if already logged in
   useEffect(() => {
     if (isAuthenticated) {
-      const destination = location.state?.from?.pathname || '/admin/dashboard';
+      const destination = location.state?.from?.pathname || getFirstAllowedPath() || '/admin/dashboard';
       navigate(destination, { replace: true });
     }
   }, [isAuthenticated, navigate, location]);
@@ -37,8 +37,28 @@ export default function AdminLogin() {
     setLoading(true);
 
     try {
-      await login(email, password);
-      navigate('/admin/dashboard', { replace: true });
+      const res = await login(email, password);
+      const loggedAdmin = res?.data?.admin;
+      const perms = loggedAdmin?.role === 'superadmin' ? ['overview'] : (loggedAdmin?.permissions || []);
+      const order = [
+        { perm: 'overview', path: '/admin/dashboard' },
+        { perm: 'leads', path: '/admin/inquiries' },
+        { perm: 'hero', path: '/admin/hero' },
+        { perm: 'about', path: '/admin/about' },
+        { perm: 'services', path: '/admin/services' },
+        { perm: 'showcase', path: '/admin/showcase' },
+        { perm: 'portfolio', path: '/admin/portfolio' },
+        { perm: 'festive', path: '/admin/festive' },
+        { perm: 'blogs', path: '/admin/blogs' },
+        { perm: 'categories', path: '/admin/categories' },
+        { perm: 'faqs', path: '/admin/faqs' },
+        { perm: 'seo', path: '/admin/seo' },
+        { perm: 'sitemap', path: '/admin/seo?tab=sitemap' },
+        { perm: 'scripts', path: '/admin/seo/scripts' },
+        { perm: 'users', path: '/admin/users' },
+      ];
+      const next = order.find((o) => perms.includes(o.perm))?.path || '/admin/dashboard';
+      navigate(next, { replace: true });
     } catch (err) {
       console.error('Login submission failed:', err);
       setError(err.message || 'Invalid email or password credentials.');

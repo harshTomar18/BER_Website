@@ -12,13 +12,18 @@ export const notFoundHandler = (req, res, next) => {
 export const globalErrorHandler = (err, req, res, next) => {
   console.error('🔥 [Unhandled Error]:', err);
 
-  const statusCode = err.statusCode || 500;
-  const message = err.message || 'Internal Server Error';
+  const isCorsError = typeof err.message === 'string' && err.message.includes('not allowed by CORS');
+  const statusCode = isCorsError ? 403 : err.statusCode || 500;
+  const isProd = config.env === 'production';
+  const message =
+    isProd && statusCode >= 500
+      ? 'Internal Server Error'
+      : err.message || 'Internal Server Error';
 
   return ApiResponse.error(
     res,
     message,
     statusCode,
-    config.env === 'development' ? { stack: err.stack } : null
+    !isProd ? { stack: err.stack } : null
   );
 };

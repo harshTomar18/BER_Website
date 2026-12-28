@@ -1,5 +1,6 @@
 import Faq from '../models/Faq.model.js';
 import { apiResponse } from '../utils/apiResponse.js';
+import { escapeRegex } from '../utils/escapeRegex.js';
 
 // Default FAQs categorized by page
 export const DEFAULT_PAGE_FAQS = {
@@ -331,7 +332,7 @@ export const getPublicFaqs = async (req, res) => {
     }
 
     if (search && search.trim()) {
-      const reg = new RegExp(search.trim(), 'i');
+      const reg = new RegExp(escapeRegex(search), 'i');
       conditions.push({
         $or: [{ question: reg }, { answer: reg }, { category: reg }],
       });

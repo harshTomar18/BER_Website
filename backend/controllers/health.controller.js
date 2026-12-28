@@ -22,7 +22,7 @@ export const getHealth = (req, res) => {
   return ApiResponse.success(
     res,
     healthData,
-    isDbConnected ? 'All systems operational' : 'Database disconnected or initializing (check MONGODB_URI in Vercel settings)',
+    isDbConnected ? 'All systems operational' : 'Database disconnected or initializing (check MONGODB_URI in .env)',
     200
   );
 };

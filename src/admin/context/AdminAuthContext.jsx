@@ -67,10 +67,48 @@ export const AdminAuthProvider = ({ children }) => {
     setAdmin(null);
   };
 
+  const isSuperAdmin = admin?.role === 'superadmin';
+
+  const hasPermission = (permission) => {
+    if (!admin) return false;
+    if (isSuperAdmin) return true;
+    if (!permission) return true;
+    const perms = Array.isArray(admin.permissions) ? admin.permissions : [];
+    if (Array.isArray(permission)) {
+      return permission.some((p) => perms.includes(p));
+    }
+    return perms.includes(permission);
+  };
+
+  const getFirstAllowedPath = () => {
+    const order = [
+      { perm: 'overview', path: '/admin/dashboard' },
+      { perm: 'leads', path: '/admin/inquiries' },
+      { perm: 'hero', path: '/admin/hero' },
+      { perm: 'about', path: '/admin/about' },
+      { perm: 'services', path: '/admin/services' },
+      { perm: 'showcase', path: '/admin/showcase' },
+      { perm: 'portfolio', path: '/admin/portfolio' },
+      { perm: 'festive', path: '/admin/festive' },
+      { perm: 'blogs', path: '/admin/blogs' },
+      { perm: 'categories', path: '/admin/categories' },
+      { perm: 'faqs', path: '/admin/faqs' },
+      { perm: 'seo', path: '/admin/seo' },
+      { perm: 'sitemap', path: '/admin/seo?tab=sitemap' },
+      { perm: 'scripts', path: '/admin/seo/scripts' },
+      { perm: 'users', path: '/admin/users' },
+    ];
+    const match = order.find((item) => hasPermission(item.perm));
+    return match ? match.path : '/admin/login';
+  };
+
   const value = {
     token,
     admin,
     isAuthenticated: Boolean(token && admin),
+    isSuperAdmin,
+    hasPermission,
+    getFirstAllowedPath,
     loading,
     login,
     logout,

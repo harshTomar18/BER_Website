@@ -181,6 +181,36 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>http://localhost:5173/services-we-provide/hire-developers/hire-ai-ml-python-developers</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>http://localhost:5173/services-we-provide/hire-developers/hire-full-stack-developers</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>http://localhost:5173/services-we-provide/hire-developers/hire-mobile-app-developers</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>http://localhost:5173/services-we-provide/hire-developers/hire-nodejs-backend-developers</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>http://localhost:5173/services-we-provide/hire-developers/hire-react-nextjs-developers</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>http://localhost:5173/services-we-provide/mobile-app-development/app-maintenance-upgrades-app-store-optimization</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
@@ -297,6 +327,12 @@
   <url>
     <loc>http://localhost:5173/services-we-provide/ecommerce-website-development</loc>
     <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>http://localhost:5173/services-we-provide/hire-developers</loc>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>

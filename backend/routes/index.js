@@ -13,11 +13,13 @@ import portfolioRoutes from './portfolio.routes.js';
 import sitemapRoutes from './sitemap.routes.js';
 import scriptRoutes from './script.routes.js';
 import festiveRoutes from './festive.routes.js';
+import userRoutes from './user.routes.js';
 
 const apiRouter = Router();
 
 // Version 1 API routes
 apiRouter.use('/auth', authRoutes);
+apiRouter.use('/users', userRoutes);
 apiRouter.use('/contact', contactRoutes);
 apiRouter.use('/health', healthRoutes);
 apiRouter.use('/blogs', blogRoutes);

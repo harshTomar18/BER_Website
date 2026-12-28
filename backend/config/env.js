@@ -9,15 +9,30 @@ const __dirname = path.dirname(__filename);
 dotenv.config({ path: path.resolve(__dirname, '../.env') });
 dotenv.config();
 
+const isProduction = process.env.NODE_ENV === 'production';
+
+if (isProduction) {
+  if (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 24) {
+    throw new Error('[Security] JWT_SECRET must be set to a strong value (24+ chars) in production.');
+  }
+  if (!process.env.MONGODB_URI) {
+    throw new Error('[Security] MONGODB_URI must be set in production.');
+  }
+}
+
 export const config = {
   env: process.env.NODE_ENV || 'development',
   port: parseInt(process.env.PORT || '5050', 10),
   mongoUri: process.env.MONGODB_URI,
   clientUrl: process.env.CLIENT_URL || 'http://localhost:5173',
-  jwtSecret: process.env.JWT_SECRET || 'ber_media_enterprise_jwt_secret_key_2026_x89a!secure',
+  jwtSecret:
+    process.env.JWT_SECRET ||
+    (isProduction ? '' : 'dev_only_local_jwt_secret_change_in_production_2026'),
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || '24h',
   adminDefaultEmail: process.env.ADMIN_DEFAULT_EMAIL || 'admin@thebermedia.com',
-  adminDefaultPassword: process.env.ADMIN_DEFAULT_PASSWORD || 'BerAdmin@2026',
+  adminDefaultPassword:
+    process.env.ADMIN_DEFAULT_PASSWORD ||
+    (isProduction ? '' : 'BerAdmin@2026'),
   smtp: {
     host: process.env.SMTP_HOST || 'smtp.gmail.com',
     port: parseInt(process.env.SMTP_PORT || '465', 10),
@@ -34,5 +49,5 @@ export const config = {
 };
 
 if (!config.mongoUri) {
-  console.warn('⚠️ [MongoDB Warning]: MONGODB_URI is not set. Ensure it is added in Vercel Environment Variables.');
+  console.warn('⚠️ [MongoDB Warning]: MONGODB_URI is not set in environment variables.');
 }

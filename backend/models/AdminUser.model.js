@@ -25,8 +25,16 @@ const AdminUserSchema = new mongoose.Schema(
     },
     role: {
       type: String,
-      enum: ['superadmin', 'admin'],
-      default: 'superadmin',
+      enum: ['superadmin', 'admin', 'editor', 'seo_manager', 'lead_manager', 'custom'],
+      default: 'custom',
+    },
+    permissions: {
+      type: [String],
+      default: [],
+    },
+    isActive: {
+      type: Boolean,
+      default: true,
     },
     lastLogin: {
       type: Date,

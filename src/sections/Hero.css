@@ -49,13 +49,13 @@
   position: relative;
   z-index: 3;
   display: grid;
-  grid-template-columns: 1.08fr 0.92fr;
-  gap: clamp(28px, 4vw, 56px);
+  grid-template-columns: 1.18fr 0.82fr;
+  gap: clamp(24px, 3vw, 40px);
   align-items: center;
 }
 
 .ch-hero-copy {
-  max-width: 640px;
+  max-width: 720px;
 }
 
 .ch-eyebrow {
@@ -87,8 +87,8 @@
 
 .ch-h1 {
   font-weight: 300;
-  font-size: clamp(30px, 3.1vw, 52px);
-  line-height: 1.1;
+  font-size: clamp(38px, 3.6vw, 52px);
+  line-height: 1.08;
   letter-spacing: -0.025em;
   margin: 0;
 }
@@ -143,23 +143,23 @@
 
 /* CTA Row */
 .ch-cta-row {
-  margin-top: 32px;
+  margin-top: 38px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 20px;
+  gap: 24px;
 }
 
 .ch-btn-primary {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   background: var(--ink);
   color: var(--sand);
   border: none;
   border-radius: 999px;
-  padding: 13px 24px;
-  font-size: 13.5px;
+  padding: 16px 32px;
+  font-size: 16px;
   font-weight: 500;
   cursor: pointer;
   transition: transform 0.25s var(--ease), background-color 0.25s ease;
@@ -172,11 +172,11 @@
 }
 
 .ch-btn-link {
-  font-size: 13.5px;
+  font-size: 16px;
   font-weight: 500;
   color: var(--grey);
   border-bottom: 1px solid rgba(42, 33, 27, 0.28);
-  padding-bottom: 3px;
+  padding-bottom: 4px;
   text-decoration: none;
   transition: color 0.25s ease, border-color 0.25s ease;
 }
@@ -187,7 +187,7 @@
 }
 
 .ch-features {
-  margin-top: 28px;
+  margin-top: 34px;
   display: flex;
   flex-wrap: wrap;
   gap: 18px;
@@ -196,17 +196,18 @@
 .ch-feature-item {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  font-size: 11px;
-  letter-spacing: 0.2em;
+  gap: 9px;
+  font-size: 12px;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--ink);
   opacity: 0.78;
+  white-space: nowrap;
 }
 
 .ch-feature-dash {
-  width: 18px;
-  height: 1px;
+  width: 22px;
+  height: 1.5px;
   background: var(--acc);
 }
 
@@ -364,7 +365,7 @@
   }
 
   .ch-h1 {
-    font-size: clamp(26px, 2.75vw, 39px);
+    font-size: clamp(34px, 3.5vw, 48px);
   }
 }
 
@@ -378,6 +379,14 @@
     grid-template-columns: 1fr;
     gap: 32px;
   }
+
+  .ch-hero-visual {
+    order: -1;
+  }
+
+  .ch-hero-copy {
+    order: 1;
+  }
 }
 
 @media (max-width: 640px) {
@@ -386,7 +395,7 @@
   }
 
   .ch-h1 {
-    font-size: 34px;
+    font-size: 40px;
   }
 
   .ch-frame-stat {

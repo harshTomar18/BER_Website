@@ -5,7 +5,7 @@ import {
   upsertSeo,
   uploadSeoImageHandler,
 } from '../controllers/seo.controller.js';
-import { requireAuth } from '../middlewares/auth.middleware.js';
+import { requireAuth, requirePermission } from '../middlewares/auth.middleware.js';
 import { uploadSeoImage } from '../middlewares/upload.middleware.js';
 
 const router = express.Router();
@@ -14,10 +14,10 @@ const router = express.Router();
 router.get('/', getAllSeo);
 router.get('/:pageKey', getSeoByPage);
 
-// Protected: Update SEO metadata for a page (Admin Only)
-router.put('/:pageKey', requireAuth, upsertSeo);
+// Protected: Update SEO metadata for a page
+router.put('/:pageKey', requireAuth, requirePermission('seo'), upsertSeo);
 
-// Protected: Upload Social Share OG Image (Admin Only)
-router.post('/upload-image', requireAuth, uploadSeoImage, uploadSeoImageHandler);
+// Protected: Upload Social Share OG Image
+router.post('/upload-image', requireAuth, requirePermission('seo'), uploadSeoImage, uploadSeoImageHandler);
 
 export default router;

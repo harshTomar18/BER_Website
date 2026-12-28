@@ -47,7 +47,7 @@ export const company = {
   socials: {
     facebook: 'https://www.facebook.com/profile.php?id=61593900316535',
     instagram: 'https://www.instagram.com/thebermedia_official/',
-    linkedin: 'https://www.linkedin.com/company/ber-services-pvt-ltd/posts/?feedView=all',
+    linkedin: 'https://www.linkedin.com/company/ber-services-pvt-ltd',
   },
 };
 
@@ -543,6 +543,51 @@ export const services = [
       { value: '24/7', label: 'Continuous Operation', desc: 'Automations running reliably through nights, weekends, and holiday periods.' }
     ],
     points: ['AI chatbots', 'Workflow automation', 'Data extraction & analysis', 'CRM & email automation', 'Custom AI integrations']
+  },
+  {
+    slug: 'hire-developers',
+    title: 'Hire Developers',
+    badge: 'Dedicated Engineers & Tech Teams',
+    tagline: 'Pre-Vetted Senior Developers, Dedicated Squads, and Flexible Engagement Models Ready to Ship from Week One.',
+    short: 'Hire dedicated React, Node.js, full-stack, mobile, and AI developers who plug directly into your team and ship faster.',
+    heroImage: '/images/services/cards/custom-software-development.jpg',
+    galleryImage: '/images/services/cards/custom-software-development.jpg',
+    galleryLabel: 'Hire Developers',
+    image: '/images/services/cards/custom-software-development.jpg',
+    overview: [
+      'Scaling product delivery should not stall for months in hiring pipelines. BER Services provides pre-vetted, senior software engineers who integrate seamlessly into your Slack, Jira, GitHub, and daily standups—delivering production-ready code from week one.',
+      'Whether you need a single specialist to accelerate a sprint or a cross-functional pod spanning frontend, backend, mobile, and AI/ML, our flexible monthly, hourly, and dedicated-team models give you enterprise engineering talent with complete IP ownership and zero recruitment overhead.'
+    ],
+    long: 'Extend your engineering capacity with dedicated frontend, backend, full-stack, mobile, and AI/ML developers aligned to your timezone, roadmap, and code standards.',
+    capabilities: [
+      { icon: 'Code2', title: 'Dedicated Full-Time Developers', desc: 'Exclusive senior engineers working solely on your product roadmap, codebases, and sprint goals.' },
+      { icon: 'Layers', title: 'Pod & Squad Team Extension', desc: 'Cross-functional pods combining frontend, backend, mobile, QA, and architecture leadership.' },
+      { icon: 'Zap', title: 'Rapid 48–72 Hour Onboarding', desc: 'Skip months of recruiting with pre-vetted developers matched to your stack and domain immediately.' },
+      { icon: 'ShieldCheck', title: '100% IP Ownership & NDA', desc: 'Strict NDA protection, direct repository commits, and complete intellectual property ownership from day one.' },
+      { icon: 'Cpu', title: 'Modern Tech Stack Mastery', desc: 'Production experience across React, Next.js, Node.js, Python, Flutter, AWS, Docker, and LLM integrations.' },
+      { icon: 'BarChart3', title: 'Transparent Sprint Reporting', desc: 'Clear velocity tracking, daily standup updates, pull-request reviews, and predictable monthly billing.' }
+    ],
+    techStack: [
+      { name: 'React / Next.js', color: '#1385ac' },
+      { name: 'Node.js', color: '#339933' },
+      { name: 'TypeScript', color: '#3178c6' },
+      { name: 'Python / FastAPI', color: '#3776ab' },
+      { name: 'Flutter / React Native', color: '#02569b' },
+      { name: 'AWS / Docker', color: '#ff9900' },
+    ],
+    process: [
+      { step: '01', title: 'Role & Stack Scoping', desc: 'Define required skills, seniority level, timezone overlap, and engagement duration with our tech leads.' },
+      { step: '02', title: 'Shortlist & Technical Interviews', desc: 'Review curated developer profiles and interview your top candidates directly with live coding evaluation.' },
+      { step: '03', title: 'Seamless Onboarding', desc: 'Plug engineers directly into your GitHub, Jira, Slack, and CI/CD pipelines with clear sprint goals.' },
+      { step: '04', title: 'Ongoing Delivery & Scaling', desc: 'Track weekly milestones, review PRs directly, and scale team size up or down as your roadmap evolves.' }
+    ],
+    benefits: [
+      { value: '72 hrs', label: 'Candidate Shortlist', desc: 'Interview pre-vetted senior developers within days, not months.' },
+      { value: '100%', label: 'IP & Code Ownership', desc: 'All commits, repositories, and architecture belong completely to you.' },
+      { value: '60%', label: 'Lower Hiring Overhead', desc: 'Zero recruitment fees, payroll burden, or long-term HR lock-in.' },
+      { value: 'Flex', label: 'Monthly or Hourly Models', desc: 'Scale your engineering capacity up or down smoothly each sprint.' }
+    ],
+    points: ['React & Next.js developers', 'Node.js & backend engineers', 'Full-stack product developers', 'Mobile app developers', 'AI/ML & Python engineers']
   },
 ];
 

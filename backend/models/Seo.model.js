@@ -75,6 +75,20 @@ const SeoSchema = new mongoose.Schema(
       enum: ['summary', 'summary_large_image'],
       default: 'summary_large_image',
     },
+    schemaEnabled: {
+      type: Boolean,
+      default: true,
+    },
+    schemaMode: {
+      type: String,
+      enum: ['auto', 'custom'],
+      default: 'auto',
+    },
+    customSchema: {
+      type: String,
+      trim: true,
+      default: '',
+    },
   },
   {
     timestamps: true,
