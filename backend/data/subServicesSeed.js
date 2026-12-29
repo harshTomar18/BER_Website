@@ -1,6 +1,8 @@
+import { resolveDeliverableImage } from './deliverableImageMap.js';
+
 /**
- * Complete SEO-optimized seed dataset for all 36 Sub-Services
- * organized under the 7 core BER Services categories.
+ * Complete SEO-optimized seed dataset for all 41 Sub-Services
+ * organized under the 8 core BER Services categories.
  */
 
 const buildSubService = (cfg) => ({
@@ -23,7 +25,10 @@ const buildSubService = (cfg) => ({
     eyebrow: 'Core Architecture',
     title: 'Explore Key Deliverables & Systems',
     subtitle: `Detailed technical deliverables engineered for ${cfg.title}.`,
-    items: cfg.deliverables,
+    items: (cfg.deliverables || []).map((item) => ({
+      ...item,
+      image: item.image || resolveDeliverableImage(item.title) || undefined,
+    })),
   },
   techStack: cfg.techStack,
   process: cfg.process,
@@ -275,7 +280,7 @@ const RAW_SUB_SERVICES = [
     keywords: ['website redesign services', 'Core Web Vitals optimization', 'PageSpeed optimization service', 'LCP INP CLS fix', 'website speed optimization'],
     badge: '90+ PageSpeed & Modern UX',
     tagline: 'Transform slow, outdated websites into modern, lightning-fast conversion engines—without losing a single Google ranking.',
-    short: 'Full visual & technical overhaul targeting green Core Web Vitals (LCP < 2.5s, CLS < 0.1, INP < 200ms) and higher conversion.',
+    short: 'Full visual & technical overhaul targeting green Core Web Vitals and higher conversion.',
     order: 4,
     overview: [
       'An outdated or sluggish website silently drains your Google Ads budget and pushes organic visitors to competitors. Our Website Redesign & Core Web Vitals Speed Optimization service upgrades both your visual credibility and underlying performance.',
@@ -293,7 +298,7 @@ const RAW_SUB_SERVICES = [
         title: 'Performance & Vitals Overhaul',
         desc: 'Targeted engineering to pass Google PageSpeed Insights & Search Console Core Web Vitals.',
         hudTag: 'Core Web Vitals',
-        metric: 'LCP < 1.8s • CLS 0.00',
+        metric: 'Core Web Vitals Optimized',
         icon: 'Zap',
         deliverables: ['Eliminate render-blocking JS/CSS', 'Next-gen WebP/AVIF lazy-loading', 'Font-display & preload tuning'],
       },
@@ -327,10 +332,10 @@ const RAW_SUB_SERVICES = [
       { step: '04', title: 'Safe Launch & Monitoring', desc: 'Verify 301s, submit sitemap, and monitor live Core Web Vitals.' },
     ],
     benefits: [
-      { value: '<1.8s', label: 'Largest Contentful Paint', desc: 'Fast visual load on 4G mobile connections.' },
-      { value: '0.00', label: 'Cumulative Layout Shift', desc: 'Rock-solid visual stability with zero jumping elements.' },
-      { value: '-35%', label: 'Lower Bounce Rate', desc: 'Visitors stay longer and explore more pages.' },
-      { value: '+25%', label: 'Better Ad Quality Score', desc: 'Faster landing pages lower Google Ads CPC.' },
+      { value: 'Fast', label: 'Largest Contentful Paint', desc: 'Optimized visual load on mobile connections.' },
+      { value: 'Stable', label: 'Cumulative Layout Shift', desc: 'Clean visual stability without jumping elements.' },
+      { value: 'Lower', label: 'Bounce Rate', desc: 'Faster pages keep visitors engaged longer.' },
+      { value: 'Higher', label: 'Ad Quality Score', desc: 'Better landing-page speed supports ad efficiency.' },
     ],
     faqs: [
       { q: 'Will redesigning my website hurt my existing Google rankings?', a: 'Not with our SEO migration protocol. We preserve high-performing URLs, map 301 redirects for any changed paths, and improve speed and semantic structure so rankings typically rise.' },

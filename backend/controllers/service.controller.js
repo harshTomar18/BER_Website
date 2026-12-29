@@ -1,6 +1,7 @@
 import Service from '../models/Service.model.js';
 import SubService from '../models/SubService.model.js';
 import { SUB_SERVICES_SEED } from '../data/subServicesSeed.js';
+import { resolveDeliverableImage } from '../data/deliverableImageMap.js';
 import { apiResponse } from '../utils/apiResponse.js';
 
 // Build complete data for each service
@@ -65,7 +66,7 @@ const buildCompleteServiceData = (base) => {
         hudTag: `${fallbackTitle} Architecture`,
         metric: idx === 0 ? '60 FPS • WCAG 2.1 AA Compliant' : idx === 1 ? '99/100 Lighthouse • Sub-400ms FCP' : 'Enterprise Certified SLA',
         icon: cap.icon || 'Layout',
-        image: sampleImages[idx % sampleImages.length],
+        image: resolveDeliverableImage(cap.title) || sampleImages[idx % sampleImages.length],
         deliverables: [
           `Production-ready modular engineering architecture tailored for ${cap?.title || 'this deliverable'}.`,
           'Exhaustive cross-device verification, security hardening, and performance benchmarking.',
@@ -535,6 +536,23 @@ export const seedDefaultServices = async () => {
         if (!existing.heroImage || !existing.heroImage.startsWith('/uploads/')) {
           patch.heroImage = serviceData.heroImage;
         }
+        // Sync local deliverable banner images into MongoDB without overwriting custom /uploads/
+        if (Array.isArray(existing.keyDeliverables?.items) && existing.keyDeliverables.items.length > 0) {
+          let changedDeliverables = false;
+          const nextItems = existing.keyDeliverables.items.map((item) => {
+            const mapped = resolveDeliverableImage(item.title);
+            const currentImg = item.image || '';
+            if (mapped && !currentImg.startsWith('/uploads/') && currentImg !== mapped) {
+              changedDeliverables = true;
+              const obj = typeof item.toObject === 'function' ? item.toObject() : { ...item };
+              return { ...obj, image: mapped };
+            }
+            return typeof item.toObject === 'function' ? item.toObject() : item;
+          });
+          if (changedDeliverables) {
+            patch['keyDeliverables.items'] = nextItems;
+          }
+        }
         if (Object.keys(patch).length > 0) {
           await Service.updateOne({ _id: existing._id }, { $set: patch });
         }
@@ -571,6 +589,28 @@ export const seedDefaultSubServices = async () => {
             ],
           },
           { $set: { image: sub.image, heroImage: sub.heroImage || sub.image } }
+        );
+      }
+    }
+
+    // Sync local deliverable banner images into all SubService docs in MongoDB
+    const allSubs = await SubService.find({ 'keyDeliverables.items.0': { $exists: true } });
+    for (const doc of allSubs) {
+      let changed = false;
+      const nextItems = doc.keyDeliverables.items.map((item) => {
+        const mapped = resolveDeliverableImage(item.title);
+        const currentImg = item.image || '';
+        if (mapped && !currentImg.startsWith('/uploads/') && currentImg !== mapped) {
+          changed = true;
+          const obj = typeof item.toObject === 'function' ? item.toObject() : { ...item };
+          return { ...obj, image: mapped };
+        }
+        return typeof item.toObject === 'function' ? item.toObject() : item;
+      });
+      if (changed) {
+        await SubService.updateOne(
+          { _id: doc._id },
+          { $set: { 'keyDeliverables.items': nextItems } }
         );
       }
     }
