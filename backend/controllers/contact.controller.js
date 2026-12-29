@@ -5,10 +5,11 @@ import Showcase from '../models/Showcase.model.js';
 import { ApiResponse } from '../utils/apiResponse.js';
 import { escapeRegex } from '../utils/escapeRegex.js';
 import { sendLeadNotificationEmail } from '../utils/mailer.js';
+import { enqueueLeadForCrm } from '../services/crmSync.service.js';
 
 export const submitInquiry = async (req, res, next) => {
   try {
-    const { name, phone, email, company, service, message, type } = req.body;
+    const { name, phone, email, company, service, message, type, formName, pageUrl, utm } = req.body;
     const clientIp = req.ip || req.headers['x-forwarded-for'] || req.socket.remoteAddress || '';
 
     // Validate Name
@@ -54,6 +55,13 @@ export const submitInquiry = async (req, res, next) => {
     } catch (mailError) {
       console.error('❌ [SMTP Error]: Failed to send lead notification email:', mailError.message);
     }
+
+    // Enqueue lead into CRM outbox and trigger immediate non-blocking sync
+    await enqueueLeadForCrm(newInquiry, {
+      formName: formName || (newInquiry.type === 'consultation' ? 'Consultation Modal' : 'Contact Form'),
+      pageUrl: pageUrl || req.headers.referer || '',
+      utm: utm && typeof utm === 'object' ? utm : undefined,
+    });
 
     return ApiResponse.success(
       res,

@@ -33,6 +33,10 @@ export const config = {
   adminDefaultPassword:
     process.env.ADMIN_DEFAULT_PASSWORD ||
     (isProduction ? '' : 'BerAdmin@2026'),
+  crm: {
+    baseUrl: (process.env.CRM_BASE_URL || '').trim().replace(/\/+$/, ''),
+    apiKey: (process.env.CRM_API_KEY || '').trim(),
+  },
   smtp: {
     host: process.env.SMTP_HOST || 'smtp.gmail.com',
     port: parseInt(process.env.SMTP_PORT || '465', 10),

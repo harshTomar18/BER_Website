@@ -16,6 +16,7 @@ import { seedDefaultFaqs } from './controllers/faq.controller.js';
 import { seedDefaultSeo } from './controllers/seo.controller.js';
 import { seedDefaultPortfolio } from './controllers/portfolio.controller.js';
 import { seedDefaultScripts } from './controllers/script.controller.js';
+import { startCrmRetryWorker, stopCrmRetryWorker } from './services/crmSync.service.js';
 import mongoose from 'mongoose';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -146,7 +147,10 @@ app.use(globalErrorHandler);
 // 6. Server Listener
 if (config.mongoUri) {
   connectDB()
-    .then(() => runInitialSeeds())
+    .then(() => {
+      runInitialSeeds();
+      startCrmRetryWorker(60 * 1000);
+    })
     .catch((err) => console.warn('Initial DB connect/seed warning:', err.message));
 }
 
@@ -157,6 +161,7 @@ const server = app.listen(config.port, () => {
 // 7. Graceful Shutdown Handlers
 const handleShutdown = async (signal) => {
   console.log(`\n🛑 [${signal}] Signal received. Closing server gracefully...`);
+  stopCrmRetryWorker();
   server.close(async () => {
     console.log('🔒 HTTP server closed.');
     try {
