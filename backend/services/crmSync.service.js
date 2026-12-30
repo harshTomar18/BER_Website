@@ -74,6 +74,19 @@ export const runCrmOutboxSync = async () => {
       console.log(
         `📤 [CRM Sync] processed=${summary.processed} synced=${summary.synced} retried=${summary.retried} failed=${summary.failed}`
       );
+      if (summary.failed > 0 || summary.retried > 0) {
+        const recentIssues = await crmOutboxModel
+          .find({ status: { $in: ['failed', 'pending'] }, lastError: { $ne: '' } })
+          .sort({ updatedAt: -1 })
+          .limit(3)
+          .select('externalLeadId status attempts lastError')
+          .lean();
+        for (const j of recentIssues) {
+          console.warn(
+            `   ↳ [CRM Job] lead=${j.externalLeadId} status=${j.status} attempts=${j.attempts} error="${j.lastError}"`
+          );
+        }
+      }
     }
     return summary;
   } catch (err) {

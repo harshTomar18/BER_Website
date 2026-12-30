@@ -77,7 +77,7 @@ export async function syncOutboxBatch({
   if (!crmBaseUrl || !apiKey) {
     throw new Error('crmBaseUrl and apiKey are required');
   }
-  const endpoint = `${String(crmBaseUrl).replace(/\/+$/, '')}/api/v1/integrations/leads`;
+  const endpoint = `${String(crmBaseUrl).replace(/\/+$/, '')}/api/integrations/leads`;
   const summary = { processed: 0, synced: 0, retried: 0, failed: 0 };
 
   for (let i = 0; i < batchSize; i += 1) {
