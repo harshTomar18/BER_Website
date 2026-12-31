@@ -854,6 +854,12 @@
     color: #1A7FA4;
 }
 
+.inline-map-office-tabs {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
 .inline-map-tab {
     display: inline-flex;
     align-items: center;

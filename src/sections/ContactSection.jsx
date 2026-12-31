@@ -344,22 +344,26 @@ export default function ContactSection({
               </div>
             </a>
 
-            {/* Office Location Card */}
-            <a
-              href={company.offices?.[0]?.mapUrl || company.googleBusiness?.url || 'https://share.google/6ojt2XBKe3kBFESxt'}
-              target="_blank"
-              rel="noreferrer"
-              className="contact-card-item"
-              title="Office Location"
-            >
-              <div className="contact-card-icon-tile">
-                <MapPin size={20} />
-              </div>
-              <div className="contact-card-meta">
-                <small>Headquarters</small>
-                <strong>6th Floor, Cloud 9 Towers, Vaishali, UP</strong>
-              </div>
-            </a>
+            {/* Office Location Cards (India + USA) */}
+            {(company.offices || []).map((office) => (
+              <a
+                key={office.id}
+                href={office.mapUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="contact-card-item"
+                title={`${office.title} — ${office.badge}`}
+                onClick={() => setActiveOffice(office.id)}
+              >
+                <div className="contact-card-icon-tile">
+                  <MapPin size={20} />
+                </div>
+                <div className="contact-card-meta">
+                  <small>{office.badge} ({office.country})</small>
+                  <strong>{office.title} — {office.shortAddress}</strong>
+                </div>
+              </a>
+            ))}
           </div>
 
           {/* Interactive Live Status Card with Ambient Orbit */}
@@ -383,9 +387,20 @@ export default function ContactSection({
               =================================================== */}
           <div className="contact-inline-map-card">
             <div className="inline-map-header">
-              <div className="inline-map-location-tag">
-                <MapPin size={15} />
-                <span>Headquarters • Vaishali, Delhi NCR</span>
+              <div className="inline-map-office-tabs" role="tablist" aria-label="Select office location">
+                {(company.offices || []).map((office) => (
+                  <button
+                    key={office.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={currentOffice?.id === office.id}
+                    className={`inline-map-tab ${currentOffice?.id === office.id ? 'is-active' : ''}`}
+                    onClick={() => setActiveOffice(office.id)}
+                  >
+                    <MapPin size={13} />
+                    <span>{office.country}</span>
+                  </button>
+                ))}
               </div>
 
               <a

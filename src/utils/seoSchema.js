@@ -40,6 +40,15 @@ const buildPostalAddress = () => ({
   addressCountry: 'IN',
 });
 
+const buildUsPostalAddress = () => ({
+  '@type': 'PostalAddress',
+  streetAddress: '54 State Street, STE 804#18553',
+  addressLocality: 'Albany',
+  addressRegion: 'NY',
+  postalCode: '12207',
+  addressCountry: 'US',
+});
+
 const buildSameAs = () => {
   const links = [
     company.socials?.facebook,
@@ -64,6 +73,18 @@ const buildOrganizationNode = (origin) => ({
     url: toAbsoluteUrl('/images/logo.webp', origin),
   },
   address: buildPostalAddress(),
+  location: [
+    {
+      '@type': 'Place',
+      name: 'BER Services PVT. LTD. (Corporate Headquarters)',
+      address: buildPostalAddress(),
+    },
+    {
+      '@type': 'Place',
+      name: 'BER GLOBAL MEDIA INC (US Office)',
+      address: buildUsPostalAddress(),
+    },
+  ],
   contactPoint: [
     {
       '@type': 'ContactPoint',

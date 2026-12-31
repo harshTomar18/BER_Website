@@ -126,12 +126,25 @@ export default function Footer() {
                 <MapPin size={15} />
               </span>
               <div className="ft__contact-meta">
-                <small>Headquarters</small>
+                <small>Headquarters (India)</small>
                 <a href={company.offices?.[0]?.mapUrl || company.googleBusiness?.url || 'https://share.google/6ojt2XBKe3kBFESxt'} target="_blank" rel="noreferrer">
                   6th Floor, Cloud 9 Towers, 5A-62, Sector-1, Vaishali, Ghaziabad, Delhi NCR, UP
                 </a>
               </div>
             </li>
+            {company.offices?.[1] && (
+              <li>
+                <span className="ft__contact-icon-tile ft__contact-icon-tile--top">
+                  <MapPin size={15} />
+                </span>
+                <div className="ft__contact-meta">
+                  <small>{company.offices[1].badge} • {company.offices[1].title}</small>
+                  <a href={company.offices[1].mapUrl} target="_blank" rel="noreferrer">
+                    {company.offices[1].address}
+                  </a>
+                </div>
+              </li>
+            )}
             <li className="ft__gmb-item">
               <a
                 href={company.googleBusiness?.url || 'https://share.google/6ojt2XBKe3kBFESxt'}
